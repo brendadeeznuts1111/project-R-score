@@ -5,12 +5,18 @@
 :root {
   color-scheme: dark;
   --bg: #0d1117;
+  --background: var(--bg);
   --surface: #161b22;
+  --surface-default: var(--surface);
   --surface-hover: #1c2333;
   --border: #30363d;
+  --border-default: var(--border);
   --text: #e6edf3;
+  --foreground: var(--text);
   --text-dim: #8b949e;
+  --text-muted: var(--text-dim);
   --accent: #58a6ff;
+  --primary: var(--accent);
   --accent-glow: rgba(88, 166, 255, 0.15);
   --green: #3fb950;
   --yellow: #d29922;
@@ -188,12 +194,18 @@
 html[data-theme='light'] {
   color-scheme: light;
   --bg: #ffffff;
+  --background: var(--bg);
   --surface: #f6f8fa;
+  --surface-default: var(--surface);
   --surface-hover: #eaeef2;
   --border: #d0d7de;
+  --border-default: var(--border);
   --text: #1f2328;
+  --foreground: var(--text);
   --text-dim: #656d76;
+  --text-muted: var(--text-dim);
   --accent: #0969da;
+  --primary: var(--accent);
   --accent-glow: rgba(9, 105, 218, 0.12);
   --green: #1a7f37;
   --yellow: #9a6700;

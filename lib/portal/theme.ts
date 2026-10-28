@@ -26,12 +26,18 @@ export type PortalThemeNeutral = {
  */
 export type PortalThemePalette = {
   bg: string;
+  background: string;
   surface: string;
+  surfaceDefault: string;
   surfaceHover: string;
   border: string;
+  borderDefault: string;
   text: string;
+  foreground: string;
   textDim: string;
+  textMuted: string;
   accent: string;
+  primary: string;
   accentGlow: string;
   green: string;
   yellow: string;
@@ -316,12 +322,18 @@ export const portalTheme = themeJson as PortalTheme;
 /** Flat palette keys → CSS custom properties (excludes nested neutral). */
 export const FLAT_PALETTE_TO_CSS: Record<Exclude<keyof PortalThemePalette, 'neutral'>, string> = {
   bg: '--bg',
+  background: '--background',
   surface: '--surface',
+  surfaceDefault: '--surface-default',
   surfaceHover: '--surface-hover',
   border: '--border',
+  borderDefault: '--border-default',
   text: '--text',
+  foreground: '--foreground',
   textDim: '--text-dim',
+  textMuted: '--text-muted',
   accent: '--accent',
+  primary: '--primary',
   accentGlow: '--accent-glow',
   green: '--green',
   yellow: '--yellow',
