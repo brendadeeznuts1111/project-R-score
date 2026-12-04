@@ -13,12 +13,18 @@
 
   "dark": {
     "bg": "#0d1117",
+    "background": "var(--bg)",
     "surface": "#161b22",
+    "surfaceDefault": "var(--surface)",
     "surfaceHover": "#1c2333",
     "border": "#30363d",
+    "borderDefault": "var(--border)",
     "text": "#e6edf3",
+    "foreground": "var(--text)",
     "textDim": "#8b949e",
+    "textMuted": "var(--text-dim)",
     "accent": "#58a6ff",
+    "primary": "var(--accent)",
     "accentGlow": "rgba(88, 166, 255, 0.15)",
     "green": "#3fb950",
     "yellow": "#d29922",
@@ -40,12 +46,18 @@
 
   "light": {
     "bg": "#ffffff",
+    "background": "var(--bg)",
     "surface": "#f6f8fa",
+    "surfaceDefault": "var(--surface)",
     "surfaceHover": "#eaeef2",
     "border": "#d0d7de",
+    "borderDefault": "var(--border)",
     "text": "#1f2328",
+    "foreground": "var(--text)",
     "textDim": "#656d76",
+    "textMuted": "var(--text-dim)",
     "accent": "#0969da",
+    "primary": "var(--accent)",
     "accentGlow": "rgba(9, 105, 218, 0.12)",
     "green": "#1a7f37",
     "yellow": "#9a6700",
@@ -180,13 +192,79 @@
       "packageManager": "#a371f7",
       "networking": "#39c5cf",
       "bundler": "#f0883e",
+      "sqlite": "var(--green)",
+      "serve": "var(--accent)",
+      "ffi": "var(--orange)",
+      "streams": "var(--tone-info)",
+      "xml": "var(--yellow)",
+      "redis": "var(--red)",
+      "s3": "var(--maroon)",
+      "sql": "var(--green)",
+      "test": "var(--yellow)",
+      "build": "var(--orange)",
+      "bundle": "var(--accent)",
+      "spawn": "var(--tone-info)",
+      "listen": "var(--green)",
+      "udp": "var(--maroon)",
+      "cron": "var(--yellow)",
+      "terminal": "var(--text-dim)",
+      "webview": "var(--accent)",
+      "image": "var(--green)",
+      "markdown": "var(--orange)",
     },
   },
 
   // Product/release surfaces receive namespaced role aliases only. Values must
   // resolve through the shared FactoryWager palette and semantic kernel; never
   // place a second palette or product-owned hex values in this section.
+  // Semantic color aliases — improved naming layer (additive, backward-compat).
+  "colors": {
+    "background": {
+      "canvas": "var(--bg-canvas)",
+      "card": "var(--bg-card)",
+      "elevated": "var(--bg-elevated)",
+      "inverse": "var(--bg-inverse)"
+    },
+    "text": {
+      "primary": "var(--text)",
+      "muted": "var(--text-dim)",
+      "onStrong": "var(--tone-on-strong)"
+    },
+    "border": {
+      "default": "var(--layer-border)"
+    },
+    "accent": {
+      "default": "var(--tone-info)",
+      "hover": "var(--link-hover)",
+      "soft": "var(--accent-glow)"
+    },
+    "status": {
+      "success": "var(--tone-ok)",
+      "warning": "var(--tone-warn)",
+      "danger": "var(--tone-bad)",
+      "info": "var(--tone-info)"
+    }
+  },
+
   "namespaces": {
+    "bun": {
+      "canvas": "var(--bg-canvas)",
+      "surface": "var(--bg-card)",
+      "surfaceHover": "var(--bg-elevated)",
+      "surfaceActive": "var(--badge-active)",
+      "border": "var(--layer-border)",
+      "text": "var(--text)",
+      "textMuted": "var(--text-dim)",
+      "textOnStrong": "var(--tone-on-strong)",
+      "accent": "var(--tone-info)",
+      "accentHover": "var(--link-hover)",
+      "accentSoft": "var(--accent-glow)",
+      "success": "var(--tone-ok)",
+      "warning": "var(--tone-warn)",
+      "danger": "var(--tone-bad)",
+      "info": "var(--tone-info)",
+      "focusRing": "var(--accent)",
+    },
     "bun14": {
       "canvas": "var(--bg-canvas)",
       "surface": "var(--bg-card)",

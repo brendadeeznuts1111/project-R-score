@@ -1,7 +1,30 @@
 #!/usr/bin/env bun
+// @see https://bun.com/docs/runtime/utils#bun-escapehtml — Bun.escapeHTML
+// @updated Bun.escapeHTML · fixed v1.0.36 · 2024-03-29 · https://bun.com/blog/bun-v1.0.36
+// @updated Bun.escapeHTML · fixed v1.1.5 · 2024-04-26 · https://bun.com/blog/bun-v1.1.5
+// @updated Bun.escapeHTML · fixed v1.1.18 · 2024-07-03 · https://bun.com/blog/bun-v1.1.18
+// @updated Bun.escapeHTML · fixed v1.1.19 · 2024-07-12 · https://bun.com/blog/bun-v1.1.19
+// @updated Bun.escapeHTML · fixed v1.1.21 · 2024-07-27 · https://bun.com/blog/bun-v1.1.21
+// @updated Bun.escapeHTML · fixed v1.1.27 · 2024-09-07 · https://bun.com/blog/bun-v1.1.27
+// @verified Bun.escapeHTML · Bun v1.4.0 · 2026-08-25 · https://bun.com/docs/runtime/utils#bun-escapehtml
+// @see https://bun.com/docs/runtime/http/server#configuring-a-default-port — --port
+// @updated --port · changed v1.2.0 · 2025-01-22 · https://bun.com/blog/bun-v1.2
+// @verified --port · Bun v1.4.0 · 2026-08-25 · https://bun.com/docs/runtime/http/server#configuring-a-default-port
+// @see https://bun.com/docs/runtime/utils#bun-env — Bun.env
+// @updated Bun.env · fixed v1.0.3 · 2023-09-22 · https://bun.com/blog/bun-v1.0.3
+// @updated Bun.env · changed v1.1.0 · 2024-04-01 · https://bun.com/blog/bun-v1.1
+// @updated Bun.env · fixed v1.2.8 · 2025-03-31 · https://bun.com/blog/bun-v1.2.8
+// @updated Bun.env · fixed v1.3.0 · 2025-10-10 · https://bun.com/blog/bun-v1.3
+// @verified Bun.env · Bun v1.4.0 · 2026-08-25 · https://bun.com/docs/runtime/environment-variables
+// @see https://bun.com/docs/runtime/utils#bun-gunzipsync — Bun.gunzipSync
+// @verified Bun.gunzipSync · Bun v1.4.0 · 2026-08-25 · https://bun.com/docs/runtime/utils#bun-gunzipsync
 // @see https://bun.com/reference/bun/argv — Bun.argv
 // @see https://bun.com/docs/runtime/networking/fetch#canceling-a-request — AbortController
 // @see https://bun.com/docs/runtime/s3 — S3Client
+import {
+  rssBrowserRendererSource,
+  rssBrowserUrlParserSource,
+} from '../lib/rss/rss-browser-renderer.ts';
 import { fileExistsSync, readText, resolvePath } from './lib/fs-bun';
 import { applyUnknownLongOptionGuardFor } from '../lib/docs/ref-id-tool-flags.ts';
 // @see https://bun.com/docs/runtime/file-io — Bun.file
@@ -378,7 +401,7 @@ async function resolveBuildMeta(): Promise<BuildMeta> {
   };
 }
 
-function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState): string {
+export function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState): string {
   const hasR2Credentials = Boolean(resolveR2ReadOptions());
   const r2Label =
     options.r2Base || (hasR2Credentials ? 'credentialed (R2_* env)' : '(not configured)');
@@ -2906,14 +2929,14 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       </div>
       <div class="meta">
         <span class="status-orb neutral" aria-hidden="true"></span>
-        Local reports + optional R2: <code>${r2Label}</code>
+        Local reports + optional R2: <code>${Bun.escapeHTML(r2Label)}</code>
         <span id="strictP95Badge" class="badge status-neutral rss-badge">Strict p95 n/a</span>
         <span id="rssBadge" class="badge status-neutral rss-badge">RSS idle</span>
         <span id="connectionStatus" class="badge status-neutral">●</span>
       </div>
       <div class="meta">
-        repo=<a href="${buildMeta.repoBranchUrl}" target="_blank" rel="noreferrer">${buildMeta.repoBranchUrl}</a>
-        commit=<a href="${commitUrl}" target="_blank" rel="noreferrer"><code>${buildMeta.commitShort}</code></a>
+        repo=<a href="${Bun.escapeHTML(buildMeta.repoBranchUrl)}" target="_blank" rel="noreferrer">${Bun.escapeHTML(buildMeta.repoBranchUrl)}</a>
+        commit=<a href="${Bun.escapeHTML(commitUrl)}" target="_blank" rel="noreferrer"><code>${Bun.escapeHTML(buildMeta.commitShort)}</code></a>
       </div>
       <div id="reportNotice" class="meta" style="margin-top:8px"></div>
       <nav class="buttons" aria-label="Dashboard actions">
@@ -3200,12 +3223,12 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
     <footer class="footer">
       <div class="footer-content">
         <div class="footer-links">
-          <a href="${buildMeta.repoBranchUrl}" target="_blank" rel="noreferrer">
+          <a href="${Bun.escapeHTML(buildMeta.repoBranchUrl)}" target="_blank" rel="noreferrer">
             <span aria-hidden="true">🔗</span> Repository
           </a>
           <span class="footer-separator">·</span>
-          <a href="${commitUrl}" target="_blank" rel="noreferrer">
-            <span aria-hidden="true">🔖</span> Commit <code>${buildMeta.commitShort}</code>
+          <a href="${Bun.escapeHTML(commitUrl)}" target="_blank" rel="noreferrer">
+            <span aria-hidden="true">🔖</span> Commit <code>${Bun.escapeHTML(buildMeta.commitShort)}</code>
           </a>
           <span class="footer-separator">·</span>
           <a href="#color-ref-heading">
@@ -3230,12 +3253,12 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
     if (typeof window === 'undefined' || typeof document === 'undefined') {
       // Non-browser context: skip dashboard boot logic.
     } else {
-    const STATUS_LABELS = ${JSON.stringify(statusLabels)};
-    const WARNING_STATUS_LEVELS = ${JSON.stringify(warningStatusLevels)};
+    const STATUS_LABELS = ${JSON.stringify(statusLabels).replaceAll('<', '\\u003c')};
+    const WARNING_STATUS_LEVELS = ${JSON.stringify(warningStatusLevels).replaceAll('<', '\\u003c')};
     const HOT_RELOAD_ENABLED = ${hotReloadEnabled ? 'true' : 'false'};
-    const R2_LABEL = ${JSON.stringify(r2Label)};
-    const INITIAL_SOURCE = ${JSON.stringify(initialSource)};
-    const DEFAULT_DOMAIN = ${JSON.stringify(options.domain || 'factory-wager.com')};
+    const R2_LABEL = ${JSON.stringify(r2Label).replaceAll('<', '\\u003c')};
+    const INITIAL_SOURCE = ${JSON.stringify(initialSource).replaceAll('<', '\\u003c')};
+    const DEFAULT_DOMAIN = ${JSON.stringify(options.domain || 'factory-wager.com').replaceAll('<', '\\u003c')};
     const STORAGE_SOURCE_KEY = 'searchBenchActiveSource';
     const readStoredSource = () => {
       try {
@@ -3480,16 +3503,16 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       if (level === 'fail') return 'status-bad';
       return 'status-neutral';
     };
-    const warningBadge = (code) => '<span class="badge ' + warningBadgeClass(code) + '">' + code + '</span>';
+    const warningBadge = (code) => '<span class="badge ' + warningBadgeClass(code) + '">' + attrEscape(code) + '</span>';
     const stageStatusBadge = (status) => {
       const s = String(status || '').toLowerCase();
       const cls = s === 'pass' ? 'status-good' : s === 'warn' ? 'status-warn' : s === 'fail' ? 'status-bad' : 'status-neutral';
-      return '<span class="badge ' + cls + '">' + s + '</span>';
+      return '<span class="badge ' + cls + '">' + attrEscape(s) + '</span>';
     };
     const sourceBadge = (source) => {
       const s = String(source || 'local').toLowerCase();
       const cls = s === 'r2' ? 'status-good' : 'status-neutral';
-      return '<span class="badge ' + cls + '">' + s + '</span>';
+      return '<span class="badge ' + cls + '">' + attrEscape(s) + '</span>';
     };
     const clamp01 = (value) => Math.max(0, Math.min(1, Number(value) || 0));
     const healthTone = (ratio) => Math.round(clamp01(ratio) * 120);
@@ -3510,7 +3533,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       const bg = 'hsl(' + hue + ' 70% 18% / 0.85)';
       const border = 'hsl(' + hue + ' 90% 46% / 0.75)';
       return '<span class="badge" style="color:' + fg + ';background:' + bg + ';border-color:' + border + '">' +
-        healthIcon(bounded) + ' ' + text +
+        healthIcon(bounded) + ' ' + attrEscape(text) +
       '</span>';
     };
     const healthRatioByState = (state) => {
@@ -3749,11 +3772,12 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       return '<span class="trend-delta ' + cls + pulse + '" title="' + attrEscape(tip) + '">' + valueText + ' ' + arrow + '</span>';
     };
     const attrEscape = (text) =>
-      String(text || '')
+      String(text ?? '')
         .replace(/&/g, '&amp;')
         .replace(/"/g, '&quot;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/>/g, '&gt;')
+        .replace(/'/g, '&#39;');
     const emptyState = (title, detail, icon = '📭') =>
       '<div class="empty-state" role="status" aria-live="polite"><span class="empty-icon" aria-hidden="true">' + icon + '</span><div><strong>' + title + '</strong></div><div style="margin-top:4px">' + detail + '</div></div>';
     const qualityRing = (score) => {
@@ -4093,14 +4117,14 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
           '<button onclick="openComparisonModal(window.currentProfiles)" style="display:flex;align-items:center;gap:6px">' +
             '<span>📊</span> Compare All Profiles' +
           '</button>' +
-          '<button onclick="exportData(\'json\')" style="display:flex;align-items:center;gap:6px">' +
+          '<button onclick="exportData(\\'json\\')" style="display:flex;align-items:center;gap:6px">' +
             '<span>📥</span> Export JSON' +
           '</button>' +
           '<button onclick="window.print()" style="display:flex;align-items:center;gap:6px">' +
             '<span>🖨️</span> Print Report' +
           '</button>' +
         '</div>' +
-        '<div class="table-scroll"><table id="profilesTable"><thead><tr><th class="sortable" onclick="sortTable(0, \'#profilesTable\')">Rank</th><th class="sortable" onclick="sortTable(1, \'#profilesTable\')">Profile</th><th class="sortable" onclick="sortTable(2, \'#profilesTable\')">Quality</th><th class="sortable" onclick="sortTable(3, \'#profilesTable\')">P95</th><th class="sortable" onclick="sortTable(4, \'#profilesTable\')">Signal</th><th class="sortable" onclick="sortTable(5, \'#profilesTable\')">Unique</th><th class="sortable" onclick="sortTable(6, \'#profilesTable\')">Slop</th><th class="sortable" onclick="sortTable(7, \'#profilesTable\')">Density</th><th class="sortable" onclick="sortTable(8, \'#profilesTable\')">Noise</th><th class="sortable" onclick="sortTable(9, \'#profilesTable\')">Reliability</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+        '<div class="table-scroll"><table id="profilesTable"><thead><tr><th class="sortable" onclick="sortTable(0, \\'#profilesTable\\')">Rank</th><th class="sortable" onclick="sortTable(1, \\'#profilesTable\\')">Profile</th><th class="sortable" onclick="sortTable(2, \\'#profilesTable\\')">Quality</th><th class="sortable" onclick="sortTable(3, \\'#profilesTable\\')">P95</th><th class="sortable" onclick="sortTable(4, \\'#profilesTable\\')">Signal</th><th class="sortable" onclick="sortTable(5, \\'#profilesTable\\')">Unique</th><th class="sortable" onclick="sortTable(6, \\'#profilesTable\\')">Slop</th><th class="sortable" onclick="sortTable(7, \\'#profilesTable\\')">Density</th><th class="sortable" onclick="sortTable(8, \\'#profilesTable\\')">Noise</th><th class="sortable" onclick="sortTable(9, \\'#profilesTable\\')">Reliability</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 
       // Render chart after DOM update
       setTimeout(() => {
@@ -4119,7 +4143,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="max-width:600px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">⌨️ Keyboard Shortcuts</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div style="display:grid;gap:12px">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(10,22,43,0.4);border-radius:8px">' +
@@ -4176,7 +4200,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="max-width:700px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">📚 API Documentation</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div style="max-height:60vh;overflow:auto">' +
             '<div class="info-box" style="margin-bottom:16px">' +
@@ -4300,7 +4324,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="max-width:500px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">🔔 Alert Configuration</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div class="alert-config">' +
             '<div class="alert-row">' +
@@ -4330,7 +4354,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:12px;margin-top:20px;justify-content:flex-end">' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()">Cancel</button>' +
             '<button id="saveAlertConfig" style="background:var(--accent);color:var(--bg);border-color:var(--accent)">Save</button>' +
           '</div>' +
         '</div>';
@@ -4376,7 +4400,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="background:var(--panel);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:16px;max-width:800px;width:90%;max-height:80vh;overflow:auto;padding:24px;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;box-shadow:0 25px 50px rgba(0,0,0,0.5)">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">Profile Comparison</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div class="comparison-content">' +
             profiles.map((p, i) =>
@@ -4704,7 +4728,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
           '<td>' + s.topProfile + '</td>' +
           '<td style="color:' + (s.topScore >= 80 ? 'var(--success)' : s.topScore >= 60 ? 'var(--warning)' : 'var(--error)') + '">' + Number(s.topScore || 0).toFixed(2) + '</td>' +
           '<td>' +
-            '<button class="copy-btn" onclick="copyToClipboard(\'' + s.id + '\', this)" style="margin-right:4px">ID</button>' +
+            '<button class="copy-btn" onclick="copyToClipboard(\\'' + s.id + '\\', this)" style="margin-right:4px">ID</button>' +
             (idx < slice.length - 1 ? '<button class="copy-btn" onclick="showDiffView(window.lastHistory.snapshots[' + idx + '], window.lastHistory.snapshots[' + (idx + 1) + '])">Compare</button>' : '') +
           '</td>' +
         '</tr>'
@@ -4795,34 +4819,34 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         : 'freshness unavailable';
       const rows = stages.map((stage) =>
         '<tr>' +
-          '<td><code>' + stage.id + '</code></td>' +
+          '<td><code>' + attrEscape(stage.id) + '</code></td>' +
           '<td>' + stageStatusBadge(String(stage.status || 'neutral')) + '</td>' +
-          '<td>' + (stage.reason || '-') + '</td>' +
-          '<td>' + ((stage.evidence || []).map((e) => '<code>' + e + '</code>').join('<br/>') || '-') + '</td>' +
+          '<td>' + attrEscape((stage.reason || '-')) + '</td>' +
+          '<td>' + ((stage.evidence || []).map((e) => '<code>' + attrEscape(e) + '</code>').join('<br/>') || '-') + '</td>' +
         '</tr>'
       ).join('');
 
       loopStatusEl.innerHTML =
         '<div class="meta">loopClosed=' + (closed ? 'yes' : 'no') +
         ' ' + loopBadge +
-        ' snapshot=' + (data.latestSnapshotId || 'n/a') +
-        ' queryPack=' + (data.queryPack || 'n/a') +
+        ' snapshot=' + attrEscape((data.latestSnapshotId || 'n/a')) +
+        ' queryPack=' + attrEscape((data.queryPack || 'n/a')) +
         ' coverageLOC=' + (statusCoverageLines || 'n/a') +
         ' warnings=' + ((data.warnings || []).length || 0) +
         '</div>' +
-        '<div class="meta">' + freshnessBadge + ' ' + freshnessText + '</div>' +
-        '<div class="meta">loopClosedReason=' + (data.loopClosedReason || 'n/a') + '</div>' +
+        '<div class="meta">' + freshnessBadge + ' ' + attrEscape(freshnessText) + '</div>' +
+        '<div class="meta">loopClosedReason=' + attrEscape((data.loopClosedReason || 'n/a')) + '</div>' +
         '<table><thead><tr><th>Stage</th><th>Status</th><th>Reason</th><th>Evidence</th></tr></thead><tbody>' + rows + '</tbody></table>';
 
       const freshnessStage = stages.find((stage) => stage.id === 'status_freshness');
       if (freshnessStage?.status === 'fail') {
         setReportNotice(
-          '<span class="badge status-bad">Loop freshness drift</span> <code>' + (freshnessStage.reason || 'status_freshness failed') + '</code>',
+          '<span class="badge status-bad">Loop freshness drift</span> <code>' + attrEscape((freshnessStage.reason || 'status_freshness failed')) + '</code>',
           'freshness'
         );
       } else if (freshnessStage?.status === 'warn') {
         setReportNotice(
-          '<span class="badge status-warn">Loop freshness stale</span> <code>' + (freshnessStage.reason || 'status_freshness warning') + '</code>',
+          '<span class="badge status-warn">Loop freshness stale</span> <code>' + attrEscape((freshnessStage.reason || 'status_freshness warning')) + '</code>',
           'freshness'
         );
       } else {
@@ -4838,27 +4862,27 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         .slice(0, 12)
         .map((u) =>
           '<tr>' +
-            '<td><code>' + u.key + '</code></td>' +
+            '<td><code>' + attrEscape(u.key) + '</code></td>' +
             '<td>' + Number(u.elapsedMs || 0).toFixed(2) + '</td>' +
             '<td>' + Number(u.attempts || 0) + '</td>' +
           '</tr>'
         )
         .join('');
       publishEl.innerHTML =
-        '<div class="meta">snapshot=' + (data.id || 'n/a') +
-        ' queryPack=' + (data.queryPack || 'core_delivery') +
-        ' runClass=' + (data.runClass || 'n/a') +
-        ' concurrency=' + (data.concurrency ?? 'n/a') +
-        ' deltaBasis=' + (data.deltaBasis || 'n/a') +
-        ' baseline=' + (data.baselineSnapshotId || 'none') +
-        ' uploadedObjects=' + (data.uploadedObjects || 0) +
-        ' retries=' + (data.uploadRetries ?? 'n/a') +
-        ' gzip=' + (data.gzip ? 'true' : 'false') +
-        ' mode=' + (data.mode || 'n/a') +
-        ' bucket=' + (data.bucket || 'n/a') +
+        '<div class="meta">snapshot=' + attrEscape((data.id || 'n/a')) +
+        ' queryPack=' + attrEscape((data.queryPack || 'core_delivery')) +
+        ' runClass=' + attrEscape((data.runClass || 'n/a')) +
+        ' concurrency=' + attrEscape((data.concurrency ?? 'n/a')) +
+        ' deltaBasis=' + attrEscape((data.deltaBasis || 'n/a')) +
+        ' baseline=' + attrEscape((data.baselineSnapshotId || 'none')) +
+        ' uploadedObjects=' + attrEscape((data.uploadedObjects || 0)) +
+        ' retries=' + attrEscape((data.uploadRetries ?? 'n/a')) +
+        ' gzip=' + attrEscape((data.gzip ? 'true' : 'false')) +
+        ' mode=' + attrEscape((data.mode || 'n/a')) +
+        ' bucket=' + attrEscape((data.bucket || 'n/a')) +
         '</div>' +
         '<div class="meta">warnings=' + ((Array.isArray(data.warnings) && data.warnings.length > 0) ? data.warnings.map(warningBadge).join(' ') : 'none') + '</div>' +
-        '<div class="meta">delta=' + JSON.stringify(data.delta || {}) + '</div>' +
+        '<div class="meta">delta=' + attrEscape(JSON.stringify(data.delta || {})) + '</div>' +
         '<table><thead><tr><th>Key</th><th>Elapsed (ms)</th><th>Attempts</th></tr></thead><tbody>' + rows + '</tbody></table>';
     };
     const findPreviousSamePack = (snapshots, current) => {
@@ -4896,22 +4920,22 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       const healthPresent = healthItems.filter((item) => item.exists).length;
       const rows = data.items.map((item) =>
         '<tr>' +
-          '<td>' + (item.category || 'snapshot') + '</td>' +
-          '<td><code>' + item.name + '</code></td>' +
-          '<td>' + (item.exists ? 'yes' : 'no') + '</td>' +
-          '<td>' + (item.size ?? 'n/a') + '</td>' +
-          '<td>' + (item.lastModified || 'n/a') + '</td>' +
+          '<td>' + attrEscape((item.category || 'snapshot')) + '</td>' +
+          '<td><code>' + attrEscape(item.name) + '</code></td>' +
+          '<td>' + attrEscape((item.exists ? 'yes' : 'no')) + '</td>' +
+          '<td>' + attrEscape((item.size ?? 'n/a')) + '</td>' +
+          '<td>' + attrEscape((item.lastModified || 'n/a')) + '</td>' +
         '</tr>'
       ).join('');
       inventoryEl.innerHTML =
-        '<div class="meta">snapshot=' + (data.snapshotId || 'n/a') + ' source=' + (data.source || 'local') + ' freshnessSec=' + (data.freshnessSec ?? 'n/a') + '</div>' +
+        '<div class="meta">snapshot=' + attrEscape((data.snapshotId || 'n/a')) + ' source=' + attrEscape((data.source || 'local')) + ' freshnessSec=' + attrEscape((data.freshnessSec ?? 'n/a')) + '</div>' +
         '<div class="meta">objects=' + present + '/' + total + ' cookies=' + cookiePresent + '/' + cookieItems.length + ' domainHealth=' + healthPresent + '/' + healthItems.length + '</div>' +
         '<div class="meta">cookieTelemetry=' + cookieFreshness + ' age=' + (cookieAgeMin === null ? 'n/a' : (cookieAgeMin + 'm')) + '</div>' +
         '<table><thead><tr><th>Category</th><th>Object</th><th>Exists</th><th>Size</th><th>Last Modified</th></tr></thead><tbody>' + rows + '</tbody></table>';
     };
     const renderDomainHealth = (data) => {
       if (!data || data.error) {
-        domainHealthEl.innerHTML = '<pre>' + (data?.error || 'No domain health data.') + '</pre>';
+        domainHealthEl.innerHTML = '<pre>' + attrEscape((data?.error || 'No domain health data.')) + '</pre>';
         return;
       }
       const dnsChecked = Number(data.dnsPrefetch?.checked || 0);
@@ -4934,7 +4958,8 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       const cookieResolved = Number(data.health?.cookie?.resolved);
       const cookieSyncDelta = Number(data.health?.cookie?.syncDelta);
       const cookieScoreValue = Number(data.health?.cookie?.cookieScore);
-      const cookieHexBadge = String(data.health?.cookie?.hexBadge || '#666666');
+      const rawCookieHexBadge = String(data.health?.cookie?.hexBadge || '#666666');
+      const cookieHexBadge = /^#[0-9a-f]{6}$/i.test(rawCookieHexBadge) ? rawCookieHexBadge : '#666666';
       const cookieUnicodeBar = String(data.health?.cookie?.unicodeBar || '░░░░░░░░░░').normalize('NFC');
       const cookieUnresolvedSet = new Set(
         Array.isArray(data.health?.cookie?.unresolved)
@@ -4965,10 +4990,10 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
           : 'R2 mode reflects bucket-backed health objects.';
       const latestRows = (data.latest || []).map((item) =>
         '<tr>' +
-          '<td><code>' + item.type + '</code></td>' +
-          '<td><code>' + item.key + '</code></td>' +
+          '<td><code>' + attrEscape(item.type) + '</code></td>' +
+          '<td><code>' + attrEscape(item.key) + '</code></td>' +
           '<td>' + healthBadge(item.exists ? 1 : 0, item.exists ? '✓ present' : '✗ missing') + '</td>' +
-          '<td>' + (item.lastModified || 'n/a') + '</td>' +
+          '<td>' + attrEscape((item.lastModified || 'n/a')) + '</td>' +
         '</tr>'
       ).join('');
       const latestMissing = Math.max(0, latestCount - latestPresent);
@@ -5009,14 +5034,14 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
                 : 'cookie-chip-ok';
         return (
         '<tr>' +
-          '<td><code class="mono">' + item.subdomain + '</code></td>' +
-          '<td><code class="mono">' + (item.urlFragment || item.subdomain || 'n/a') + '</code></td>' +
-          '<td><code class="mono">' + (item.path || '/') + '</code></td>' +
-          '<td><span class="mono truncate-domain" title="' + attrEscape(fullDomain) + '">' + fullDomainDisplay + '</span></td>' +
+          '<td><code class="mono">' + attrEscape(item.subdomain) + '</code></td>' +
+          '<td><code class="mono">' + attrEscape((item.urlFragment || item.subdomain || 'n/a')) + '</code></td>' +
+          '<td><code class="mono">' + attrEscape((item.path || '/')) + '</code></td>' +
+          '<td><span class="mono truncate-domain" title="' + attrEscape(fullDomain) + '">' + attrEscape(fullDomainDisplay) + '</span></td>' +
           '<td>' + dnsChar + '</td>' +
-          '<td><span class="mono truncate-domain" title="' + attrEscape(((item.dnsRecords || []).join(', ') || 'n/a')) + '">' + (((item.dnsRecords || []).slice(0, 2).join(', ')) || 'n/a') + '</span></td>' +
-          '<td><span class="mono">' + (item.dnsSource || 'live') + '</span></td>' +
-          '<td>' + (item.lastCheckedAt || 'n/a') + '</td>' +
+          '<td><span class="mono truncate-domain" title="' + attrEscape(((item.dnsRecords || []).join(', ') || 'n/a')) + '">' + attrEscape(((item.dnsRecords || []).slice(0, 2).join(', ')) || 'n/a') + '</span></td>' +
+          '<td><span class="mono">' + attrEscape((item.dnsSource || 'live')) + '</span></td>' +
+          '<td>' + attrEscape((item.lastCheckedAt || 'n/a')) + '</td>' +
           '<td><span class="cookie-chip ' + cookieClass + '" title="Cookie telemetry">' + cookieSymbol + '</span></td>' +
         '</tr>'
       );
@@ -5039,7 +5064,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
           '<td>' + (subCookieFlagged > 0 ? '🍪⚠️' : '🍪🟢') + '</td>' +
         '</tr>';
       domainHealthEl.innerHTML =
-        '<div class="meta">domain=' + (data.domain || 'factory-wager.com') + ' zone=' + (data.zone || 'n/a') + ' account=' + (data.accountId || 'n/a') + ' knownSubdomains=' + (data.knownSubdomains ?? 'n/a') + ' source=' + sourceBadge(data.source || 'n/a') + '</div>' +
+        '<div class="meta">domain=' + attrEscape((data.domain || 'factory-wager.com')) + ' zone=' + attrEscape((data.zone || 'n/a')) + ' account=' + attrEscape((data.accountId || 'n/a')) + ' knownSubdomains=' + attrEscape((data.knownSubdomains ?? 'n/a')) + ' source=' + sourceBadge(data.source || 'n/a') + '</div>' +
         '<div class="meta">' +
           healthBadge(healthRatioByState(overallStatus), overallStatusText) + ' ' +
           healthBadge(Number.isFinite(overallScore) ? overallScore : healthRatioByState(overallStatus), 'Health score ' + overallScoreText) + ' ' +
@@ -5048,20 +5073,20 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
           healthBadge(healthRatioByState(cookieStatus), cookieStatusText) +
         '</div>' +
         '<div class="meta">' + modeHint + '</div>' +
-        '<div class="meta">base_url=<code>' + baseUrl + '</code> url_fragment=<code>{subdomain}</code> path=<code>{path}</code> full_domain=<code>{url_fragment}.{base_url}</code></div>' +
-        '<div class="meta">storage bucket=' + (data.storage?.bucket || 'n/a') + ' endpoint=' + (data.storage?.endpoint || 'n/a') + ' prefix=<code>' + (data.storage?.domainPrefix || 'n/a') + '</code></div>' +
-        '<div class="meta">registry source=' + registrySource + ' match=<code>' + registryMatch + '</code> version=' + registryVersion + ' requiredHeader=<code>' + requiredHeader + '</code> tokenEnv=<code>' + tokenEnvVar + '</code> token=' + tokenState + '</div>' +
-        '<div class="meta">storageKey health=<code>' + (data.storage?.sampleKeys?.health || 'n/a') + '</code></div>' +
-        '<div class="meta">dnsChecked=' + (data.dnsPrefetch?.checked ?? 0) + ' dnsResolved=' + (data.dnsPrefetch?.resolved ?? 0) + ' cacheTtlSec=' + (data.dnsPrefetch?.cacheTtlSec ?? 'n/a') + '</div>' +
-        '<div class="meta">cookieTelemetry=' + (data.health?.cookie?.detail || 'n/a') + ' domainMatch=' + (data.health?.cookie?.domainMatchesRequested ?? 'n/a') + ' cookieScore=' + (Number.isFinite(cookieScoreValue) ? cookieScoreValue : 'n/a') + ' hex=' + cookieHexBadge + ' bar=' + cookieUnicodeBar + ' <span class="badge" style="background:' + cookieHexBadge + ';border-color:' + cookieHexBadge + ';color:#0b0d12">■</span></div>' +
-        '<div class="meta">cookieTelemetryWrite=' + (data.cookieTelemetryWrite?.written ? 'ok' : 'skipped') + (data.cookieTelemetryWrite?.reason ? ' reason=<code>' + data.cookieTelemetryWrite.reason + '</code>' : '') + '</div>' +
+        '<div class="meta">base_url=<code>' + attrEscape(baseUrl) + '</code> url_fragment=<code>{subdomain}</code> path=<code>{path}</code> full_domain=<code>{url_fragment}.{base_url}</code></div>' +
+        '<div class="meta">storage bucket=' + attrEscape((data.storage?.bucket || 'n/a')) + ' endpoint=' + attrEscape((data.storage?.endpoint || 'n/a')) + ' prefix=<code>' + attrEscape((data.storage?.domainPrefix || 'n/a')) + '</code></div>' +
+        '<div class="meta">registry source=' + attrEscape(registrySource) + ' match=<code>' + attrEscape(registryMatch) + '</code> version=' + attrEscape(registryVersion) + ' requiredHeader=<code>' + attrEscape(requiredHeader) + '</code> tokenEnv=<code>' + attrEscape(tokenEnvVar) + '</code> token=' + tokenState + '</div>' +
+        '<div class="meta">storageKey health=<code>' + attrEscape((data.storage?.sampleKeys?.health || 'n/a')) + '</code></div>' +
+        '<div class="meta">dnsChecked=' + attrEscape((data.dnsPrefetch?.checked ?? 0)) + ' dnsResolved=' + attrEscape((data.dnsPrefetch?.resolved ?? 0)) + ' cacheTtlSec=' + attrEscape((data.dnsPrefetch?.cacheTtlSec ?? 'n/a')) + '</div>' +
+        '<div class="meta">cookieTelemetry=' + attrEscape((data.health?.cookie?.detail || 'n/a')) + ' domainMatch=' + attrEscape((data.health?.cookie?.domainMatchesRequested ?? 'n/a')) + ' cookieScore=' + (Number.isFinite(cookieScoreValue) ? cookieScoreValue : 'n/a') + ' hex=' + cookieHexBadge + ' bar=' + attrEscape(cookieUnicodeBar) + ' <span class="badge" style="background:' + cookieHexBadge + ';border-color:' + cookieHexBadge + ';color:#0b0d12">■</span></div>' +
+        '<div class="meta">cookieTelemetryWrite=' + attrEscape((data.cookieTelemetryWrite?.written ? 'ok' : 'skipped')) + (data.cookieTelemetryWrite?.reason ? ' reason=<code>' + attrEscape(data.cookieTelemetryWrite.reason) + '</code>' : '') + '</div>' +
         '<table><thead><tr><th>Type</th><th>Key</th><th>Exists</th><th>Last Modified</th></tr></thead><tbody>' + latestRows + '</tbody><tfoot>' + latestFooter + '</tfoot></table>' +
         '<div class="table-scroll"><table class="subdomain-table"><thead><tr><th>Subdomain</th><th>URL Fragment</th><th>Path</th><th>Full Domain</th><th>DNS</th><th>Records</th><th>Source</th><th>Last Checked</th><th>Cookie</th></tr></thead><tbody>' + (subRows || '<tr><td colspan="9">No subdomain data.</td></tr>') + '</tbody><tfoot>' + subFooter + '</tfoot></table></div>';
     };
     const renderDomainRegistryStatus = (data) => {
       if (!domainRegistryStatusEl) return;
       if (!data || data.error || !data.registry) {
-        domainRegistryStatusEl.innerHTML = '<pre>' + (data?.error || 'No domain registry status data.') + '</pre>';
+        domainRegistryStatusEl.innerHTML = '<pre>' + attrEscape((data?.error || 'No domain registry status data.')) + '</pre>';
         return;
       }
       const total = Number(data.registry.totalDomains || 0);
@@ -5078,18 +5103,18 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       const rows = Array.isArray(data.registry.domains)
         ? data.registry.domains.map((row) =>
           '<tr>' +
-            '<td><code>' + (row.domain || 'n/a') + '</code></td>' +
-            '<td><code>' + (row.tokenEnvVar || 'n/a') + '</code></td>' +
+            '<td><code>' + attrEscape((row.domain || 'n/a')) + '</code></td>' +
+            '<td><code>' + attrEscape((row.tokenEnvVar || 'n/a')) + '</code></td>' +
             '<td>' + (row.tokenPresent === true ? '<span class="badge status-good">present</span>' : '<span class="badge status-bad">missing</span>') + '</td>' +
-            '<td>' + (row.tokenSource || 'n/a') + '</td>' +
-            '<td><code>' + (row.bucket || 'n/a') + '</code></td>' +
-            '<td><code>' + (row.requiredHeader || 'n/a') + '</code></td>' +
+            '<td>' + attrEscape((row.tokenSource || 'n/a')) + '</td>' +
+            '<td><code>' + attrEscape((row.bucket || 'n/a')) + '</code></td>' +
+            '<td><code>' + attrEscape((row.requiredHeader || 'n/a')) + '</code></td>' +
           '</tr>'
         ).join('')
         : '';
       domainRegistryStatusEl.innerHTML =
-        '<div class="meta">generatedAt=' + (data.generatedAt || 'n/a') + ' registry=<code>' + (data.registry.path || 'n/a') + '</code> version=' + (data.registry.version || 'n/a') + '</div>' +
-        '<div class="meta">domains=' + total + ' projects=' + (data.search?.projectCount ?? 'n/a') + ' latestSnapshot=' + (data.search?.latestSnapshotId || 'n/a') + ' queryPack=' + (data.search?.queryPack || 'n/a') + '</div>' +
+        '<div class="meta">generatedAt=' + attrEscape((data.generatedAt || 'n/a')) + ' registry=<code>' + attrEscape((data.registry.path || 'n/a')) + '</code> version=' + attrEscape((data.registry.version || 'n/a')) + '</div>' +
+        '<div class="meta">domains=' + total + ' projects=' + attrEscape((data.search?.projectCount ?? 'n/a')) + ' latestSnapshot=' + attrEscape((data.search?.latestSnapshotId || 'n/a')) + ' queryPack=' + attrEscape((data.search?.queryPack || 'n/a')) + '</div>' +
         '<div class="meta">' +
           healthBadge(total > 0 ? bucketMapped / total : 0, 'bucket mapping ' + bucketMapped + '/' + total) + ' ' +
           healthBadge(total > 0 ? headerConfigured / total : 0, 'header mapping ' + headerConfigured + '/' + total) + ' ' +
@@ -5098,65 +5123,12 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="meta">' + tokenState + '</div>' +
         '<table><thead><tr><th>Domain</th><th>Token Env</th><th>Token</th><th>Source</th><th>Bucket</th><th>Header</th></tr></thead><tbody>' + (rows || '<tr><td colspan="6">No domain registry entries.</td></tr>') + '</tbody></table>';
     };
+    const renderRssDom = ${rssBrowserRendererSource()};
+    const parseRssLink = ${rssBrowserUrlParserSource()};
     const renderRss = (xmlText, source, meta) => {
-      if (!xmlText || typeof xmlText !== 'string') {
-        rssEl.innerHTML = '<div class="empty-state"><span class="empty-icon">📡</span><div><strong>RSS Feed Unavailable</strong></div><div style="margin-top:4px">No feed data or source not configured</div></div>';
-        return;
-      }
-      try {
-        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
-        const items = Array.from(doc.querySelectorAll('item')).slice(0, 10);
-        const latestGuid = items[0]?.querySelector('guid')?.textContent || items[0]?.querySelector('link')?.textContent || null;
-        if (latestGuid && !currentRssGuid) currentRssGuid = latestGuid;
-        if (latestGuid && !knownRssGuid) knownRssGuid = latestGuid;
-
-        const rows = items.map((item, idx) => {
-          const title = item.querySelector('title')?.textContent || 'untitled';
-          const pubDate = item.querySelector('pubDate')?.textContent || 'n/a';
-          const link = item.querySelector('link')?.textContent || '#';
-          const pubDateObj = new Date(pubDate);
-          const timeAgoText = isNaN(pubDateObj) ? 'unknown' : timeAgo(pubDateObj);
-          const isLatest = idx === 0;
-
-          return '<tr style="' + (isLatest ? 'background:rgba(79,209,197,0.05)' : '') + '">' +
-            '<td><span style="font-weight:' + (isLatest ? '600' : '400') + '">' + title + '</span>' + (isLatest ? ' <span class="badge status-good">latest</span>' : '') + '</td>' +
-            '<td><span data-tooltip="' + pubDate + '">' + timeAgoText + '</span></td>' +
-            '<td>' +
-              '<a href="' + link + '" target="_blank" rel="noreferrer" style="margin-right:8px">open ↗</a>' +
-              '<button class="copy-btn" onclick="copyToClipboard(\'' + link + '\', this)">copy</button>' +
-            '</td>' +
-          '</tr>';
-        }).join('');
-
-        const itemCount = items.length;
-        const feedTitle = doc.querySelector('channel > title')?.textContent || 'RSS Feed';
-
-        const rssHeader =
-          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">' +
-            '<div>' +
-              '<div style="font-size:16px;font-weight:600;margin-bottom:4px">' + feedTitle + '</div>' +
-              '<div class="meta">' + itemCount + ' items · source: <code>' + source + '</code></div>' +
-            '</div>' +
-            '<div class="pill-row" style="margin:0">' +
-              '<button class="copy-btn" onclick="copyToClipboard(\'' + (meta?.rssUrl || '') + '\', this)">' +
-                '<span>📋</span> Copy Feed URL' +
-              '</button>' +
-              '<a href="/api/rss?source=' + source + '" target="_blank" class="badge status-neutral" style="text-decoration:none">View Raw ↗</a>' +
-            '</div>' +
-          '</div>';
-
-        const rssMeta = meta && !meta.error
-          ? '<div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;font-size:12px;color:var(--muted)">' +
-              '<span data-tooltip="Storage bucket">📦 ' + (meta.bucket || 'n/a') + '</span>' +
-              '<span data-tooltip="RSS file path">📄 ' + (meta.rssKey || 'n/a').split('/').pop() + '</span>' +
-            '</div>'
-          : '';
-
-        rssEl.innerHTML = rssHeader + rssMeta +
-          '<div class="table-scroll"><table><thead><tr><th>Title</th><th>When</th><th>Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
-      } catch (err) {
-        rssEl.innerHTML = '<div class="info-box error"><div class="info-box-title">❌ RSS Parse Error</div><div style="font-size:12px">' + (err?.message || 'Invalid feed content') + '</div></div>';
-      }
+      const latestGuid = renderRssDom(rssEl, xmlText, source, meta, timeAgo, copyToClipboard, parseRssLink);
+      if (latestGuid && !currentRssGuid) currentRssGuid = latestGuid;
+      if (latestGuid && !knownRssGuid) knownRssGuid = latestGuid;
     };
     const setRssBadge = (label, mode = 'neutral') => {
       const cls = mode === 'new' ? 'status-warn' : mode === 'ok' ? 'status-good' : 'status-neutral';
@@ -5171,6 +5143,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
     const parseLatestRssGuid = (xmlText) => {
       try {
         const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) return null;
         const first = doc.querySelector('item');
         if (!first) return null;
         const raw = first.querySelector('guid')?.textContent || first.querySelector('link')?.textContent || null;
@@ -5347,7 +5320,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="max-width:700px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">📊 Snapshot Comparison</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div style="margin-bottom:16px;font-size:12px;color:var(--muted)">' +
             'Comparing: <code>' + current.id + '</code> vs <code>' + previous.id + '</code>' +
@@ -5699,7 +5672,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
       if (idx < 0) return snapshots.length;
       return idx;
     };
-    const checkForNewReports = async () => {
+    let checkForNewReports = async () => {
       try {
         const res = await fetch('/api/index?source=' + activeSource);
         const idx = await res.json();
@@ -5836,7 +5809,7 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         '<div class="modal" style="max-width:500px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">' +
             '<h2 style="margin:0">📊 Performance Metrics</h2>' +
-            '<button onclick="this.closest(\'.modal-overlay\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
+            '<button onclick="this.closest(\\'.modal-overlay\\').remove()" style="background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>' +
           '</div>' +
           '<div class="stats-grid" style="margin-bottom:16px">' +
             '<div class="stat-item">' +
@@ -6207,12 +6180,12 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         URL.revokeObjectURL(url);
         showToast('Exported as JSON', 'success');
       } else if (format === 'csv') {
-        let csv = 'Metric,Value,Unit\n';
-        csv += 'Snapshot,' + currentLatestId + ',\n';
-        csv += 'Timestamp,' + data.timestamp + ',\n';
-        csv += 'Source,' + activeSource + ',\n';
-        csv += 'Quality Score,' + (latestData?.topScore || 0) + ',\n';
-        csv += 'Query Pack,' + (latestData?.queryPack || 'core_delivery') + ',\n';
+        let csv = 'Metric,Value,Unit\\n';
+        csv += 'Snapshot,' + currentLatestId + ',\\n';
+        csv += 'Timestamp,' + data.timestamp + ',\\n';
+        csv += 'Source,' + activeSource + ',\\n';
+        csv += 'Quality Score,' + (latestData?.topScore || 0) + ',\\n';
+        csv += 'Query Pack,' + (latestData?.queryPack || 'core_delivery') + ',\\n';
 
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = URL.createObjectURL(blob);
@@ -6223,18 +6196,18 @@ function htmlShell(options: Options, buildMeta: BuildMeta, state: DashboardState
         URL.revokeObjectURL(url);
         showToast('Exported as CSV', 'success');
       } else if (format === 'markdown') {
-        let md = '# Benchmark Report\n\n';
-        md += '**Snapshot:** ' + currentLatestId + '\n\n';
-        md += '**Generated:** ' + new Date().toLocaleString() + '\n\n';
-        md += '**Source:** ' + activeSource + '\n\n';
-        md += '## Overview\n\n';
-        md += '| Metric | Value |\n';
-        md += '|--------|-------|\n';
-        md += '| Snapshot | ' + overviewState.snapshotId + ' |\n';
-        md += '| Loop Status | ' + overviewState.loop + ' |\n';
-        md += '| Token Coverage | ' + overviewState.tokenCoverage + ' |\n';
-        md += '| Domain Health | ' + overviewState.domainHealth + ' |\n';
-        md += '| RSS Status | ' + overviewState.rss + ' |\n\n';
+        let md = '# Benchmark Report\\n\\n';
+        md += '**Snapshot:** ' + currentLatestId + '\\n\\n';
+        md += '**Generated:** ' + new Date().toLocaleString() + '\\n\\n';
+        md += '**Source:** ' + activeSource + '\\n\\n';
+        md += '## Overview\\n\\n';
+        md += '| Metric | Value |\\n';
+        md += '|--------|-------|\\n';
+        md += '| Snapshot | ' + overviewState.snapshotId + ' |\\n';
+        md += '| Loop Status | ' + overviewState.loop + ' |\\n';
+        md += '| Token Coverage | ' + overviewState.tokenCoverage + ' |\\n';
+        md += '| Domain Health | ' + overviewState.domainHealth + ' |\\n';
+        md += '| RSS Status | ' + overviewState.rss + ' |\\n\\n';
 
         const blob = new Blob([md], { type: 'text/markdown' });
         const url = URL.createObjectURL(blob);
