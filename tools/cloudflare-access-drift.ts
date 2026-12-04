@@ -5,10 +5,7 @@ import { applyUnknownLongOptionGuardFor } from '../lib/docs/ref-id-tool-flags.ts
 /** Read-only drift between `.cloudflare-access.yml` and the live Access app list. */
 import { jsonOut } from '../lib/console-depth.ts';
 import { diffScopedAccessApps } from '../lib/verification/cloudflare-access-drift.ts';
-import {
-  readScopedAccessApps,
-  verifyCloudflareAccessPolicyText,
-} from '../lib/verification/cloudflare-access-policy.ts';
+import { verifyCloudflareAccessPolicyText } from '../lib/verification/cloudflare-access-policy.ts';
 import { runCloudflareAccessTokenProbe } from '../lib/verification/cloudflare-access-token.ts';
 
 const POLICY_PATH = '.cloudflare-access.yml';
@@ -37,7 +34,7 @@ if (import.meta.main) {
   try {
     const live = await runCloudflareAccessTokenProbe();
     const report = {
-      ...diffScopedAccessApps(readScopedAccessApps(text), live.apps),
+      ...diffScopedAccessApps(policy.apps, live.apps),
       liveAppCount: live.apps.length,
     };
     if (argv.includes('--json')) {

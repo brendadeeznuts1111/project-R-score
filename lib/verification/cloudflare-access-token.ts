@@ -10,7 +10,12 @@
  * @see https://bun.com/docs/runtime/environment-variables
  */
 import { CLOUDFLARE_ACCESS_TOKEN_PERMISSIONS } from '../../config/r2-env.ts';
-import { asAccountId, type AccountId } from '../types/branded.ts';
+import {
+  asAccessDomainId,
+  asAccountId,
+  type AccessDomainId,
+  type AccountId,
+} from '../types/branded.ts';
 
 type CloudflareError = { code?: number; message?: string };
 
@@ -23,7 +28,7 @@ type CloudflareEnvelope = {
 export type CloudflareAccessAppSummary = {
   id: string; // brand-ok — Cloudflare Access application UUID from API wire
   name: string;
-  domain: string;
+  domain: AccessDomainId;
   sessionDuration: string;
 };
 
@@ -76,25 +81,38 @@ function parseEnvelopeArray<T>(raw: unknown, label: string): T[] {
 
 async function getCloudflareArray<T>(
   fetchImpl: typeof fetch,
-  url: string,
+  baseUrl: string,
   token: string,
   label: string
 ): Promise<{ rows: T[]; status: number }> {
-  const response = await fetchImpl(url, {
-    headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
-  });
-  if (!response.ok) {
-    const guidance =
-      response.status === 400 || response.status === 401
-        ? 'the dedicated token is malformed, inactive, or expired; replace the Proton vault item'
-        : response.status === 403
-          ? 'the dedicated token is missing the required Access permission'
-          : 'verify the dedicated token and Cloudflare account availability';
-    throw new Error(
-      `${label} probe failed ${response.status}; ${guidance} (CLOUDFLARE_ACCESS_API_TOKEN)`
-    );
+  const MAX_PAGES = 1000;
+  const rows: T[] = [];
+  let status = 0;
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const url = `${baseUrl}?per_page=100&page=${page}`;
+    const response = await fetchImpl(url, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+    });
+    if (!response.ok) {
+      const guidance =
+        response.status === 400 || response.status === 401
+          ? 'the dedicated token is malformed, inactive, or expired; replace the Proton vault item'
+          : response.status === 403
+            ? 'the dedicated token is missing the required Access permission'
+            : 'verify the dedicated token and Cloudflare account availability';
+      throw new Error(
+        `${label} probe failed ${response.status}; ${guidance} (CLOUDFLARE_ACCESS_API_TOKEN)`
+      );
+    }
+    const payload = (await response.json()) as CloudflareEnvelope & {
+      result_info?: { total_pages?: number };
+    };
+    rows.push(...parseEnvelopeArray<T>(payload, label));
+    status = response.status;
+    const totalPages = Number(payload.result_info?.total_pages ?? 1);
+    if (!Number.isFinite(totalPages) || totalPages <= page) return { rows, status };
   }
-  return { rows: parseEnvelopeArray<T>(await response.json(), label), status: response.status };
+  throw new Error(`${label} probe exceeded ${MAX_PAGES} pages`);
 }
 
 function summarizeServiceToken(
@@ -162,12 +180,12 @@ export async function runCloudflareAccessTokenProbe(
       name?: string;
       domain?: string;
       session_duration?: string;
-    }>(fetchImpl, `${base}/access/apps?per_page=100`, token, 'Access apps'),
+    }>(fetchImpl, `${base}/access/apps`, token, 'Access apps'),
     getCloudflareArray<{
       id?: string; // brand-ok — opaque Cloudflare service-token UUID at the API boundary
       name?: string;
       expires_at?: string | null;
-    }>(fetchImpl, `${base}/access/service_tokens?per_page=100`, token, 'Access service tokens'),
+    }>(fetchImpl, `${base}/access/service_tokens`, token, 'Access service tokens'),
   ]);
 
   const now = options.now ?? new Date();
@@ -175,7 +193,7 @@ export async function runCloudflareAccessTokenProbe(
   const apps = appsProbe.rows.map(app => ({
     id: app.id ?? '',
     name: app.name ?? 'unnamed',
-    domain: app.domain ?? '',
+    domain: asAccessDomainId(app.domain ?? ''),
     sessionDuration: app.session_duration ?? '',
   }));
   const serviceTokens = tokensProbe.rows.map(row => summarizeServiceToken(row, now, warnDays));

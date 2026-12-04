@@ -15,7 +15,7 @@
  * @see https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/
  */
 import { parse } from 'yaml';
-import { asAccessDomainId, type AccessDomainId } from '../types/branded.ts';
+import { asAccessDomainId, tryAccessDomainId, type AccessDomainId } from '../types/branded.ts';
 
 type AccessIncludeRule = {
   email?: {
@@ -67,6 +67,8 @@ export type CloudflareAccessPolicyReport = {
   ok: boolean;
   appCount: number;
   issues: CloudflareAccessPolicyIssue[];
+  /** The scoped apps parsed once by this verifier; reuse instead of re-parsing the YAML. */
+  apps: ScopedAccessApp[];
 };
 
 /** Operator surfaces that policy-as-code must manage (AccessDomainId, not HostId).
@@ -118,6 +120,7 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
     return {
       ok: false,
       appCount: 0,
+      apps: [],
       issues: [
         {
           code: 'invalid-yaml',
@@ -143,12 +146,12 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
   }
 
   const names = new Set<string>();
-  const domains = new Set<string>();
+  const domains = new Set<AccessDomainId>();
 
   apps.forEach((app, appIndex) => {
     const path = `apps[${appIndex}]`;
     const name = app.name?.trim();
-    const domain = app.domain?.trim();
+    const rawDomain = app.domain?.trim();
 
     if (!name) {
       issue(issues, 'missing-name', `${path}.name`, 'app name is required');
@@ -158,10 +161,10 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
       names.add(name);
     }
 
-    if (!domain) {
+    if (!rawDomain) {
       issue(issues, 'missing-domain', `${path}.domain`, 'app domain is required');
     } else {
-      if (domain === '*.project-r-score.pages.dev') {
+      if (rawDomain === '*.project-r-score.pages.dev') {
         issue(
           issues,
           'pages-preview-owner',
@@ -169,25 +172,35 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
           'Pages preview protection is owned by the Pages project access-policy setting, not this Access app plan'
         );
       }
-      if (domains.has(domain)) {
-        issue(issues, 'duplicate-domain', `${path}.domain`, `duplicate app domain: ${domain}`);
-      }
-      domains.add(domain);
-      // Allow factory-wager.com hosts/paths, plus Pages production hostname (pages.dev)
-      // which custom-domain Access apps do not cover.
-      const allowed =
-        domain.endsWith('.factory-wager.com') ||
-        domain.startsWith('score.factory-wager.com/') ||
-        domain === 'factory-wager.com' ||
-        domain.startsWith('project-r-score.pages.dev/') ||
-        domain === 'project-r-score.pages.dev';
-      if (!allowed) {
+      const domain = tryAccessDomainId(rawDomain);
+      if (!domain) {
         issue(
           issues,
-          'foreign-domain',
+          'invalid-domain',
           `${path}.domain`,
-          'managed operator apps must stay under factory-wager.com (or project-r-score.pages.dev for Pages)'
+          'app domain must be a bare host or host/path (no scheme, trailing slash, or wildcard)'
         );
+      } else {
+        if (domains.has(domain)) {
+          issue(issues, 'duplicate-domain', `${path}.domain`, `duplicate app domain: ${domain}`);
+        }
+        domains.add(domain);
+        // Allow factory-wager.com hosts/paths, plus Pages production hostname (pages.dev)
+        // which custom-domain Access apps do not cover.
+        const allowed =
+          domain.endsWith('.factory-wager.com') ||
+          domain.startsWith('score.factory-wager.com/') ||
+          domain === 'factory-wager.com' ||
+          domain.startsWith('project-r-score.pages.dev/') ||
+          domain === 'project-r-score.pages.dev';
+        if (!allowed) {
+          issue(
+            issues,
+            'foreign-domain',
+            `${path}.domain`,
+            'managed operator apps must stay under factory-wager.com (or project-r-score.pages.dev for Pages)'
+          );
+        }
       }
     }
 
@@ -275,7 +288,7 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
   });
 
   for (const required of REQUIRED_DOMAINS) {
-    if (!domains.has(String(required))) {
+    if (!domains.has(required)) {
       issue(
         issues,
         'missing-required-domain',
@@ -285,23 +298,33 @@ export function verifyCloudflareAccessPolicyText(text: string): CloudflareAccess
     }
   }
 
-  return { ok: issues.length === 0, appCount: apps.length, issues };
+  return {
+    ok: issues.length === 0,
+    appCount: apps.length,
+    issues,
+    apps: scopedAppsFromConfig(config),
+  };
 }
 
 export type ScopedAccessApp = {
   name: string;
-  domain: string;
+  domain: AccessDomainId;
   sessionDuration: string;
 };
 
 /** Scoped apps from `.cloudflare-access.yml`. Invalid YAML throws; call the verifier first. */
 export function readScopedAccessApps(text: string): ScopedAccessApp[] {
-  const config = parse(text) as AccessConfig;
+  return scopedAppsFromConfig(parse(text) as AccessConfig);
+}
+
+function scopedAppsFromConfig(config: AccessConfig): ScopedAccessApp[] {
   const apps = Array.isArray(config.apps) ? config.apps : [];
   return apps.flatMap(app => {
     const name = app.name?.trim() ?? '';
-    const domain = app.domain?.trim() ?? '';
-    if (!name && !domain) return [];
+    const rawDomain = app.domain?.trim() ?? '';
+    if (!name && !rawDomain) return [];
+    const domain = tryAccessDomainId(rawDomain);
+    if (!domain) return [];
     return [
       {
         name,

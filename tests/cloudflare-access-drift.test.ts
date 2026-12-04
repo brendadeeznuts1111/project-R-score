@@ -1,6 +1,7 @@
 // @see https://bun.com/docs/test/index#run-tests — bun:test
 // @see https://bun.com/docs/runtime/file-io#reading-files-bun-file — Bun.file
 import { describe, expect, test } from 'bun:test';
+import { asAccessDomainId } from '../lib/types/branded.ts';
 import { diffScopedAccessApps } from '../lib/verification/cloudflare-access-drift.ts';
 import { readScopedAccessApps } from '../lib/verification/cloudflare-access-policy.ts';
 
@@ -9,17 +10,17 @@ const configPath = new URL('../.cloudflare-access.yml', import.meta.url);
 const policyApps = [
   {
     name: 'ledger',
-    domain: 'ledger.factory-wager.com',
+    domain: asAccessDomainId('ledger.factory-wager.com'),
     sessionDuration: '4h',
   },
   {
     name: 'FactoryWager Portal',
-    domain: 'score.factory-wager.com/portal',
+    domain: asAccessDomainId('score.factory-wager.com/portal'),
     sessionDuration: '4h',
   },
   {
     name: 'FactoryWager Portal (pages.dev)',
-    domain: 'project-r-score.pages.dev/portal',
+    domain: asAccessDomainId('project-r-score.pages.dev/portal'),
     sessionDuration: '4h',
   },
 ];
@@ -35,7 +36,7 @@ describe('Cloudflare Access drift', () => {
       ...policyApps.map(app => ({ ...app, id: 'live' })),
       {
         name: 'Registry',
-        domain: 'registry.factory-wager.com',
+        domain: asAccessDomainId('registry.factory-wager.com'),
         sessionDuration: '24h',
       },
     ]);
@@ -54,19 +55,19 @@ describe('Cloudflare Access drift', () => {
     expect(report.drifts).toEqual([
       {
         field: 'session-duration',
-        domain: 'ledger.factory-wager.com',
+        domain: asAccessDomainId('ledger.factory-wager.com'),
         policy: '4h',
         live: '24h',
       },
       {
         field: 'session-duration',
-        domain: 'score.factory-wager.com/portal',
+        domain: asAccessDomainId('score.factory-wager.com/portal'),
         policy: '4h',
         live: '8h',
       },
       {
         field: 'session-duration',
-        domain: 'project-r-score.pages.dev/portal',
+        domain: asAccessDomainId('project-r-score.pages.dev/portal'),
         policy: '4h',
         live: '8h',
       },
@@ -82,7 +83,7 @@ describe('Cloudflare Access drift', () => {
     expect(report.drifts).toEqual([
       {
         field: 'name',
-        domain: 'ledger.factory-wager.com',
+        domain: asAccessDomainId('ledger.factory-wager.com'),
         policy: 'ledger',
         live: 'ledger-renamed',
       },
@@ -91,14 +92,14 @@ describe('Cloudflare Access drift', () => {
 
   test('reports a domain move when the app name still exists', () => {
     const report = diffScopedAccessApps(policyApps, [
-      { ...policyApps[0]!, domain: 'ledger.example.com' },
+      { ...policyApps[0]!, domain: asAccessDomainId('ledger.example.com') },
       policyApps[1]!,
       policyApps[2]!,
     ]);
     expect(report.drifts).toEqual([
       {
         field: 'domain',
-        domain: 'ledger.factory-wager.com',
+        domain: asAccessDomainId('ledger.factory-wager.com'),
         policy: 'ledger.factory-wager.com',
         live: 'ledger.example.com',
       },
@@ -110,7 +111,7 @@ describe('Cloudflare Access drift', () => {
     expect(report.drifts).toEqual([
       {
         field: 'presence',
-        domain: 'ledger.factory-wager.com',
+        domain: asAccessDomainId('ledger.factory-wager.com'),
         policy: 'ledger',
         live: 'absent',
       },

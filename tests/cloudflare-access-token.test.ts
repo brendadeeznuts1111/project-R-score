@@ -119,6 +119,43 @@ describe('Cloudflare Access token boundary', () => {
     expect(report.ok).toBe(true);
   });
 
+  test('walks every Access apps page before reporting a count', async () => {
+    const requested: string[] = [];
+    const paged = ((input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      requested.push(`${url.pathname}?${url.searchParams.toString()}`);
+      if (url.pathname.endsWith('/access/apps')) {
+        const page = Number(url.searchParams.get('page'));
+        return Promise.resolve(
+          Response.json({
+            success: true,
+            result: [
+              {
+                id: `app-${page}`,
+                name: `app ${page}`,
+                domain: `app${page}.factory-wager.com`,
+                session_duration: '4h',
+              },
+            ],
+            result_info: { page, total_pages: 2 },
+          })
+        );
+      }
+      return Promise.resolve(Response.json({ success: true, result: [] }));
+    }) as typeof fetch;
+
+    const report = await runCloudflareAccessTokenProbe({
+      token: 'cfat_test_access_token',
+      accountId: ACCOUNT,
+      fetch: paged,
+      now: new Date('2026-07-31T00:00:00Z'),
+    });
+
+    expect(report.apps.map(app => app.id)).toEqual(['app-1', 'app-2']);
+    expect(report.probes.apps.count).toBe(2);
+    expect(requested.filter(entry => entry.includes('/access/apps'))).toHaveLength(2);
+  });
+
   test('CLI module import does not execute the live probe', async () => {
     const module = await import('../tools/cloudflare-access-token-validate.ts');
     expect(module).toBeDefined();

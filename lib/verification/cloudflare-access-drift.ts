@@ -5,6 +5,7 @@
  * difference in name, domain, or session duration, is drift. This module does not
  * call Cloudflare and does not change policy.
  */
+import type { AccessDomainId } from '../types/branded.ts';
 import type { ScopedAccessApp } from './cloudflare-access-policy.ts';
 
 export type AccessDriftField = 'name' | 'domain' | 'session-duration' | 'presence';
@@ -24,7 +25,7 @@ export type AccessDriftReport = {
 
 type LiveAccessApp = {
   name: string;
-  domain: string;
+  domain: AccessDomainId;
   sessionDuration: string;
 };
 
@@ -45,7 +46,7 @@ export function diffScopedAccessApps(
   for (const app of liveApps) {
     const live = {
       name: app.name.trim(),
-      domain: app.domain.trim(),
+      domain: app.domain,
       sessionDuration: app.sessionDuration.trim(),
     };
     pushBucket(byDomain, live.domain, live);
