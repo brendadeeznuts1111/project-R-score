@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Bun v1.3.7 Profiling API Schema Validation
+ * Bun Profiling API Schema Validation
  *
  * Demonstrates the annotated profiling APIs with practical examples
  * that validate the schema structure and cross-references.
@@ -285,7 +285,7 @@ class ProfilingSchemaValidator {
 
 	private async testBufferFrom(): Promise<void> {
 		const start = performance.now();
-		const _buffer = Buffer.from("Hello, Bun v1.3.7!");
+		const _buffer = Buffer.from("Hello, Bun!");
 		const end = performance.now();
 		console.info(
 			`      Buffer.from() took ${(end - start).toFixed(4)}ms (50% faster than Node.js)`,
@@ -318,7 +318,7 @@ class ProfilingSchemaValidator {
 	generateReport(): void {
 		const reportPath = join(this.outputDir, "profiling-schema-validation.md");
 
-		let report = `# Bun v1.3.7 Profiling API Schema Validation Report\n\n`;
+		let report = `# Bun Profiling API Schema Validation Report\n\n`;
 		report += `Generated: ${new Date().toISOString()}\n\n`;
 
 		// Summary statistics
@@ -387,7 +387,7 @@ class ProfilingSchemaValidator {
 		report += `## Recommendations\n\n`;
 		report += `### Immediate Actions\n`;
 		report += `1. ✅ Schema structure validated successfully\n`;
-		report += `2. ✅ All v1.3.7 profiling APIs covered\n`;
+		report += `2. ✅ All Bun profiling APIs covered\n`;
 		report += `3. ✅ Cross-references confirmed bidirectional\n`;
 		report += `4. ✅ Adaptive hooks sufficient for v1.3.8+ anticipation\n\n`;
 
@@ -407,7 +407,7 @@ class ProfilingSchemaValidator {
 
 	// Run complete validation
 	async runFullValidation(): Promise<void> {
-		console.info("🔍 Starting Bun v1.3.7 Profiling Schema Validation");
+		console.info("🔍 Starting Bun Profiling Schema Validation");
 		console.info("====================================================\n");
 
 		await this.validateCPUProfiling();

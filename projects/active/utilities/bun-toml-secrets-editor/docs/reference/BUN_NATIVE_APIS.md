@@ -1,6 +1,7 @@
 # 🚀 Bun-Native APIs Reference
 
-Complete guide to Bun's native APIs for building high-performance CLI tools and servers.
+Complete guide to Bun's native APIs for building high-performance CLI tools and
+servers.
 
 ## Table of Contents
 
@@ -21,20 +22,20 @@ Bun's native `fetch()` implementation with enhanced features:
 
 ```typescript
 // Basic request
-const response = await fetch("https://api.example.com/data");
+const response = await fetch('https://api.example.com/data');
 const data = await response.json();
 
 // With all Bun-native options
-const response = await fetch("https://api.example.com/data", {
-  method: "POST",
+const response = await fetch('https://api.example.com/data', {
+  method: 'POST',
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ key: "value" }),
-  
+  body: JSON.stringify({ key: 'value' }),
+
   // Bun-specific options
-  keepalive: true,           // Connection pooling
-  compress: true,            // Request compression
+  keepalive: true, // Connection pooling
+  compress: true, // Request compression
 });
 
 // Timeout with AbortController
@@ -52,24 +53,24 @@ High-performance TCP socket connections:
 
 ```typescript
 const socket = await Bun.connect({
-  hostname: "api.example.com",
+  hostname: 'api.example.com',
   port: 443,
-  tls: true,  // Enable TLS
-  
+  tls: true, // Enable TLS
+
   socket: {
     data(socket, data) {
       // Handle incoming data (Uint8Array)
-      console.log("Received:", Buffer.from(data).toString());
+      console.log('Received:', Buffer.from(data).toString());
     },
     open(socket) {
-      console.log("Connected!");
-      socket.write("Hello Server!");
+      console.log('Connected!');
+      socket.write('Hello Server!');
     },
     close(socket) {
-      console.log("Disconnected");
+      console.log('Disconnected');
     },
     error(socket, error) {
-      console.error("Socket error:", error);
+      console.error('Socket error:', error);
     },
     drain(socket) {
       // Socket is ready for more data
@@ -78,7 +79,7 @@ const socket = await Bun.connect({
 });
 
 // Write data
-socket.write(Buffer.from("Hello"));
+socket.write(Buffer.from('Hello'));
 
 // Close connection
 socket.end();
@@ -90,19 +91,19 @@ Create TCP servers:
 
 ```typescript
 const server = Bun.listen({
-  hostname: "0.0.0.0",
+  hostname: '0.0.0.0',
   port: 3000,
-  
+
   socket: {
     data(socket, data) {
       // Echo server
       socket.write(data);
     },
     open(socket) {
-      console.log("Client connected:", socket.remoteAddress);
+      console.log('Client connected:', socket.remoteAddress);
     },
     close(socket) {
-      console.log("Client disconnected");
+      console.log('Client disconnected');
     },
   },
 });
@@ -118,36 +119,36 @@ Native WebSocket upgrade in HTTP server:
 ```typescript
 const server = Bun.serve<{ authToken: string }>({
   port: 3000,
-  
+
   fetch(req, server) {
     const url = new URL(req.url);
-    
-    if (url.pathname === "/ws") {
+
+    if (url.pathname === '/ws') {
       const upgraded = server.upgrade(req, {
-        data: { 
-          authToken: url.searchParams.get("token") || "" 
+        data: {
+          authToken: url.searchParams.get('token') || '',
         },
       });
-      
-      return upgraded 
-        ? undefined  // Upgraded successfully
-        : new Response("Upgrade failed", { status: 400 });
+
+      return upgraded
+        ? undefined // Upgraded successfully
+        : new Response('Upgrade failed', { status: 400 });
     }
-    
-    return new Response("Hello");
+
+    return new Response('Hello');
   },
-  
+
   websocket: {
     open(ws) {
-      console.log("Connected:", ws.data.authToken);
-      ws.subscribe("room-1");
+      console.log('Connected:', ws.data.authToken);
+      ws.subscribe('room-1');
     },
     message(ws, message) {
       // Broadcast to all subscribers
-      server.publish("room-1", message);
+      server.publish('room-1', message);
     },
     close(ws) {
-      ws.unsubscribe("room-1");
+      ws.unsubscribe('room-1');
     },
   },
 });
@@ -163,18 +164,18 @@ Secure password hashing with Argon2, bcrypt:
 
 ```typescript
 // Hash password (uses Argon2id by default)
-const hash = await Bun.password.hash("my-password", {
-  algorithm: "argon2id",  // or "bcrypt"
-  memoryCost: 65536,      // KB
-  timeCost: 3,            // iterations
+const hash = await Bun.password.hash('my-password', {
+  algorithm: 'argon2id', // or "bcrypt"
+  memoryCost: 65536, // KB
+  timeCost: 3, // iterations
 });
 
 // Verify password
-const isValid = await Bun.password.verify("my-password", hash);
+const isValid = await Bun.password.verify('my-password', hash);
 
 // Use bcrypt instead
-const bcryptHash = await Bun.password.hash("password", {
-  algorithm: "bcrypt",
+const bcryptHash = await Bun.password.hash('password', {
+  algorithm: 'bcrypt',
   cost: 10,
 });
 ```
@@ -187,14 +188,14 @@ Built-in HTTPS support:
 Bun.serve({
   port: 443,
   tls: {
-    key: Bun.file("/path/to/key.pem"),
-    cert: Bun.file("/path/to/cert.pem"),
+    key: Bun.file('/path/to/key.pem'),
+    cert: Bun.file('/path/to/cert.pem'),
     // Or as strings
-    key: await Bun.file("key.pem").text(),
-    cert: await Bun.file("cert.pem").text(),
+    key: await Bun.file('key.pem').text(),
+    cert: await Bun.file('cert.pem').text(),
   },
   fetch(req) {
-    return new Response("Secure!");
+    return new Response('Secure!');
   },
 });
 ```
@@ -204,19 +205,19 @@ Bun.serve({
 Fast hashing with hardware acceleration:
 
 ```typescript
-const data = Buffer.from("Hello World");
+const data = Buffer.from('Hello World');
 
 // SHA-256
-const hash256 = Bun.sha(data, "sha256");
+const hash256 = Bun.sha(data, 'sha256');
 
 // SHA-512
-const hash512 = Bun.sha(data, "sha512");
+const hash512 = Bun.sha(data, 'sha512');
 
 // SHA-1
-const hash1 = Bun.sha(data, "sha1");
+const hash1 = Bun.sha(data, 'sha1');
 
 // Blake2b
-const hashBlake = Bun.sha(data, "blake2b256");
+const hashBlake = Bun.sha(data, 'blake2b256');
 ```
 
 ---
@@ -228,12 +229,12 @@ const hashBlake = Bun.sha(data, "blake2b256");
 Lazy file reading with efficient memory usage:
 
 ```typescript
-const file = Bun.file("/path/to/file.txt");
+const file = Bun.file('/path/to/file.txt');
 
 // Get file info
-console.log(file.size);      // File size in bytes
-console.log(file.type);      // MIME type
-console.log(file.name);      // File name
+console.log(file.size); // File size in bytes
+console.log(file.type); // MIME type
+console.log(file.name); // File name
 console.log(file.lastModified); // Timestamp
 
 // Read as text
@@ -260,30 +261,30 @@ Write files efficiently:
 
 ```typescript
 // Write string
-await Bun.write("file.txt", "Hello World");
+await Bun.write('file.txt', 'Hello World');
 
 // Write Buffer
-await Bun.write("file.bin", Buffer.from([1, 2, 3]));
+await Bun.write('file.bin', Buffer.from([1, 2, 3]));
 
 // Write from Response
-const response = await fetch("https://example.com/data");
-await Bun.write("data.json", response);
+const response = await fetch('https://example.com/data');
+await Bun.write('data.json', response);
 
 // Write from another file
-await Bun.write("copy.txt", Bun.file("original.txt"));
+await Bun.write('copy.txt', Bun.file('original.txt'));
 
 // Append to file
-await Bun.write("log.txt", "New log entry\n", { append: true });
+await Bun.write('log.txt', 'New log entry\n', { append: true });
 
 // Create parent directories
-await Bun.write("dir/file.txt", "content", { createPath: true });
+await Bun.write('dir/file.txt', 'content', { createPath: true });
 ```
 
 ### Directory Operations
 
 ```typescript
 // Scan directory
-for await (const entry of Bun.file("./").stream()) {
+for await (const entry of Bun.file('./').stream()) {
   // Each entry is a file in the directory
 }
 
@@ -291,7 +292,7 @@ for await (const entry of Bun.file("./").stream()) {
 const files = await Bun.$`ls -la`.text();
 
 // Check if file exists
-const exists = await Bun.file("config.json").exists();
+const exists = await Bun.file('config.json').exists();
 ```
 
 ---
@@ -304,28 +305,28 @@ Spawn processes with streaming:
 
 ```typescript
 // Simple spawn
-const proc = Bun.spawn(["ls", "-la"]);
+const proc = Bun.spawn(['ls', '-la']);
 await proc.exited;
 
 // With options
 const proc = Bun.spawn({
-  cmd: ["node", "script.js"],
-  cwd: "/project",
-  env: { NODE_ENV: "production" },
-  stdio: ["inherit", "pipe", "pipe"],
+  cmd: ['node', 'script.js'],
+  cwd: '/project',
+  env: { NODE_ENV: 'production' },
+  stdio: ['inherit', 'pipe', 'pipe'],
   onExit: (code, signal) => {
     console.log(`Process exited: ${code}`);
   },
 });
 
 // Capture output
-const proc = Bun.spawn(["echo", "Hello"], {
-  stdout: "pipe",
+const proc = Bun.spawn(['echo', 'Hello'], {
+  stdout: 'pipe',
 });
 const output = await new Response(proc.stdout).text();
 
 // Stream output
-const proc = Bun.spawn(["tail", "-f", "log.txt"]);
+const proc = Bun.spawn(['tail', '-f', 'log.txt']);
 for await (const chunk of proc.stdout) {
   console.log(Buffer.from(chunk).toString());
 }
@@ -335,12 +336,12 @@ for await (const chunk of proc.stdout) {
 
 ```typescript
 // Find in PATH
-const nodePath = Bun.which("node");
+const nodePath = Bun.which('node');
 // => "/usr/local/bin/node"
 
 // Find with custom PATH
-const customPath = Bun.which("my-tool", {
-  PATH: "/custom/bin:/usr/bin",
+const customPath = Bun.which('my-tool', {
+  PATH: '/custom/bin:/usr/bin',
 });
 ```
 
@@ -352,13 +353,13 @@ const args = Bun.argv;
 // ["bun", "script.ts", "--flag", "value"]
 
 // Using util.parseArgs
-import { parseArgs } from "util";
+import { parseArgs } from 'util';
 
 const { values, positionals } = parseArgs({
   args: Bun.argv.slice(2),
   options: {
-    port: { type: "string", short: "p" },
-    verbose: { type: "boolean", short: "v" },
+    port: { type: 'string', short: 'p' },
+    verbose: { type: 'boolean', short: 'v' },
   },
   allowPositionals: true,
 });
@@ -368,10 +369,10 @@ const { values, positionals } = parseArgs({
 
 ```typescript
 // Access environment variables
-const port = Bun.env.PORT || "3000";
+const port = Bun.env.PORT || '3000';
 
 // Set for current process
-Bun.env.DEBUG = "true";
+Bun.env.DEBUG = 'true';
 
 // Check if exists
 if (Bun.env.API_KEY) {
@@ -391,9 +392,9 @@ const bytes = new Uint8Array(32);
 crypto.getRandomValues(bytes);
 
 // Or using Bun APIs
-const randomHex = Array.from(bytes, b => 
-  b.toString(16).padStart(2, "0")
-).join("");
+const randomHex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(
+  ''
+);
 ```
 
 ### WebCrypto
@@ -401,31 +402,31 @@ const randomHex = Array.from(bytes, b =>
 ```typescript
 // Encrypt/Decrypt
 const key = await crypto.subtle.generateKey(
-  { name: "AES-GCM", length: 256 },
+  { name: 'AES-GCM', length: 256 },
   true,
-  ["encrypt", "decrypt"]
+  ['encrypt', 'decrypt']
 );
 
 const iv = crypto.getRandomValues(new Uint8Array(12));
 const encrypted = await crypto.subtle.encrypt(
-  { name: "AES-GCM", iv },
+  { name: 'AES-GCM', iv },
   key,
-  new TextEncoder().encode("Secret message")
+  new TextEncoder().encode('Secret message')
 );
 ```
 
 ### JWT (with jose library)
 
 ```typescript
-import { SignJWT, jwtVerify } from "jose";
+import { SignJWT, jwtVerify } from 'jose';
 
-const secret = new TextEncoder().encode("your-secret");
+const secret = new TextEncoder().encode('your-secret');
 
 // Sign
-const token = await new SignJWT({ user: "admin" })
-  .setProtectedHeader({ alg: "HS256" })
+const token = await new SignJWT({ user: 'admin' })
+  .setProtectedHeader({ alg: 'HS256' })
   .setIssuedAt()
-  .setExpirationTime("2h")
+  .setExpirationTime('2h')
   .sign(secret);
 
 // Verify
@@ -440,7 +441,7 @@ const { payload } = await jwtVerify(token, secret);
 
 ```typescript
 // Sleep for milliseconds
-await Bun.sleep(1000);  // 1 second
+await Bun.sleep(1000); // 1 second
 
 // Sleep until condition
 while (!isReady()) {
@@ -452,16 +453,16 @@ while (!isReady()) {
 
 ```typescript
 // Incremental hashing
-const hasher = new Bun.CryptoHasher("sha256");
-hasher.update("Hello ");
-hasher.update("World");
-const hash = hasher.digest("hex");
+const hasher = new Bun.CryptoHasher('sha256');
+hasher.update('Hello ');
+hasher.update('World');
+const hash = hasher.digest('hex');
 ```
 
 ### Bun.deflate / Bun.gzip
 
 ```typescript
-const data = Buffer.from("Large text content...");
+const data = Buffer.from('Large text content...');
 
 // Compress
 const compressed = Bun.gzipSync(data);
@@ -482,17 +483,17 @@ const result = Bun.peek(promise);
 
 if (result !== promise) {
   // Already resolved
-  console.log("Result:", result);
+  console.log('Result:', result);
 } else {
   // Still pending
-  console.log("Still loading...");
+  console.log('Still loading...');
 }
 ```
 
 ### Bun.version
 
 ```typescript
-console.log(Bun.version);  // "1.0.x"
+console.log(Bun.version); // "1.0.x"
 console.log(Bun.revision); // Git commit hash
 ```
 
@@ -504,15 +505,15 @@ console.log(Bun.revision); // Git commit hash
 
 ```typescript
 await Bun.build({
-  entrypoints: ["./src/index.ts"],
-  outdir: "./dist",
-  target: "bun",        // or "node", "browser"
-  format: "esm",        // or "cjs"
+  entrypoints: ['./src/index.ts'],
+  outdir: './dist',
+  target: 'bun', // or "node", "browser"
+  format: 'esm', // or "cjs"
   splitting: true,
-  sourcemap: "external",
+  sourcemap: 'external',
   minify: true,
   define: {
-    "process.env.NODE_ENV": '"production"',
+    'process.env.NODE_ENV': '"production"',
   },
 });
 ```
@@ -532,18 +533,18 @@ bun build ./index.ts --compile --feature INTERACTIVE --outfile myapp
 ## Testing (bun:test)
 
 ```typescript
-import { describe, it, expect, beforeAll, afterAll } from "bun:test";
+import { describe, it, expect, beforeAll, afterAll } from 'bun:test';
 
-describe("My Tests", () => {
+describe('My Tests', () => {
   beforeAll(() => {
     // Setup
   });
 
-  it("should work", () => {
+  it('should work', () => {
     expect(1 + 1).toBe(2);
   });
 
-  it("async test", async () => {
+  it('async test', async () => {
     const result = await fetchData();
     expect(result).toBeDefined();
   });
@@ -583,16 +584,16 @@ async function fetchWithRetry(url: string, maxRetries = 3): Promise<Response> {
       await Bun.sleep(1000 * Math.pow(2, i)); // Exponential backoff
     }
   }
-  throw new Error("Max retries exceeded");
+  throw new Error('Max retries exceeded');
 }
 ```
 
 ### File Watcher
 
 ```typescript
-import { watch } from "node:fs/promises";
+import { watch } from 'node:fs/promises';
 
-const watcher = watch("./src", { recursive: true });
+const watcher = watch('./src', { recursive: true });
 
 for await (const event of watcher) {
   console.log(`File changed: ${event.filename}`);
@@ -603,7 +604,7 @@ for await (const event of watcher) {
 ### Stream Processing
 
 ```typescript
-const file = Bun.file("large-file.txt");
+const file = Bun.file('large-file.txt');
 
 for await (const chunk of file.stream()) {
   const text = Buffer.from(chunk).toString();

@@ -25,11 +25,11 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bun --check"
   },
   "devDependencies": {
-    "bun-types": "latest",
-    "typescript": "5.9.3"
+    "bun-types": "catalog:",
+    "typescript": "catalog:"
   },
   "keywords": [
     "bun",

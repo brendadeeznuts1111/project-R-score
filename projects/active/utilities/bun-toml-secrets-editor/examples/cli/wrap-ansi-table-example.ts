@@ -114,7 +114,7 @@ function demonstrateWrappingOptions(): void {
 	console.info("=".repeat(70));
 
 	if (typeof Bun === "undefined" || !("wrapAnsi" in Bun)) {
-		console.info("\n❌ Bun.wrapAnsi() not available (requires Bun v1.3.7+)");
+		console.info("\n❌ Bun.wrapAnsi() not available (requires Bun+)");
 		return;
 	}
 
@@ -156,7 +156,7 @@ async function benchmarkWrapAnsi(): Promise<void> {
 	console.info("=".repeat(70));
 
 	if (typeof Bun === "undefined" || !("wrapAnsi" in Bun)) {
-		console.info("\n❌ Bun.wrapAnsi() not available (requires Bun v1.3.7+)");
+		console.info("\n❌ Bun.wrapAnsi() not available (requires Bun+)");
 		return;
 	}
 

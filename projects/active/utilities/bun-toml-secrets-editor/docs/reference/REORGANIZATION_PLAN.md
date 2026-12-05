@@ -2,7 +2,9 @@
 
 ## Overview
 
-This document outlines the comprehensive reorganization of the bun-toml-secrets-editor codebase to improve maintainability, discoverability, and developer experience.
+This document outlines the comprehensive reorganization of the
+bun-toml-secrets-editor codebase to improve maintainability, discoverability,
+and developer experience.
 
 ## Current Issues
 
@@ -102,6 +104,7 @@ bun-toml-secrets-editor/
 ## Reorganization Scripts
 
 ### 1. Dry Run (Preview)
+
 ```bash
 bun run scripts/reorganize-dry-run.ts
 ```
@@ -109,6 +112,7 @@ bun run scripts/reorganize-dry-run.ts
 Shows what files will be moved without making any changes.
 
 ### 2. Execute Reorganization
+
 ```bash
 ./reorganize-codebase.sh
 ```
@@ -116,6 +120,7 @@ Shows what files will be moved without making any changes.
 Performs the actual file moves. **Run the dry run first!**
 
 ### 3. Fix Import Paths
+
 ```bash
 # Preview changes
 bun run scripts/fix-imports.ts
@@ -128,21 +133,22 @@ Updates import statements in moved files.
 
 ## Files Being Moved
 
-| Category | Count | Destination |
-|----------|-------|-------------|
-| Documentation | 14 | docs/{development,architecture}/ |
-| Test files | 11 | tests/ffi/, tests/ |
-| Scripts | 15 | tools/{profiling,demos,debugging}/ |
-| Server files | 4 | src/server/ |
-| RSS files | 7 | src/rss/, src/cli/ |
-| Examples | 14 | examples/ |
-| **Total** | **65** | - |
+| Category      | Count  | Destination                        |
+| ------------- | ------ | ---------------------------------- |
+| Documentation | 14     | docs/{development,architecture}/   |
+| Test files    | 11     | tests/ffi/, tests/                 |
+| Scripts       | 15     | tools/{profiling,demos,debugging}/ |
+| Server files  | 4      | src/server/                        |
+| RSS files     | 7      | src/rss/, src/cli/                 |
+| Examples      | 14     | examples/                          |
+| **Total**     | **65** | -                                  |
 
 ## Post-Reorganization Tasks
 
 After running the reorganization:
 
 1. **Review Changes**
+
    ```bash
    git status
    git diff --stat
@@ -153,16 +159,19 @@ After running the reorganization:
    - Verify all `bun run` commands still work
 
 3. **Fix Import Paths**
+
    ```bash
    bun run scripts/fix-imports.ts --apply
    ```
 
 4. **Run Tests**
+
    ```bash
    bun test
    ```
 
 5. **Verify Builds**
+
    ```bash
    bun run build
    ```
@@ -213,4 +222,5 @@ git checkout -- <file-path>
 - **Phase 5**: Consolidate examples (low risk)
 - **Phase 6**: Fix import paths and verify
 
-Each phase can be done independently. The full reorganization takes ~5 minutes to execute.
+Each phase can be done independently. The full reorganization takes ~5 minutes
+to execute.

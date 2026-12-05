@@ -1,18 +1,22 @@
 # 🚀 Matrix Insights Dashboard
 
-Enterprise-grade analytics dashboard with SQLite backend, real-time ML insights, and Bun-native performance.
+Enterprise-grade analytics dashboard with SQLite backend, real-time ML insights,
+and Bun-native performance.
 
 ## ✨ Features
 
 ### 🎯 **Core Capabilities**
+
 - **Real-time Analytics**: Live dashboard with 30-second auto-refresh
 - **SQLite Backend**: Persistent data storage with time-series insights
-- **ML-Powered Insights**: Anomaly detection, predictions, and optimization recommendations
+- **ML-Powered Insights**: Anomaly detection, predictions, and optimization
+  recommendations
 - **Interactive Charts**: Chart.js visualizations with responsive design
 - **Alert Management**: Critical, warning, and info alert tracking
 - **Performance Gauges**: Visual CPU, memory, disk, and network monitoring
 
 ### 🛠️ **Technical Features**
+
 - **Bun-Native**: Ultra-fast performance with Bun runtime
 - **Zero Dependencies**: CDN-hosted Chart.js, no npm packages required
 - **Live Server**: Built-in HTTP server with API endpoints
@@ -23,6 +27,7 @@ Enterprise-grade analytics dashboard with SQLite backend, real-time ML insights,
 ## 🚀 Quick Start
 
 ### 1. **Basic Usage**
+
 ```bash
 # Show insights summary table
 bun src/mod.ts insights
@@ -38,6 +43,7 @@ bun src/mod.ts run
 ```
 
 ### 2. **Dashboard Generation**
+
 ```bash
 # Generate dashboard HTML
 bun src/mod.ts insights --html > dashboard.html
@@ -49,6 +55,7 @@ bun src/mod.ts insights --serve
 ```
 
 ### 3. **Data Management**
+
 ```bash
 # Log sample data for testing
 bun src/mod.ts insights --log
@@ -63,23 +70,27 @@ curl http://localhost:3133/data.json
 ## 📊 Dashboard Features
 
 ### 🎯 **System Health Overview**
+
 - **Health Score**: Overall system wellness (0-100)
 - **SLA Compliance**: Service level agreement adherence
 - **Active Sessions**: Real-time user activity
 - **ML Confidence**: Machine learning model accuracy
 
 ### 📈 **Performance Metrics**
+
 - **CPU Usage**: Real-time processor utilization
 - **Memory Usage**: RAM consumption monitoring
 - **Disk Usage**: Storage space tracking
 - **Network Usage**: Bandwidth utilization
 
 ### 🧠 **ML Insights**
+
 - **Anomaly Detection**: Confidence scoring with progress bars
 - **Predictions**: Growth forecasts and capacity planning
 - **Optimization**: Performance improvement recommendations
 
 ### 🔔 **Alert Management**
+
 - **Critical Alerts**: Immediate attention required
 - **Warning Alerts**: Potential issues detected
 - **Info Alerts**: Informational notifications
@@ -104,6 +115,7 @@ package-insights.json   # Package configuration
 ## 🔧 Configuration
 
 ### Database Setup
+
 ```typescript
 // SQLite database automatically created at:
 // ./.matrix/insights.db
@@ -114,6 +126,7 @@ package-insights.json   # Package configuration
 ```
 
 ### Environment Variables
+
 ```bash
 # Optional configuration
 MATRIX_INSIGHTS_PORT=3133      # Dashboard server port
@@ -124,6 +137,7 @@ MATRIX_INSIGHTS_REFRESH=30      # Auto-refresh interval in seconds
 ## 📡 API Endpoints
 
 ### Live Server Endpoints
+
 ```bash
 # Main dashboard
 GET http://localhost:3133/insights
@@ -136,6 +150,7 @@ GET http://localhost:3133/
 ```
 
 ### Data Format
+
 ```json
 {
   "health": 99.9,
@@ -157,6 +172,7 @@ GET http://localhost:3133/
 ## 🎮 CLI Commands
 
 ### Insights Command
+
 ```bash
 # Show summary table
 bun src/mod.ts insights
@@ -175,6 +191,7 @@ bun src/mod.ts insights --log
 ```
 
 ### System Commands
+
 ```bash
 # Run health checks
 bun src/mod.ts doctor
@@ -184,6 +201,7 @@ bun src/mod.ts run
 ```
 
 ### Package Scripts
+
 ```bash
 # Using package-insights.json
 bun run insights          # Show summary
@@ -197,6 +215,7 @@ bun run cleanup          # Clean up old data
 ## 📊 Metrics & Insights
 
 ### Available Metrics
+
 - **health_score**: Overall system health (0-100)
 - **cpu**: CPU usage (0-1)
 - **memory**: Memory usage (0-1)
@@ -212,6 +231,7 @@ bun run cleanup          # Clean up old data
 - **info_alerts**: Info alert count
 
 ### Logging Custom Metrics
+
 ```typescript
 import { insights } from './src/data/insights.js';
 
@@ -226,40 +246,44 @@ await insights.logErrorRate(1.2);
 ## 🎨 Customization
 
 ### Dashboard Styling
+
 - **Tailwind CSS**: Utility-first styling
 - **Dark Theme**: Enterprise-grade dark mode
 - **Responsive**: Mobile-friendly design
 - **Animations**: Smooth transitions and pulse effects
 
 ### Chart Configuration
+
 ```javascript
 // Customize Chart.js settings
 new Chart(ctx, {
   type: 'line',
-  data: { /* your data */ },
+  data: {/* your data */},
   options: {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
-      legend: { labels: { color: '#e5e7eb' } }
+      legend: { labels: { color: '#e5e7eb' } },
     },
     scales: {
       x: { grid: { color: '#374151' } },
-      y: { grid: { color: '#374151' } }
-    }
-  }
+      y: { grid: { color: '#374151' } },
+    },
+  },
 });
 ```
 
 ## 🔒 Security & Performance
 
 ### Security Features
+
 - **SQLite**: Local database, no external dependencies
 - **Input Validation**: All inputs sanitized
 - **CORS Headers**: Configurable access control
 - **No Secrets**: No API keys or credentials required
 
 ### Performance Optimizations
+
 - **Bun Runtime**: Ultra-fast JavaScript execution
 - **SQLite Indexes**: Optimized database queries
 - **Caching**: Browser caching for static assets
@@ -269,6 +293,7 @@ new Chart(ctx, {
 ## 🚀 Deployment
 
 ### Local Development
+
 ```bash
 # Clone and run
 git clone <repository>
@@ -277,6 +302,7 @@ bun run demo
 ```
 
 ### Production Deployment
+
 ```bash
 # Build for production
 bun run build
@@ -289,6 +315,7 @@ docker run -p 3133:3133 matrix-insights
 ```
 
 ### Environment Setup
+
 ```bash
 # Install Bun
 curl -fsSL https://bun.sh/install | bash
@@ -303,6 +330,7 @@ chmod +x src/mod.ts
 ## 📈 Advanced Features
 
 ### Data Archival
+
 ```typescript
 // Automatic cleanup of old data
 await cleanupOldInsights(30); // 30 days
@@ -312,6 +340,7 @@ bun src/mod.ts insights --cleanup 7
 ```
 
 ### Real-time Updates
+
 ```javascript
 // Auto-refresh every 30 seconds
 setInterval(async () => {
@@ -321,6 +350,7 @@ setInterval(async () => {
 ```
 
 ### Export Capabilities
+
 ```bash
 # Export to JSON
 curl http://localhost:3133/data.json > insights.json
@@ -335,6 +365,7 @@ bun src/mod.ts insights --html > dashboard.html
 ## 🛠️ Troubleshooting
 
 ### Common Issues
+
 ```bash
 # Database locked
 rm ./.matrix/insights.db
@@ -347,6 +378,7 @@ chmod +x src/mod.ts
 ```
 
 ### Debug Mode
+
 ```bash
 # Enable verbose logging
 DEBUG=1 bun src/mod.ts insights --serve
@@ -358,6 +390,7 @@ sqlite3 ./.matrix/insights.db ".schema"
 ## 🤝 Contributing
 
 ### Development Setup
+
 ```bash
 # Fork and clone
 git clone <your-fork>
@@ -373,6 +406,7 @@ bun run demo
 ```
 
 ### Code Style
+
 - **TypeScript**: Strong typing preferred
 - **ESLint**: Use provided configuration
 - **Tests**: Add unit tests for new features

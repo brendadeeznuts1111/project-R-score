@@ -18,7 +18,6 @@
     "smoke": "bun run --filter=@bun-toml/core smoke && bun run --filter=@bun-toml/rss smoke",
     "dev:dashboard": "bun run --filter=@bun-toml/dashboard dev",
     "changeset": "echo 'Use changeset CLI for versioning'",
-    "cli:v1.3.7": "bun packages/cli/src/bun-v1.3.7-cli.ts",
     "pack:global": "bun scripts/prepare-global-package.ts",
     "dashboard": "bun --hot dashboard.tsx",
     "dashboard:profile": "bun --cpu-prof-md --hot dashboard.tsx",
@@ -27,8 +26,6 @@
     "enterprise:smol": "HTTPS_PROXY=https://user:pass@corporate-proxy.company:8080 bun --smol --hot enterprise-dashboard.tsx",
     "spectrum": "bun --hot --cpu-prof-md --smol bunmark-dashboard.tsx",
     "spectrum:proxy": "HTTPS_PROXY=https://proxy.company:8080 bun --hot --cpu-prof-md --smol bunmark-dashboard.tsx",
-    "v1.3.7": "bun --hot --cpu-prof-md v1.3.7-features.tsx",
-    "v1.3.7:proxy": "HTTPS_PROXY=https://proxy.company:8080 bun --hot --cpu-prof-md v1.3.7-features.tsx",
     "cli": "bun bunmark-cli.ts",
     "cli:start": "bun bunmark-cli.ts start",
     "cli:list": "bun bunmark-cli.ts list",
@@ -44,9 +41,16 @@
     "security:hardened": "bun --port 443 --max-http-header-size=32768 --dns-result-order=ipv4first --use-system-ca --hot security-matrix-dashboard.tsx",
     "security:enterprise": "HTTPS_PROXY=https://proxy.company:8080 REDIS_URL=redis://localhost:6379 POSTGRES_URL=postgres://localhost:5432 bun --port 8443 --max-http-header-size=32768 --dns-result-order=ipv4first --use-system-ca --fetch-preconnect=https://api.github.com --fetch-preconnect=https://api.stripe.com --hot security-matrix-dashboard.tsx"
   },
+  "catalog": {
+    "@types/bun": "1.4.5",
+    "bun-types": "1.4.5",
+    "prettier": "3.9.6",
+    "typescript": "7.0.2"
+  },
   "devDependencies": {
-    "@types/bun": "latest",
-    "typescript": "5.9.3"
+    "@types/bun": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
   },
   "engines": {
     "bun": ">=1.3.8"

@@ -1,5 +1,5 @@
 // validators/secrets-syntax.ts
-import type { SecretVar, ValidationResult } from "./types/toml-secrets";
+import type { SecretVar, ValidationResult } from "../../types/toml-secrets";
 
 export const BUN_SECRETS_SYNTAX = {
 	// VALID: ${VAR:-default} or ${VAR}

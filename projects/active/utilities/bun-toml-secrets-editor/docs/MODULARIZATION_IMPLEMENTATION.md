@@ -58,9 +58,26 @@ EOF
 
 ```typescript
 // packages/core/src/index.ts
-export { resolveSecretsDir, resolveConfigFile, resolveProfile, resolveAllConfig, formatConfigSummary } from "./config/secrets-config-resolver.js";
-export { resolveTemplate, validateTemplate, generateSecretReport, createTemplate } from "./config/template-engine.js";
-export { getContext, getUserProfilePath, resolveSecretsPath, initializeSecretsStructure, type SecretsContext } from "./secrets/context-resolver.js";
+export {
+  resolveSecretsDir,
+  resolveConfigFile,
+  resolveProfile,
+  resolveAllConfig,
+  formatConfigSummary,
+} from './config/secrets-config-resolver.js';
+export {
+  resolveTemplate,
+  validateTemplate,
+  generateSecretReport,
+  createTemplate,
+} from './config/template-engine.js';
+export {
+  getContext,
+  getUserProfilePath,
+  resolveSecretsPath,
+  initializeSecretsStructure,
+  type SecretsContext,
+} from './secrets/context-resolver.js';
 ```
 
 ### Phase 4: Setup RSS Package
@@ -182,18 +199,18 @@ export function printLogo(): void {
 
 ```typescript
 // packages/cli/src/assets/banner.ts
-import { readFileSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { readFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export function getBanner(): string {
   try {
-    return readFileSync(join(__dirname, "banner.txt"), "utf-8");
+    return readFileSync(join(__dirname, 'banner.txt'), 'utf-8');
   } catch {
     // Fallback if file not found
-    return "Golden Template v1.3.7";
+    return 'Golden Template v1.3.7';
   }
 }
 ```
@@ -212,15 +229,15 @@ export function getBanner(): string {
 // packages/templates/src/assets/templates.ts
 // Base64 encoded template files
 export const templates = {
-  "bun-secrets": "UEsDBBQAAAAIA...", // zip of template
-  "golden-v137": "W2NvbW1vbl0K...", // toml base64
+  'bun-secrets': 'UEsDBBQAAAAIA...', // zip of template
+  'golden-v137': 'W2NvbW1vbl0K...', // toml base64
 };
 
 export function extractTemplate(name: string, targetDir: string): void {
   const base64 = templates[name as keyof typeof templates];
   if (!base64) throw new Error(`Template ${name} not found`);
-  
-  const buffer = Buffer.from(base64, "base64");
+
+  const buffer = Buffer.from(base64, 'base64');
   // Extract to targetDir...
 }
 ```
@@ -269,9 +286,9 @@ const packages = readdirSync(packagesDir);
 
 for (const pkg of packages) {
   console.log(`Publishing @golden/${pkg}...`);
-  
+
   const proc = Bun.spawn([
-    "bun", "publish", 
+    "bun", "publish",
     `--filter", `@golden/${pkg}`,
     "--access", "public"
   ], {
@@ -279,7 +296,7 @@ for (const pkg of packages) {
     stdout: "inherit",
     stderr: "inherit",
   });
-  
+
   await proc.exited;
 }
 
@@ -297,7 +314,7 @@ bun add @golden/core
 ```
 
 ```typescript
-import { resolveSecretsDir } from "@golden/core/config";
+import { resolveSecretsDir } from '@golden/core/config';
 
 const config = resolveSecretsDir();
 console.log(config.path);
@@ -310,8 +327,8 @@ bun add @golden/core @golden/rss
 ```
 
 ```typescript
-import { loadGoldenTemplate } from "@golden/core";
-import { RSSSecretsManager } from "@golden/rss/integration";
+import { loadGoldenTemplate } from '@golden/core';
+import { RSSSecretsManager } from '@golden/rss/integration';
 ```
 
 ### 3. Full CLI
@@ -334,7 +351,7 @@ bun add @golden/ui
 ```
 
 ```typescript
-import { TableFormatterV137 } from "@golden/ui/table";
+import { TableFormatterV137 } from '@golden/ui/table';
 
 const table = new TableFormatterV137();
 ```
@@ -372,12 +389,12 @@ git checkout v1.3.7-monolith
 
 ## Timeline
 
-| Phase | Duration | Tasks |
-|-------|----------|-------|
-| Setup | 1 day | Create structure, move files |
-| Testing | 2 days | Fix imports, run tests |
-| Polish | 1 day | READMEs, examples |
-| Publish | 1 day | npm publish, verification |
+| Phase   | Duration | Tasks                        |
+| ------- | -------- | ---------------------------- |
+| Setup   | 1 day    | Create structure, move files |
+| Testing | 2 days   | Fix imports, run tests       |
+| Polish  | 1 day    | READMEs, examples            |
+| Publish | 1 day    | npm publish, verification    |
 
 **Total: ~1 week for full migration**
 

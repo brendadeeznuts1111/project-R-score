@@ -9,6 +9,7 @@ Quick solutions to common problems with the Enhanced Matrix CLI.
 ## 🚀 Installation & Setup Issues
 
 ### **Dependencies Not Installing**
+
 ```bash
 # Clear cache and reinstall
 bun rm -rf node_modules bun.lock
@@ -23,6 +24,7 @@ node --version
 ```
 
 ### **Permission Errors**
+
 ```bash
 # Fix permissions on Unix systems
 chmod +x scripts/*.sh
@@ -33,6 +35,7 @@ sudo chown -R $USER:$USER ~/.matrix/
 ```
 
 ### **Configuration Not Found**
+
 ```bash
 # Reset configuration
 rm -rf ~/.matrix/
@@ -48,6 +51,7 @@ cat config.toml
 ## 👤 Profile Management Issues
 
 ### **Profile Not Found**
+
 ```bash
 # Check available profiles
 bun run matrix:profile:list
@@ -61,6 +65,7 @@ bun run matrix:profile:create your-profile-name
 ```
 
 ### **Validation Failed**
+
 ```bash
 # Analyze profile to see validation issues
 bun run matrix:profile:analyze profile-name
@@ -76,6 +81,7 @@ bun run matrix:analytics:dashboard
 ```
 
 ### **Profile Apply Errors**
+
 ```bash
 # Check profile syntax
 cat profiles/your-profile.json | jq .
@@ -92,6 +98,7 @@ env | grep MATRIX_
 ## 📊 Analytics Issues
 
 ### **No Data in Dashboard**
+
 ```bash
 # Check if analytics is enabled
 grep -i analytics config.toml
@@ -109,6 +116,7 @@ bun run matrix:analytics:dashboard
 ```
 
 ### **Export Errors**
+
 ```bash
 # Check file permissions
 ls -la ~/.matrix/analytics/
@@ -122,6 +130,7 @@ df -h
 ```
 
 ### **Report Generation Fails**
+
 ```bash
 # Check time range format
 bun run matrix:analytics:report --time-range=24h
@@ -139,6 +148,7 @@ tail logs/matrix.log
 ## 🛡️ Security Issues
 
 ### **Security Scan Fails**
+
 ```bash
 # Check security configuration
 grep -i security config.toml
@@ -155,6 +165,7 @@ bun run matrix:analytics:dashboard
 ```
 
 ### **False Positive Threats**
+
 ```bash
 # Review threat details
 bun run matrix:security:threats --limit=10
@@ -170,6 +181,7 @@ threat_sensitivity = "medium"  # From "high"
 ```
 
 ### **User Blocking Issues**
+
 ```bash
 # Check blocked users
 bun run matrix:security:status
@@ -186,6 +198,7 @@ grep username ~/.matrix/security/threats.jsonl
 ## 🤖 Automation Issues
 
 ### **Workflow Not Found**
+
 ```bash
 # List available workflows
 bun run matrix:automation:list
@@ -199,6 +212,7 @@ bun run matrix:automation:list
 ```
 
 ### **Execution Fails**
+
 ```bash
 # Check workflow status
 bun run matrix:automation:status
@@ -214,6 +228,7 @@ cat ~/.matrix/workflows/your-workflow.json | jq .
 ```
 
 ### **Workflow Steps Failing**
+
 ```bash
 # Check step execution details
 bun run matrix:automation:logs --execution=exec_123
@@ -234,6 +249,7 @@ grep timeout config.toml
 ## 🔧 Configuration Issues
 
 ### **Config File Not Found**
+
 ```bash
 # Create default config
 bun run matrix:config:generate --template=basic --output=config.toml
@@ -247,6 +263,7 @@ MATRIX_CONFIG_PATH=/full/path/to/config.toml bun run matrix:analytics:dashboard
 ```
 
 ### **Invalid Configuration**
+
 ```bash
 # Validate TOML syntax
 bun run matrix:config:generate --template=basic --output=test.toml
@@ -260,6 +277,7 @@ cp example-config.toml config.toml
 ```
 
 ### **Environment Variables**
+
 ```bash
 # Check current environment
 env | grep MATRIX_
@@ -280,6 +298,7 @@ bun run env | grep MATRIX_
 ## 📱 Performance Issues
 
 ### **Slow Dashboard Loading**
+
 ```bash
 # Check analytics file size
 ls -lh ~/.matrix/analytics/events.jsonl
@@ -296,6 +315,7 @@ df -h
 ```
 
 ### **Memory Usage High**
+
 ```bash
 # Check process memory
 ps aux | grep matrix
@@ -309,6 +329,7 @@ rm -rf ~/.matrix/cache/
 ```
 
 ### **Disk Space Issues**
+
 ```bash
 # Check disk usage
 du -sh ~/.matrix/
@@ -326,6 +347,7 @@ gzip ~/.matrix/analytics/events.jsonl
 ## 🌐 Network & Connectivity
 
 ### **API Connection Issues**
+
 ```bash
 # Check network connectivity
 curl -I https://api.example.com
@@ -340,6 +362,7 @@ netsh advfirewall show allprofiles
 ```
 
 ### **Remote Profile Issues**
+
 ```bash
 # Test remote connection
 curl -X GET https://your-server.com/profiles/
@@ -356,6 +379,7 @@ openssl s_client -connect your-server.com:443
 ## 🐛 Debug Mode
 
 ### **Enable Debug Logging**
+
 ```bash
 # Set debug level
 export MATRIX_LOG_LEVEL="debug"
@@ -370,6 +394,7 @@ tail -f logs/security.log
 ```
 
 ### **Diagnostic Commands**
+
 ```bash
 # System information
 bun run matrix:diagnostic
@@ -389,6 +414,7 @@ bun run matrix:version
 ## 🔄 Reset & Recovery
 
 ### **Full Reset**
+
 ```bash
 # Backup current data
 cp -r ~/.matrix/ ~/.matrix.backup/
@@ -403,6 +429,7 @@ bun run matrix:analytics:dashboard
 ```
 
 ### **Selective Reset**
+
 ```bash
 # Reset analytics only
 rm ~/.matrix/analytics/*
@@ -423,6 +450,7 @@ rm profiles.db
 ## 📞 Getting Help
 
 ### **Command Help**
+
 ```bash
 # General help
 matrix --help
@@ -435,6 +463,7 @@ matrix profile --help
 ```
 
 ### **Community Support**
+
 ```bash
 # Check GitHub issues
 open https://github.com/your-org/bun-toml-secrets-editor/issues
@@ -447,6 +476,7 @@ open docs/README.md
 ```
 
 ### **Report Issues**
+
 ```bash
 # Generate diagnostic report
 bun run matrix:diagnostic --output=diagnostic.json
@@ -463,6 +493,7 @@ uname -a
 ## 🎯 Prevention Tips
 
 ### **Regular Maintenance**
+
 ```bash
 # Weekly cleanup
 bun run matrix:maintenance --cleanup
@@ -475,6 +506,7 @@ bun run matrix:security:report --output=quarterly-security.json
 ```
 
 ### **Monitoring Setup**
+
 ```bash
 # Set up monitoring
 bun run matrix:monitor:setup
@@ -491,6 +523,7 @@ bun run matrix:health --continuous
 ## 🆘 Emergency Procedures
 
 ### **Security Incident**
+
 ```bash
 # Immediate security scan
 bun run matrix:security:scan
@@ -507,6 +540,7 @@ bun run matrix:security:monitor --continuous
 ```
 
 ### **System Failure**
+
 ```bash
 # Emergency backup
 bun run matrix:backup:create --emergency
@@ -521,4 +555,6 @@ bun run matrix:analytics:dashboard
 
 ---
 
-**🔧 This troubleshooting guide covers the most common issues. For specific problems not covered here, check the [API Reference](./API_REFERENCE.md) or open an issue on GitHub.**
+**🔧 This troubleshooting guide covers the most common issues. For specific
+problems not covered here, check the [API Reference](./API_REFERENCE.md) or open
+an issue on GitHub.**

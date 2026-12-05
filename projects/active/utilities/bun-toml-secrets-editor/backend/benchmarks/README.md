@@ -1,10 +1,13 @@
 # 🚀 Bun v1.3.7 Performance Benchmarks
 
-This directory contains comprehensive benchmarks that demonstrate the performance improvements in Bun v1.3.7 and how they're leveraged in our backend implementation.
+This directory contains comprehensive benchmarks that demonstrate the
+performance improvements in Bun v1.3.7 and how they're leveraged in our backend
+implementation.
 
 ## 📊 Available Benchmarks
 
 ### 1. **Core Optimizations Benchmark** (`bun-v1.3.7-benchmarks.js`)
+
 Tests the fundamental Bun v1.3.7 optimizations:
 
 - **Buffer.from()**: Up to 50% faster with arrays
@@ -16,9 +19,11 @@ Tests the fundamental Bun v1.3.7 optimizations:
 - **JSONL streaming**: Optimized line-delimited JSON
 
 ### 2. **Backend Code Comparison** (`backend-comparison.js`)
+
 Real-world performance testing of our actual backend services:
 
-- **Risk Engine Service**: Application processing with optimized feature extraction
+- **Risk Engine Service**: Application processing with optimized feature
+  extraction
 - **Analytics Service**: Real-time metrics collection and aggregation
 - **Security Service**: Threat detection and validation processing
 - **Webhook Processing**: External service integration performance
@@ -28,6 +33,7 @@ Real-world performance testing of our actual backend services:
 ## 🏃‍♂️ Running Benchmarks
 
 ### Quick Start
+
 ```bash
 # Run all benchmarks
 bun run benchmark:all
@@ -40,6 +46,7 @@ bun run benchmark:backend
 ```
 
 ### Individual Benchmarks
+
 ```bash
 # Core Bun v1.3.7 optimizations
 bun benchmarks/bun-v1.3.7-benchmarks.js
@@ -54,25 +61,28 @@ bun benchmarks/run-benchmarks.js
 ## 📈 Expected Results
 
 ### Core Optimizations
-| Operation | Performance Gain | Real-World Impact |
-|-----------|------------------|-------------------|
-| Buffer.from() | ~50% faster | Large dataset processing |
-| Array.from() | ~2x faster | Feature processing |
-| array.flat() | ~3x faster | Nested data handling |
-| String padding | ~90% faster | Report formatting |
-| async/await | ~35% faster | Parallel processing |
+
+| Operation      | Performance Gain | Real-World Impact        |
+| -------------- | ---------------- | ------------------------ |
+| Buffer.from()  | ~50% faster      | Large dataset processing |
+| Array.from()   | ~2x faster       | Feature processing       |
+| array.flat()   | ~3x faster       | Nested data handling     |
+| String padding | ~90% faster      | Report formatting        |
+| async/await    | ~35% faster      | Parallel processing      |
 
 ### Backend Performance
-| Service | Processing Time | Optimization Impact |
-|---------|----------------|-------------------|
-| Risk Assessment | <850ms | Sub-second decisions |
-| Analytics Collection | <100ms | Real-time updates |
-| Security Validation | <20ms | Instant threat detection |
-| Webhook Delivery | <200ms | Reliable integration |
+
+| Service              | Processing Time | Optimization Impact      |
+| -------------------- | --------------- | ------------------------ |
+| Risk Assessment      | <850ms          | Sub-second decisions     |
+| Analytics Collection | <100ms          | Real-time updates        |
+| Security Validation  | <20ms           | Instant threat detection |
+| Webhook Delivery     | <200ms          | Reliable integration     |
 
 ## 🔧 Technical Details
 
 ### Benchmark Methodology
+
 1. **Data Generation**: Realistic test data matching production scenarios
 2. **Timing**: High-precision performance timing with `performance.now()`
 3. **Comparison**: Optimized vs standard implementation comparison
@@ -80,11 +90,13 @@ bun benchmarks/run-benchmarks.js
 5. **Real-World Testing**: Actual backend service implementations
 
 ### Test Data Sizes
+
 - **Small**: 100-1,000 records
-- **Medium**: 1,000-10,000 records  
+- **Medium**: 1,000-10,000 records
 - **Large**: 10,000-100,000 records
 
 ### Performance Metrics
+
 - **Execution Time**: Millisecond precision timing
 - **Memory Usage**: Buffer and array operation efficiency
 - **Throughput**: Operations per second
@@ -114,6 +126,7 @@ bun benchmarks/run-benchmarks.js
 ## 🎯 Production Impact
 
 ### Real-World Benefits
+
 1. **Faster Decision Making**: Sub-850ms risk assessment
 2. **Improved User Experience**: Real-time analytics updates
 3. **Reduced Infrastructure Costs**: Higher throughput with same resources
@@ -121,6 +134,7 @@ bun benchmarks/run-benchmarks.js
 5. **Competitive Advantage**: Faster processing than competitors
 
 ### Business Metrics
+
 - **Application Processing**: 35% faster end-to-end
 - **Real-Time Analytics**: 90% faster metric calculations
 - **Security Validation**: 50% faster threat detection
@@ -130,6 +144,7 @@ bun benchmarks/run-benchmarks.js
 ## 🔍 Analysis Tools
 
 ### Performance Profiling
+
 ```bash
 # Profile with Bun's built-in tools
 bun --profile benchmarks/bun-v1.3.7-benchmarks.js
@@ -139,7 +154,9 @@ bun --heap-prof benchmarks/backend-comparison.js
 ```
 
 ### Custom Metrics
+
 The benchmarks include detailed performance tracking:
+
 - Operation timing
 - Memory usage patterns
 - Throughput measurements
@@ -148,6 +165,7 @@ The benchmarks include detailed performance tracking:
 ## 📝 Contributing
 
 ### Adding New Benchmarks
+
 1. Create a new benchmark file in the `benchmarks/` directory
 2. Follow the established pattern for timing and comparison
 3. Include both optimized and standard implementations
@@ -155,6 +173,7 @@ The benchmarks include detailed performance tracking:
 5. Update this README with documentation
 
 ### Benchmark Standards
+
 - Use `performance.now()` for precise timing
 - Test multiple data sizes
 - Include error handling
@@ -164,18 +183,21 @@ The benchmarks include detailed performance tracking:
 ## 🚀 Production Deployment
 
 ### Before Production
+
 1. Run full benchmark suite: `npm run benchmark:all`
 2. Verify performance meets requirements
 3. Monitor for regressions
 4. Document baseline performance
 
 ### Monitoring
+
 - Track key performance metrics in production
 - Set up alerts for performance degradation
 - Regular benchmark runs to catch regressions
 - Compare against baseline measurements
 
 ### Quick Commands
+
 - Run full benchmark suite: `bun run benchmark:all`
 - Core optimizations: `bun run benchmark:core`
 - Backend comparison: `bun run benchmark:backend`
@@ -189,4 +211,6 @@ The benchmarks include detailed performance tracking:
 
 ---
 
-**🎉 These benchmarks demonstrate that our backend implementation fully leverages Bun v1.3.7's performance optimizations for maximum speed and efficiency!**
+**🎉 These benchmarks demonstrate that our backend implementation fully
+leverages Bun v1.3.7's performance optimizations for maximum speed and
+efficiency!**

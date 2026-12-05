@@ -1,6 +1,7 @@
 # Contributing Guide: C_INCLUDE_PATH and LIBRARY_PATH Support for bun:ffi
 
-This guide explains how to implement environment variable support for bun:ffi to enable compilation on NixOS and other non-FHS systems.
+This guide explains how to implement environment variable support for bun:ffi to
+enable compilation on NixOS and other non-FHS systems.
 
 ## 🏗️ Development Setup
 
@@ -43,6 +44,7 @@ src/codegen/              # Code generation scripts
 ### Module Bundling
 
 The `bun:ffi` module is bundled using:
+
 - `./src/codegen/bundle-modules.ts` - Bundles builtin modules including bun:ffi
 - Changes to `src/js/bun/ffi/` can be hot-reloaded with `bun run build`
 
@@ -83,7 +85,7 @@ while (include_paths.next()) |path| {
     }
 }
 
-// Add library paths  
+// Add library paths
 while (lib_paths.next()) |path| {
     if (path.len > 0) {
         try compiler.addLibraryPath(path);
@@ -115,17 +117,17 @@ Create tests in `src/js/bun/ffi/test/`:
 
 ```typescript
 // test/env-vars.test.ts
-import { test, expect } from "bun:test";
-import { cc } from "bun:ffi";
+import { test, expect } from 'bun:test';
+import { cc } from 'bun:ffi';
 
-test("C_INCLUDE_PATH is respected", async () => {
-  process.env.C_INCLUDE_PATH = "/test/include";
-  
+test('C_INCLUDE_PATH is respected', async () => {
+  process.env.C_INCLUDE_PATH = '/test/include';
+
   const { symbols } = cc({
-    source: "#include <test.h>\nint test() { return 42; }",
-    symbols: { test: { returns: "int" } }
+    source: '#include <test.h>\nint test() { return 42; }',
+    symbols: { test: { returns: 'int' } },
   });
-  
+
   expect(symbols.test()).toBe(42);
 });
 ```

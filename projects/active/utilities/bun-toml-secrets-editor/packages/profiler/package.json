@@ -9,7 +9,7 @@
 	"scripts": {
 		"build": "bun build ./src/index.ts --compile --outfile ./dist/profiler",
 		"test": "bun test",
-		"smoke": "bun -e \"import { V137ProfileRssIntegration } from './src/integration/v137-profile-rss-integration.ts'; new V137ProfileRssIntegration(); console.log('✓ Profiler smoke passed')\""
+		"smoke": "bun -e \"import { ProfileRssIntegration } from './src/index.ts'; new ProfileRssIntegration(); console.log('✓ Profiler smoke passed')\""
 	},
 	"dependencies": {
 		"@bun-toml/core": "workspace:*"

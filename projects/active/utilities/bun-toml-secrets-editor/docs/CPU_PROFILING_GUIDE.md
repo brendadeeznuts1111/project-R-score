@@ -2,7 +2,8 @@
 
 ## Overview
 
-Bun v1.3.7 introduces powerful CPU profiling capabilities that help you identify performance bottlenecks in your Golden Template configuration loading.
+Bun v1.3.7 introduces powerful CPU profiling capabilities that help you identify
+performance bottlenecks in your Golden Template configuration loading.
 
 ## 🚀 Quick Start
 
@@ -37,20 +38,21 @@ Generated automatically with `--cpu-prof-md`:
 # CPU Profile
 
 | Duration | Samples | Interval | Functions |
-|----------|---------|----------|----------|
-| 3.4ms | 3 | 1.0ms | 13 |
+| -------- | ------- | -------- | --------- |
+| 3.4ms    | 3       | 1.0ms    | 13        |
 
 **Top 10:** `fetch` 34.2%, `requestFetch` 33.6%, `serve` 32.0%
 
 ## Hot Functions (Self Time)
 
-| Self% | Self | Total% | Total | Function | Location |
-|------:|-----:|-------:|------:|----------|----------|
-| 34.2% | 1.1ms | 34.2% | 1.1ms | `fetch` | `[native code]` |
-| 33.6% | 1.1ms | 67.9% | 2.3ms | `requestFetch` | `[native code]` |
+| Self% |  Self | Total% | Total | Function       | Location        |
+| ----: | ----: | -----: | ----: | -------------- | --------------- |
+| 34.2% | 1.1ms |  34.2% | 1.1ms | `fetch`        | `[native code]` |
+| 33.6% | 1.1ms |  67.9% | 2.3ms | `requestFetch` | `[native code]` |
 ```
 
 **Key Metrics:**
+
 - **Self%**: Time spent in function itself
 - **Total%**: Time including child calls
 - **Hot Functions**: Functions consuming most CPU
@@ -68,6 +70,7 @@ Open `.cpuprofile` files in Chrome DevTools:
 ```
 
 **Visual Analysis:**
+
 - Flame charts showing call stacks
 - Timeline view of execution
 - Interactive zoom and filtering
@@ -93,7 +96,7 @@ bun run golden:init:profile
 
 # Output:
 # 📊 Profiling configuration loading...
-# 
+#
 # ⏱️  Performance Results (10 iterations):
 #    Average: 0.65ms
 #    Min: 0.34ms
@@ -120,6 +123,7 @@ bun run golden:init:profile
 ```
 
 **Analysis:**
+
 - ✅ Well within 500ms budget
 - ✅ v1.3.7 optimizations active
 - 🎯 Excellent performance
@@ -129,14 +133,15 @@ bun run golden:init:profile
 ```markdown
 ## Hot Functions (Self Time)
 
-| Self% | Self | Function |
-|------:|-----:|----------|
-| 34.2% | 1.1ms | `fetch` |
+| Self% |  Self | Function       |
+| ----: | ----: | -------------- |
+| 34.2% | 1.1ms | `fetch`        |
 | 33.6% | 1.1ms | `requestFetch` |
-| 32.0% | 1.1ms | `serve` |
+| 32.0% | 1.1ms | `serve`        |
 ```
 
 **Analysis:**
+
 - Most time spent in network operations (`fetch`)
 - Consider caching if RSS feeds are static
 - DNS prefetching may help
@@ -147,10 +152,10 @@ bun run golden:init:profile
 
 ```typescript
 // profile-config.ts
-import { loadGoldenTemplate } from "./src/config/golden-template-loader.js";
+import { loadGoldenTemplate } from './src/config/golden-template-loader.js';
 
 const start = performance.now();
-await loadGoldenTemplate("./config/golden.toml", { profile: "production" });
+await loadGoldenTemplate('./config/golden.toml', { profile: 'production' });
 const duration = performance.now() - start;
 
 console.log(`Config loaded in ${duration.toFixed(2)}ms`);
@@ -166,7 +171,7 @@ bun --cpu-prof-md run profile-config.ts
 ```typescript
 // Profile secret resolution
 const secretStart = performance.now();
-const secret = await getWithFallback("api", "key", "production");
+const secret = await getWithFallback('api', 'key', 'production');
 console.log(`Secret resolved in ${performance.now() - secretStart}ms`);
 
 // Profile template parsing
@@ -179,11 +184,11 @@ console.log(`TOML parsed in ${performance.now() - parseStart}ms`);
 
 Based on Bun v1.3.7 benchmarks:
 
-| Operation | Target | Excellent | Good | Needs Work |
-|-----------|--------|-----------|------|------------|
-| Template Resolution | 500ms | <350ms | <500ms | >500ms |
-| RSS Fetch | 1000ms | <500ms | <1000ms | >1000ms |
-| Secret Resolution | 100ms | <50ms | <100ms | >100ms |
+| Operation           | Target | Excellent | Good    | Needs Work |
+| ------------------- | ------ | --------- | ------- | ---------- |
+| Template Resolution | 500ms  | <350ms    | <500ms  | >500ms     |
+| RSS Fetch           | 1000ms | <500ms    | <1000ms | >1000ms    |
+| Secret Resolution   | 100ms  | <50ms     | <100ms  | >100ms     |
 
 ## 🎓 Best Practices
 
@@ -216,6 +221,7 @@ bun --cpu-prof-md --cpu-prof-name=optimized run app.ts
 ### 4. Focus on Hot Functions
 
 From the profile, focus on functions with:
+
 - High **Self%** (actual work done)
 - High **Total%** (including children)
 - Called frequently
@@ -225,12 +231,12 @@ From the profile, focus on functions with:
 ### RSS Feed Loading
 
 ```markdown
-| 34.2% | fetch | Network request
-| 15.3% | parseFeed | XML parsing
-| 8.7%  | dns.lookup | DNS resolution
+| 34.2% | fetch | Network request | 15.3% | parseFeed | XML parsing | 8.7% |
+dns.lookup | DNS resolution
 ```
 
 **Solutions:**
+
 - Enable DNS prefetching
 - Use feed caching
 - Parallel fetch with `Promise.all()`
@@ -238,24 +244,24 @@ From the profile, focus on functions with:
 ### Secret Resolution
 
 ```markdown
-| 45.2% | readFile | File I/O
-| 23.1% | JSON.parse | Parsing
-| 12.4% | path.resolve | Path resolution
+| 45.2% | readFile | File I/O | 23.1% | JSON.parse | Parsing | 12.4% |
+path.resolve | Path resolution
 ```
 
 **Solutions:**
+
 - Cache resolved secrets
 - Use in-memory store for frequently accessed secrets
 
 ### Template Parsing
 
 ```markdown
-| 52.3% | Bun.TOML.parse | TOML parsing
-| 28.7% | regex.match | Secret pattern matching
-| 11.2% | string.replace | Template substitution
+| 52.3% | Bun.TOML.parse | TOML parsing | 28.7% | regex.match | Secret pattern
+matching | 11.2% | string.replace | Template substitution
 ```
 
 **Solutions:**
+
 - Cache parsed templates
 - Pre-compile secret patterns
 
@@ -283,6 +289,7 @@ cat profiles/CPU.xxx.md
 ```
 
 **Key Takeaways:**
+
 - ✅ Bun v1.3.7 makes profiling effortless
 - ✅ Markdown format is human-readable
 - ✅ Chrome DevTools format for deep analysis
@@ -290,4 +297,4 @@ cat profiles/CPU.xxx.md
 
 ---
 
-**Next:** Check `docs/BUN_V1.3.7_INTEGRATION.md` for complete feature overview.
+**Next:** Check `README.md` for complete feature overview.

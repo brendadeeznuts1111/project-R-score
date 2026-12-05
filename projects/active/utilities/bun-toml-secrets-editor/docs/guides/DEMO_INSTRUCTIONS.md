@@ -1,25 +1,32 @@
 # 🚀 Quick Demo Instructions
 
 ## The Issue
-You're trying to run the demo commands from the wrong directory! The scripts are located in the `backend/` subdirectory.
+
+You're trying to run the demo commands from the wrong directory! The scripts are
+located in the `backend/` subdirectory.
 
 ## Quick Fix
 
 ### Option 1: Navigate to Backend Directory
+
 ```bash
 cd backend
 bun run features:demo
-bun run features:http  
+bun run features:http
 bun run features:buffer
 ```
 
 ### Option 2: Use the Demo Runner Script
+
 ```bash
 ./run-demo.sh
 ```
-This script will navigate to the correct directory and let you choose what to run.
+
+This script will navigate to the correct directory and let you choose what to
+run.
 
 ### Option 3: Run from Anywhere
+
 ```bash
 # From project root:
 cd backend && bun run features:demo && cd ..
@@ -34,7 +41,7 @@ cd backend && bun run features:demo && bun run features:http && bun run features
 # Feature demonstrations
 bun run features:demo      # Core features
 bun run features:http      # HTTP features
-bun run features:buffer    # Buffer optimization  
+bun run features:buffer    # Buffer optimization
 bun run features:complete  # ALL features together ⭐
 
 # Performance testing

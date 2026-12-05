@@ -2,13 +2,15 @@
 
 ## 🎯 Overview
 
-The RSS Profiling Workflow provides comprehensive performance analysis for RSS feeds with shareable markdown reports, automated analysis, and CLI integration.
+The RSS Profiling Workflow provides comprehensive performance analysis for RSS
+feeds with shareable markdown reports, automated analysis, and CLI integration.
 
 ---
 
 ## 📋 Workflow Steps
 
 ### **1. Profile RSS Feed Performance**
+
 ```bash
 # Profile any RSS feed
 bun run rss:profile:markdown https://example.com/feed.xml
@@ -20,6 +22,7 @@ bun run rss:profile:markdown:cnn       # CNN News
 ```
 
 ### **2. Analyze Generated Report**
+
 ```bash
 # View the latest profile
 cat profiles/rss-profile-[ID].md
@@ -32,12 +35,14 @@ grep -A 10 "## Summary" profiles/rss-profile-*.md
 ```
 
 ### **3. Performance Optimization**
+
 - Review **Hot Functions** section for bottlenecks
 - Check **File Breakdown** for optimization targets
 - Follow **RSS Optimization Recommendations**
 - Compare performance across different feeds
 
 ### **4. Share & Document**
+
 - Attach markdown reports to GitHub issues
 - Share with team for performance reviews
 - Use LLM analysis for optimization suggestions
@@ -48,6 +53,7 @@ grep -A 10 "## Summary" profiles/rss-profile-*.md
 ## 🚀 CLI Integration
 
 ### **Direct CLI Commands**
+
 ```bash
 # Matrix CLI integration
 matrix rss profile <feed-url> [--output-dir=<path>] [--sampling=<microseconds>]
@@ -62,6 +68,7 @@ matrix rss profile <url> --verbose --export-json --compare-baseline
 ```
 
 ### **Workflow Automation**
+
 ```bash
 # Automated performance monitoring
 matrix rss monitor --feeds=feeds.txt --interval=3600 --output-dir=daily-profiles
@@ -78,18 +85,21 @@ matrix rss regression --baseline=baseline.md --current=current.md
 ## 📊 Report Analysis
 
 ### **Key Metrics**
+
 - **Duration**: Total fetch time in milliseconds
 - **Feed Items**: Number of items parsed
 - **Cache Status**: Fetch source (cache/network)
 - **Samples**: CPU profiling samples collected
 
 ### **Performance Insights**
+
 - **Hot Functions**: Top CPU consumers with percentages
 - **File Breakdown**: Time distribution by source files
 - **Call Tree**: Hierarchical execution flow
 - **Optimization Recommendations**: Actionable suggestions
 
 ### **Optimization Targets**
+
 1. **RegExp Operations**: High `[Symbol.match]` usage
 2. **Network I/O**: `fetch` operation timing
 3. **XML Parsing**: Item counting performance
@@ -100,6 +110,7 @@ matrix rss regression --baseline=baseline.md --current=current.md
 ## 🔧 Configuration
 
 ### **Default Settings**
+
 ```javascript
 // RSS Profiler Configuration
 {
@@ -111,6 +122,7 @@ matrix rss regression --baseline=baseline.md --current=current.md
 ```
 
 ### **Custom Configuration**
+
 ```bash
 # Set custom sampling interval
 RSS_SAMPLING_INTERVAL=100 bun run rss:profile:markdown <url>
@@ -127,16 +139,19 @@ RSS_TIMEOUT=60000 bun run rss:profile:markdown <url>
 ## 📈 Use Cases
 
 ### **Development Teams**
+
 - **Performance Regression Testing**: Catch slowdowns early
 - **Feed Optimization**: Identify parsing bottlenecks
 - **Architecture Decisions**: Data-driven performance choices
 
 ### **DevOps Engineers**
+
 - **SLA Monitoring**: Ensure feed performance targets
 - **Capacity Planning**: Resource usage analysis
 - **Incident Response**: Performance issue diagnosis
 
 ### **Security Teams**
+
 - **Anomaly Detection**: Unusual performance patterns
 - **Resource Monitoring**: CPU and memory usage tracking
 - **Compliance Reporting**: Performance documentation
@@ -146,6 +161,7 @@ RSS_TIMEOUT=60000 bun run rss:profile:markdown <url>
 ## 🔄 Automated Workflows
 
 ### **Daily Performance Monitoring**
+
 ```bash
 #!/bin/bash
 # daily-rss-monitor.sh
@@ -170,6 +186,7 @@ echo "Daily profiling complete: $OUTPUT_DIR"
 ```
 
 ### **Performance Regression Testing**
+
 ```bash
 #!/bin/bash
 # performance-regression.sh
@@ -202,11 +219,12 @@ fi
 ## 📚 Integration Examples
 
 ### **GitHub Actions Workflow**
+
 ```yaml
 name: RSS Performance Check
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
+    - cron: '0 */6 * * *' # Every 6 hours
   workflow_dispatch:
 
 jobs:
@@ -215,12 +233,12 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - uses: oven-sh/setup-bun@v1
-      
+
       - name: Profile RSS Performance
         run: |
           bun install
           bun run rss:profile:markdown:hacker
-          
+
       - name: Upload Performance Report
         uses: actions/upload-artifact@v3
         with:
@@ -229,6 +247,7 @@ jobs:
 ```
 
 ### **Slack Integration**
+
 ```bash
 #!/bin/bash
 # slack-performance-alert.sh
@@ -253,6 +272,7 @@ curl -X POST -H 'Content-type: application/json' \
 ### **Common Issues**
 
 #### **Profiling Fails**
+
 ```bash
 # Check network connectivity
 curl -I https://news.ycombinator.com/rss
@@ -265,6 +285,7 @@ ls -la profiles/
 ```
 
 #### **Empty Reports**
+
 ```bash
 # Increase sampling interval
 RSS_SAMPLING_INTERVAL=100 bun run rss:profile:markdown <url>
@@ -277,6 +298,7 @@ DEBUG=1 bun run rss:profile:markdown <url>
 ```
 
 #### **Performance Issues**
+
 ```bash
 # Check system resources
 top -p $(pgrep bun)
@@ -293,18 +315,21 @@ bun --cpu-prof-md src/cli/generate-profile.js <url>
 ## 📋 Best Practices
 
 ### **Performance Monitoring**
+
 1. **Establish Baselines**: Profile feeds during normal operations
 2. **Regular Monitoring**: Schedule automated profiling runs
 3. **Alert Thresholds**: Set alerts for performance degradation
 4. **Historical Tracking**: Archive profiles for trend analysis
 
 ### **Report Analysis**
+
 1. **Focus on Hotspots**: Prioritize high-impact optimizations
 2. **Compare Feeds**: Identify performance patterns
 3. **Track Changes**: Monitor performance over time
 4. **Share Insights**: Collaborate on optimization strategies
 
 ### **Workflow Integration**
+
 1. **CI/CD Pipeline**: Add profiling to deployment workflows
 2. **Documentation**: Include reports in performance docs
 3. **Team Training**: Educate team on report interpretation
@@ -322,6 +347,7 @@ bun --cpu-prof-md src/cli/generate-profile.js <url>
 
 ---
 
-**🚀 Transform your RSS performance monitoring with comprehensive profiling, automated analysis, and actionable insights!**
+**🚀 Transform your RSS performance monitoring with comprehensive profiling,
+automated analysis, and actionable insights!**
 
-*Last updated: January 2026*
+_Last updated: January 2026_

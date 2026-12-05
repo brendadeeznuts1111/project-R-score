@@ -9,7 +9,7 @@ export class Profiler {
 	}
 }
 
-export const V137ProfileRssIntegration = class {
+export const ProfileRssIntegration = class {
 	formatMetricsTable(metrics: any[]) {
 		return metrics.map((m) => `${m.name}: ${m.value}`).join("\n");
 	}

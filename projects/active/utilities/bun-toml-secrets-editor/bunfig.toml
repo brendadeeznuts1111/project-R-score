@@ -14,12 +14,9 @@ exact = true
 [run]
 # Shell configuration for better script handling
 shell = "system"
-# Environment injection for builds
-preload = ["./scripts/preload.ts"]
 
 [test]
 # Performance-optimized test configuration
-preload = ["./tests/setup.ts"]
 # Timeout for integration tests (RSS feeds can be slow)
 timeout = 30000
 # Coverage thresholds for enterprise quality
@@ -29,9 +26,7 @@ coverageThreshold = 80
 # Target configuration for cross-platform builds
 target = "bun"
 # Entry point for main binary
-entrypoints = ["./src/main.ts"]
-# External dependencies (don't bundle these)
-external = ["fast-xml-parser", "mitata"]
+entrypoints = ["./packages/secrets-editor/src/index.ts"]
 
 # Lockfile configuration for security
 [lockfile]

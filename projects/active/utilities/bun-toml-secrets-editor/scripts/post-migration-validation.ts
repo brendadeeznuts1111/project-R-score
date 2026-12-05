@@ -60,9 +60,9 @@ const validations: ValidationTest[] = [
 	{
 		name: "CLI package structure",
 		check: () =>
-			validatePackageStructure("packages/cli", ["index.ts", "duoplus-cli.ts"]),
+			validatePackageStructure("packages/cli", ["index.ts", "cli.ts"]),
 		required: true,
-		description: "CLI package should have Matrix and DuoPlus CLI",
+		description: "CLI package should have its entry and main CLI",
 	},
 	{
 		name: "Logger package structure",

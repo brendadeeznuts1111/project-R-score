@@ -2,7 +2,7 @@
 /**
  * RSS Profiling with R2 Storage Integration
  *
- * Integrates Bun v1.3.7 profiling API with RSS operations and Cloudflare R2 storage
+ * Integrates Bun profiling API with RSS operations and Cloudflare R2 storage
  */
 
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -97,14 +97,14 @@ class RSSR2Integration {
 		this.r2Storage = await createRSSStorageWithSecrets();
 	}
 
-	// Validate Bun v1.3.7 profiling APIs
+	// Validate Bun profiling APIs
 	async validateProfilingSchema(): Promise<{
 		cpuProfiling: boolean;
 		heapProfiling: boolean;
 		bufferOptimizations: boolean;
 		inspectorAPIs: boolean;
 	}> {
-		console.info("🔍 Validating Bun v1.3.7 profiling APIs...");
+		console.info("🔍 Validating Bun profiling APIs...");
 
 		const results = {
 			cpuProfiling: false,
@@ -338,7 +338,7 @@ class RSSR2Integration {
 				r.schemaValidation.bufferOptimizations,
 		);
 
-		report += `## Bun v1.3.7 Schema Validation\n\n`;
+		report += `## Bun Schema Validation\n\n`;
 		report += `**Overall Status**: ${schemaValid ? "✅ PASSED" : "❌ FAILED"}\n\n`;
 
 		report += `### API Availability\n`;
@@ -400,7 +400,7 @@ class RSSR2Integration {
 
 		report += `---\n\n`;
 		report += `**Integration Status**: ✅ COMPLETE\n`;
-		report += `**Bun v1.3.7 Compatibility**: ✅ VALIDATED\n`;
+		report += `**Bun Compatibility**: ✅ VALIDATED\n`;
 		report += `**RSS Workflow Ready**: ✅ PRODUCTION\n`;
 		report += `**R2 Storage Active**: ✅ CLOUD STORAGE\n`;
 

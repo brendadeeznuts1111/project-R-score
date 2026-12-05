@@ -2,7 +2,8 @@
 
 ## Overview
 
-The Bun Payment Linker API provides a comprehensive RESTful interface for enterprise-grade auto-underwriting, risk assessment, and payment processing.
+The Bun Payment Linker API provides a comprehensive RESTful interface for
+enterprise-grade auto-underwriting, risk assessment, and payment processing.
 
 ## Base URL
 
@@ -36,6 +37,7 @@ Content-Type: application/json
 ### Underwriting
 
 #### Submit Application
+
 ```bash
 POST /underwriting/applications
 Content-Type: application/json
@@ -51,16 +53,19 @@ Content-Type: application/json
 ```
 
 #### Get Applications
+
 ```bash
 GET /underwriting/applications?page=1&limit=20&status=processed
 ```
 
 #### Get Application Details
+
 ```bash
 GET /underwriting/applications/{applicationId}
 ```
 
 #### Update Decision (Manual Review)
+
 ```bash
 PATCH /underwriting/applications/{applicationId}/decision
 Content-Type: application/json
@@ -75,11 +80,13 @@ Content-Type: application/json
 ### Device Management
 
 #### List Devices
+
 ```bash
 GET /devices?status=online&region=US-East-1A
 ```
 
 #### Provision New Device
+
 ```bash
 POST /devices/provision
 Content-Type: application/json
@@ -92,6 +99,7 @@ Content-Type: application/json
 ```
 
 #### Execute ADB Command
+
 ```bash
 POST /devices/{deviceId}/adb
 Content-Type: application/json
@@ -103,11 +111,13 @@ Content-Type: application/json
 ```
 
 #### Capture Screenshot
+
 ```bash
 GET /devices/{deviceId}/screenshot?format=png
 ```
 
 #### Get SMS Messages
+
 ```bash
 GET /devices/{deviceId}/sms?limit=50&unreadOnly=true
 ```
@@ -115,6 +125,7 @@ GET /devices/{deviceId}/sms?limit=50&unreadOnly=true
 ### Stripe Integration
 
 #### Create Connected Account
+
 ```bash
 POST /stripe/connected-accounts
 Content-Type: application/json
@@ -128,6 +139,7 @@ Content-Type: application/json
 ```
 
 #### Create Account Link
+
 ```bash
 POST /stripe/account-links
 Content-Type: application/json
@@ -141,6 +153,7 @@ Content-Type: application/json
 ```
 
 #### Create Transfer
+
 ```bash
 POST /stripe/transfers
 Content-Type: application/json
@@ -155,6 +168,7 @@ Content-Type: application/json
 ### Blockchain
 
 #### Log Decision to Blockchain
+
 ```bash
 POST /blockchain/log-decision
 Content-Type: application/json
@@ -168,11 +182,13 @@ Content-Type: application/json
 ```
 
 #### Get Audit Trail
+
 ```bash
 GET /blockchain/audit-trail?applicationId=app-uuid&limit=100
 ```
 
 #### Generate Merkle Proof
+
 ```bash
 POST /blockchain/merkle-proof
 Content-Type: application/json
@@ -188,6 +204,7 @@ Content-Type: application/json
 All API responses follow a consistent format:
 
 ### Success Response
+
 ```json
 {
   "success": true,
@@ -204,6 +221,7 @@ All API responses follow a consistent format:
 ```
 
 ### Error Response
+
 ```json
 {
   "success": false,
@@ -245,6 +263,7 @@ API endpoints are rate-limited:
 ## Webhooks
 
 ### Stripe Webhooks
+
 ```bash
 POST /webhooks/stripe
 Stripe-Signature: <signature>
@@ -263,6 +282,7 @@ Content-Type: application/json
 ## SDKs and Libraries
 
 ### Node.js
+
 ```bash
 npm install bun-payment-linker-sdk
 ```
@@ -272,17 +292,18 @@ const BunPaymentLinker = require('bun-payment-linker-sdk');
 
 const client = new BunPaymentLinker({
   apiKey: 'your-api-key',
-  baseURL: 'https://api.bun-payment-linker.com/v1'
+  baseURL: 'https://api.bun-payment-linker.com/v1',
 });
 
 const application = await client.underwriting.submitApplication({
   name: 'John Doe',
   ssn: '123-45-6789',
-  income: 75000
+  income: 75000,
 });
 ```
 
 ### Python
+
 ```bash
 pip install bun-payment-linker-python
 ```
@@ -305,10 +326,12 @@ application = client.underwriting.submit_application(
 ## Testing
 
 ### Test Environment
+
 - Base URL: `https://api-sandbox.bun-payment-linker.com/v1`
 - Test credentials available in developer portal
 
 ### Postman Collection
+
 Download our Postman collection for easy API testing:
 [Download Postman Collection](https://github.com/bun-payment-linker/postman-collection/raw/main/bun-payment-linker-collection.json)
 
@@ -322,6 +345,7 @@ Download our Postman collection for easy API testing:
 ## Changelog
 
 ### v1.0.0 (2024-01-01)
+
 - Initial API release
 - Core underwriting endpoints
 - Device management
@@ -329,6 +353,7 @@ Download our Postman collection for easy API testing:
 - Blockchain audit trail
 
 ### v1.1.0 (2024-02-01)
+
 - Enhanced risk assessment
 - Real-time WebSocket updates
 - Advanced fraud detection

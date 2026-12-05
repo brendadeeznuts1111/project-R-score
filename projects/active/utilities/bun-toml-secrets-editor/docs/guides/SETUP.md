@@ -3,11 +3,13 @@
 ## 🚀 Installation
 
 ### **Prerequisites**
+
 - **Node.js** 16+ or **Bun** latest
 - **Git** for version control
 - **Terminal/CLI** access
 
 ### **Quick Install**
+
 ```bash
 # Clone repository
 git clone https://github.com/your-org/bun-toml-secrets-editor.git
@@ -25,6 +27,7 @@ bun run matrix:analytics:dashboard
 ## ⚙️ Configuration
 
 ### **Core Configuration**
+
 ```toml
 # config.toml
 [database]
@@ -48,6 +51,7 @@ retry_attempts = 3
 ```
 
 ### **Environment Variables**
+
 ```bash
 # .env.local
 MATRIX_CONFIG_PATH="./config.toml"
@@ -62,6 +66,7 @@ MATRIX_ANALYTICS_ENABLED="true"
 ## 🔧 Profile Setup
 
 ### **Create Development Profile**
+
 ```bash
 # Create profile
 bun run matrix:profile:create dev-my-app-web
@@ -74,6 +79,7 @@ bun run matrix:profile:analyze dev-my-app-web
 ```
 
 ### **Profile Structure**
+
 ```json
 {
   "name": "dev-my-app-web",
@@ -98,6 +104,7 @@ bun run matrix:profile:analyze dev-my-app-web
 ## 🛡️ Security Configuration
 
 ### **Enable Security Features**
+
 ```bash
 # Perform initial security scan
 bun run matrix:security:scan
@@ -110,6 +117,7 @@ bun run matrix:security block --user=test-user
 ```
 
 ### **Security Settings**
+
 ```toml
 [security]
 enable_validation = true
@@ -125,6 +133,7 @@ max_failed_attempts = 3
 ## 📊 Analytics Setup
 
 ### **Enable Analytics**
+
 ```bash
 # Start analytics dashboard
 bun run matrix:analytics:dashboard
@@ -137,6 +146,7 @@ bun run matrix:analytics:export --format=csv
 ```
 
 ### **Analytics Configuration**
+
 ```toml
 [analytics]
 enabled = true
@@ -151,6 +161,7 @@ performance_tracking = true
 ## 🤖 Automation Setup
 
 ### **Create Workflows**
+
 ```bash
 # List built-in workflows
 bun run matrix:automation:list
@@ -163,6 +174,7 @@ bun run matrix:automation:execute --workflow=deployment-pipeline
 ```
 
 ### **Workflow Configuration**
+
 ```toml
 [automation]
 max_concurrent_workflows = 10
@@ -177,6 +189,7 @@ enable_logging = true
 ## 🌐 Production Setup
 
 ### **Production Configuration**
+
 ```bash
 # Create production profile
 bun run matrix:profile:create prod-api-service
@@ -192,6 +205,7 @@ bun run matrix:analytics:dashboard
 ```
 
 ### **Production Settings**
+
 ```toml
 [production]
 environment = "production"
@@ -207,6 +221,7 @@ monitoring_enabled = true
 ## 🔍 Validation
 
 ### **Verify Setup**
+
 ```bash
 # Test all components
 bun run matrix:analytics:dashboard
@@ -219,6 +234,7 @@ bun run matrix:diagnostic --output=setup-validation.json
 ```
 
 ### **Health Check**
+
 ```bash
 # System health
 bun run matrix:health
@@ -235,6 +251,7 @@ bun run matrix:performance:test
 ## 📱 Monitoring
 
 ### **Set Up Monitoring**
+
 ```bash
 # Enable continuous monitoring
 bun run matrix:monitor:setup
@@ -261,12 +278,14 @@ bun run matrix:health --continuous
 ## 🆘 Troubleshooting
 
 ### **Common Issues**
+
 - **Installation fails**: Check Node.js/Bun version
 - **Configuration errors**: Validate TOML syntax
 - **Permission issues**: Run with appropriate permissions
 - **Network issues**: Check firewall and connectivity
 
 ### **Get Help**
+
 ```bash
 # Check logs
 tail logs/matrix.log

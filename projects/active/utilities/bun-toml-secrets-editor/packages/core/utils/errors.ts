@@ -183,7 +183,7 @@ export class RateLimitError extends EnterpriseError {
 
 export class ErrorFactory {
 	private static generateCorrelationId(): string {
-		return `corr-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+		return `corr-${Bun.randomUUIDv7()}`;
 	}
 
 	static createError(
@@ -193,7 +193,15 @@ export class ErrorFactory {
 		correlationId?: string,
 	): EnterpriseError {
 		const id = correlationId || ErrorFactory.generateCorrelationId();
-		const ErrorClass = ErrorTypes[type];
+		// ErrorTypes constructors are heterogeneous (e.g. ValidationError
+		// takes field/value, AuthorizationError takes correlationId second);
+		// all accept (message, details, correlationId) positionally at
+		// runtime, so construct through a uniform alias.
+		const ErrorClass = ErrorTypes[type] as new (
+			message: string,
+			details: Record<string, any>,
+			correlationId?: string,
+		) => EnterpriseError;
 		return new ErrorClass(message, details, id);
 	}
 

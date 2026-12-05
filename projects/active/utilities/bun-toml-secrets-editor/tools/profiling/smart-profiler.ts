@@ -335,7 +335,7 @@ ENVIRONMENT VARIABLES:
 
 EXAMPLES:
   bun smart-profiler.js --cpu
-  bun smart-profiler.js --adaptive --target src/cli/duoplus-cli.ts
+  bun smart-profiler.js --adaptive --target packages/cli/src/cli.ts
   bun smart-profiler.js --config
 
 The profiler automatically adapts settings based on:

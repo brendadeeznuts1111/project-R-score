@@ -2,16 +2,19 @@
 
 ## 🚀 Overview
 
-Complete reference for all Enhanced Matrix CLI commands, APIs, and configuration options with Bun v1.3.7 profiling integration.
+Complete reference for all Enhanced Matrix CLI commands, APIs, and configuration
+options with Bun v1.3.7 profiling integration.
 
 ---
 
 ## 📊 Dev Dashboard Commands (UPDATED v1.3.7)
 
 ### **dev-dashboard** or **dd**
+
 Interactive development dashboard with HMR and profiling capabilities.
 
 #### **Core Commands:**
+
 ```bash
 # Interactive mode
 dev-dashboard
@@ -22,7 +25,7 @@ dev-dashboard test [category] [--watch]
 dev-dashboard test all
 dev-dashboard test unit
 
-# Build operations  
+# Build operations
 dev-dashboard build [target]
 dev-dashboard build production
 dev-dashboard build dev
@@ -35,6 +38,7 @@ dev-dashboard health
 ```
 
 #### **NEW - HMR Commands (v1.3.7):**
+
 ```bash
 # HMR status and management
 dev-dashboard hmr
@@ -44,11 +48,12 @@ dev-dashboard hmr errors
 ```
 
 #### **NEW - Profiling Commands (v1.3.7):**
+
 ```bash
 # Performance profiling
 dev-dashboard profile [type]
 dev-dashboard profile cpu
-dev-dashboard profile heap  
+dev-dashboard profile heap
 dev-dashboard profile both
 
 # Continuous profiling
@@ -58,6 +63,7 @@ dev-dashboard profile compare [baseline] [current]
 ```
 
 #### **Examples:**
+
 ```bash
 dev-dashboard bench benchmarks           # Run benchmarks
 dev-dashboard build production           # Build for production
@@ -72,6 +78,7 @@ dev-dashboard interactive                # Interactive mode
 ## 📊 Schema Validation Commands (NEW v1.3.7)
 
 ### **Schema Validator**
+
 Validate Bun v1.3.7 profiling API schema and generate reports.
 
 ```bash
@@ -83,9 +90,10 @@ ls schema-validation/profiling-schema-validation.md
 ```
 
 #### **Schema Coverage:**
+
 - **16 APIs total**: 11 implemented (68.8%), 11 tested (68.8%)
 - **CPU Profiling**: 4/4 APIs working correctly
-- **Heap Profiling**: 4/4 APIs working correctly  
+- **Heap Profiling**: 4/4 APIs working correctly
 - **Buffer Optimizations**: 3/3 APIs active with performance gains
 
 ---
@@ -93,6 +101,7 @@ ls schema-validation/profiling-schema-validation.md
 ## 📈 Performance Benchmark Commands (NEW v1.3.7)
 
 ### **Hyperfine Benchmarks**
+
 Run comprehensive performance benchmarks comparing Bun vs Node.js.
 
 ```bash
@@ -110,6 +119,7 @@ hyperfine --warmup 3 --runs 10 'bun run build:dev' 'npm run build:dev'
 ```
 
 ### **Benchmark Categories:**
+
 - **🏆 Outstanding**: 7-8x faster (schema validation, CLI execution)
 - **🎯 Solid**: 2x faster (test execution, build process, file I/O)
 - **📊 Measured**: All results with statistical significance (95% confidence)
@@ -119,9 +129,11 @@ hyperfine --warmup 3 --runs 10 'bun run build:dev' 'npm run build:dev'
 ## 📊 Analytics Commands
 
 ### **matrix analytics**
+
 Advanced analytics and monitoring for all Matrix CLI operations.
 
 #### **Subcommands:**
+
 ```bash
 # Show comprehensive analytics dashboard
 matrix analytics dashboard
@@ -137,6 +149,7 @@ matrix analytics metrics
 ```
 
 #### **Options:**
+
 - `--format=json|csv` - Export format (for export command)
 - `--output=file` - Save report to file (for report command)
 - `--time-range=24h` - Time range for report analysis
@@ -146,9 +159,11 @@ matrix analytics metrics
 ## 🛡️ Security Commands
 
 ### **matrix security**
+
 Intelligent security monitoring and threat management.
 
 #### **Subcommands:**
+
 ```bash
 # Perform comprehensive security scan
 matrix security scan
@@ -168,6 +183,7 @@ matrix security unblock --user=username
 ```
 
 #### **Options:**
+
 - `--user=username` - User ID for block/unblock operations
 - `--limit=number` - Number of threats to display (default: 10)
 
@@ -176,9 +192,11 @@ matrix security unblock --user=username
 ## 🤖 Automation Commands
 
 ### **matrix automation**
+
 Workflow orchestration and automation engine.
 
 #### **Subcommands:**
+
 ```bash
 # List all available workflows
 matrix automation list
@@ -198,6 +216,7 @@ matrix automation logs --execution=execution-id
 ```
 
 #### **Options:**
+
 - `--workflow=id` - Workflow ID for execution
 - `--execution=id` - Execution ID for cancel/logs operations
 - `--variables=json` - Variables as JSON string for workflow execution
@@ -207,9 +226,11 @@ matrix automation logs --execution=execution-id
 ## 🔧 Profile Commands
 
 ### **matrix profile**
+
 Profile management and configuration.
 
 #### **Subcommands:**
+
 ```bash
 # Apply profile with validation
 matrix profile use <profile-name> [--validate-rules] [--force] [--environment=env]
@@ -222,6 +243,7 @@ matrix profile list
 ```
 
 #### **Options:**
+
 - `--validate-rules` - Enable context-aware validation
 - `--force` - Force apply profile (bypass validation)
 - `--environment=env` - Target environment for profile
@@ -231,15 +253,18 @@ matrix profile list
 ## ⚙️ Configuration Commands
 
 ### **matrix config**
+
 Configuration generation and management.
 
 #### **Subcommands:**
+
 ```bash
 # Generate config from template
 matrix config generate --template=<template> [--output=file] [--no-validate]
 ```
 
 #### **Options:**
+
 - `--template=name` - Template name for configuration
 - `--output=file` - Output file path
 - `--no-validate` - Skip validation of generated config
@@ -249,15 +274,18 @@ matrix config generate --template=<template> [--output=file] [--no-validate]
 ## 🔍 Audit Commands
 
 ### **matrix audit**
+
 Audit trail and compliance monitoring.
 
 #### **Subcommands:**
+
 ```bash
 # Query audit log
 matrix audit log [--profile=name] [--since=date] [--user=username]
 ```
 
 #### **Options:**
+
 - `--profile=name` - Filter by profile name
 - `--since=date` - Filter by date (ISO format)
 - `--user=username` - Filter by user
@@ -267,9 +295,11 @@ matrix audit log [--profile=name] [--since=date] [--user=username]
 ## 📋 Profile Name Parser
 
 ### **Naming Convention**
+
 Profile names follow the pattern: `{environment}-{project}-{purpose}`
 
 #### **Examples:**
+
 ```bash
 production-my-app-web     # Production web application
 staging-api-service       # Staging API service
@@ -278,17 +308,19 @@ testing-payment-processor # Testing payment processor
 ```
 
 #### **Parsing Results:**
+
 ```typescript
 // Input: "production-my-app-web"
 // Output:
 {
   environment: "production",
-  project: "my-app", 
+  project: "my-app",
   purpose: "web"
 }
 ```
 
 #### **Supported Environments:**
+
 - `production`, `prod`
 - `staging`, `stage`
 - `development`, `dev`
@@ -300,6 +332,7 @@ testing-payment-processor # Testing payment processor
 ## 🔧 Configuration Files
 
 ### **TOML Configuration**
+
 ```toml
 # Enhanced Matrix CLI Configuration
 [database]
@@ -323,6 +356,7 @@ retry_attempts = 3
 ```
 
 ### **Environment Variables**
+
 ```bash
 # Core Configuration
 MATRIX_CONFIG_PATH="/path/to/config.toml"
@@ -345,6 +379,7 @@ MATRIX_EXPORT_FORMAT="json"
 ## 🚀 Package Scripts
 
 ### **Analytics Scripts**
+
 ```bash
 bun run matrix:analytics              # Show analytics dashboard
 bun run matrix:analytics:dashboard    # Analytics dashboard
@@ -354,6 +389,7 @@ bun run matrix:analytics:metrics      # Show detailed metrics
 ```
 
 ### **Security Scripts**
+
 ```bash
 bun run matrix:security               # Security status
 bun run matrix:security:scan          # Perform security scan
@@ -363,6 +399,7 @@ bun run matrix:security:report        # Generate security report
 ```
 
 ### **Automation Scripts**
+
 ```bash
 bun run matrix:automation             # Automation status
 bun run matrix:automation:list        # List workflows
@@ -371,6 +408,7 @@ bun run matrix:automation:create      # Create workflow
 ```
 
 ### **Core Scripts**
+
 ```bash
 bun run matrix:profile:use            # Apply profile
 bun run matrix:profile:analyze        # Analyze profile
@@ -384,6 +422,7 @@ bun run matrix:audit:log              # Query audit log
 ## 🔌 Programmatic API
 
 ### **Analytics Engine**
+
 ```typescript
 import { AnalyticsEngine } from './src/enterprise/analytics-engine';
 
@@ -395,7 +434,7 @@ analytics.trackEvent({
   userId: 'deploy-bot',
   profileName: 'prod-api',
   complianceScore: 95,
-  metadata: { deploymentId: 'dep_123' }
+  metadata: { deploymentId: 'dep_123' },
 });
 
 // Get metrics
@@ -408,6 +447,7 @@ console.log(`Risk level: ${report.securityAnalysis.riskLevel}`);
 ```
 
 ### **Security Monitor**
+
 ```typescript
 import { SecurityMonitor } from './src/enterprise/security-monitor';
 
@@ -426,6 +466,7 @@ security.blockUser('malicious-user');
 ```
 
 ### **Automation Engine**
+
 ```typescript
 import { AutomationEngine } from './src/enterprise/automation-engine';
 
@@ -440,19 +481,19 @@ const workflowId = automation.createWorkflow({
       id: 'validate',
       name: 'Validate Profile',
       type: 'validation',
-      action: 'validate_profile'
-    }
+      action: 'validate_profile',
+    },
   ],
   triggers: [{ type: 'manual', config: {} }],
   variables: {},
   enabled: true,
-  metadata: {}
+  metadata: {},
 });
 
 // Execute workflow
 const executionId = await automation.executeWorkflow(workflowId, {
   profileName: 'prod-api',
-  environment: 'production'
+  environment: 'production',
 });
 ```
 
@@ -461,6 +502,7 @@ const executionId = await automation.executeWorkflow(workflowId, {
 ## 📊 Response Formats
 
 ### **Analytics Dashboard Response**
+
 ```json
 {
   "totalEvents": 1247,
@@ -484,6 +526,7 @@ const executionId = await automation.executeWorkflow(workflowId, {
 ```
 
 ### **Security Status Response**
+
 ```json
 {
   "riskScore": 45,
@@ -506,6 +549,7 @@ const executionId = await automation.executeWorkflow(workflowId, {
 ```
 
 ### **Automation Status Response**
+
 ```json
 {
   "totalWorkflows": 4,
@@ -523,6 +567,7 @@ const executionId = await automation.executeWorkflow(workflowId, {
 ## 🔧 Error Handling
 
 ### **Common Error Codes**
+
 - `E001` - Profile not found
 - `E002` - Validation failed
 - `E003` - Security threat detected
@@ -530,6 +575,7 @@ const executionId = await automation.executeWorkflow(workflowId, {
 - `E005` - Configuration error
 
 ### **Error Response Format**
+
 ```json
 {
   "error": {
@@ -561,4 +607,5 @@ const executionId = await automation.executeWorkflow(workflowId, {
 
 ---
 
-**🚀 This complete API reference provides all the information needed to effectively use the Enhanced Matrix CLI!**
+**🚀 This complete API reference provides all the information needed to
+effectively use the Enhanced Matrix CLI!**

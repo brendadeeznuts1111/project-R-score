@@ -8,28 +8,28 @@
 [DOMAIN][SCOPE][TYPE][META:*][CLASS][FUNCTION][INTERFACE][#REF:*][BUN-NATIVE]
 ```
 
-| Position | Description | Values |
-|----------|-------------|--------|
-| 1 | Domain | `BUN`, `NODE`, `GOLDEN` |
-| 2 | Scope | `CLI`, `API`, `INTERNAL`, `TEMPLATE`, `FEATURE` |
-| 3 | Type | `FEATURE`, `BUGFIX`, `PERF`, `DEPRECATED`, `EXPERIMENTAL` |
-| 4 | Metadata | `META:STABLE`, `META:BETA`, `META:ALPHA`, `META:DEPRECATED` |
-| 5 | Class | Module/Class name |
-| 6 | Function | Method/Function name |
-| 7 | Interface | Type/Interface name |
-| 8 | Reference | `[#REF:*]` - Cross-reference to related annotation |
-| 9 | Marker | `[BUN-NATIVE]` - Terminal marker |
+| Position | Description | Values                                                      |
+| -------- | ----------- | ----------------------------------------------------------- |
+| 1        | Domain      | `BUN`, `NODE`, `GOLDEN`                                     |
+| 2        | Scope       | `CLI`, `API`, `INTERNAL`, `TEMPLATE`, `FEATURE`             |
+| 3        | Type        | `FEATURE`, `BUGFIX`, `PERF`, `DEPRECATED`, `EXPERIMENTAL`   |
+| 4        | Metadata    | `META:STABLE`, `META:BETA`, `META:ALPHA`, `META:DEPRECATED` |
+| 5        | Class       | Module/Class name                                           |
+| 6        | Function    | Method/Function name                                        |
+| 7        | Interface   | Type/Interface name                                         |
+| 8        | Reference   | `[#REF:*]` - Cross-reference to related annotation          |
+| 9        | Marker      | `[BUN-NATIVE]` - Terminal marker                            |
 
 ## v1.3.7 Coverage Summary
 
-| Category | Count | Status |
-|----------|-------|--------|
-| CPU Profiling | 9 | ✅ Complete |
-| Heap Profiling | 4 | ✅ Complete |
-| Node API | 6 | ✅ Complete |
-| Golden Template | 5 | ✅ Complete |
-| Adaptive Hooks | 9 | 🟡 Future (v1.3.8+) |
-| **Total** | **33** | **✅ Validated** |
+| Category        | Count  | Status              |
+| --------------- | ------ | ------------------- |
+| CPU Profiling   | 9      | ✅ Complete         |
+| Heap Profiling  | 4      | ✅ Complete         |
+| Node API        | 6      | ✅ Complete         |
+| Golden Template | 5      | ✅ Complete         |
+| Adaptive Hooks  | 9      | 🟡 Future (v1.3.8+) |
+| **Total**       | **33** | **✅ Validated**    |
 
 ## Bidirectional Reference Graph
 
@@ -51,27 +51,28 @@ Profiler API ──────────────────→  test-dia
 
 ### Verified Pairs
 
-| Forward | Reverse | Integration Point |
-|---------|---------|-------------------|
-| `--cpu-prof` | `--cpu-prof-md` | `src/cli/profiling-cli.ts` |
-| `--heap-prof` | `--heap-prof-md` | `src/cli/profiling-cli.ts` |
+| Forward             | Reverse              | Integration Point                         |
+| ------------------- | -------------------- | ----------------------------------------- |
+| `--cpu-prof`        | `--cpu-prof-md`      | `src/cli/profiling-cli.ts`                |
+| `--heap-prof`       | `--heap-prof-md`     | `src/cli/profiling-cli.ts`                |
 | `Profiler.enable()` | `Profiler.disable()` | `src/__tests__/bun-v137-features.test.ts` |
-| `Profiler.start()` | `Profiler.stop()` | `src/__tests__/bun-v137-features.test.ts` |
+| `Profiler.start()`  | `Profiler.stop()`    | `src/__tests__/bun-v137-features.test.ts` |
 
 ## Golden Template Integration
 
 ### Schema to Implementation Mapping
 
-| Schema Annotation | Golden Implementation | Status |
-|-------------------|----------------------|--------|
-| `[BUN][--cpu-prof-md]` | `ProfilingManager.runCPUProfile()` | ✅ Implemented |
+| Schema Annotation       | Golden Implementation               | Status         |
+| ----------------------- | ----------------------------------- | -------------- |
+| `[BUN][--cpu-prof-md]`  | `ProfilingManager.runCPUProfile()`  | ✅ Implemented |
 | `[BUN][--heap-prof-md]` | `ProfilingManager.runHeapProfile()` | ✅ Implemented |
-| `[GOLDEN][profileCPU]` | `src/cli/profiling-cli.ts` | ✅ Implemented |
-| `[GOLDEN][profile:cpu]` | `package.json:scripts.profile:cpu` | ✅ Implemented |
+| `[GOLDEN][profileCPU]`  | `src/cli/profiling-cli.ts`          | ✅ Implemented |
+| `[GOLDEN][profile:cpu]` | `package.json:scripts.profile:cpu`  | ✅ Implemented |
 
 ### Configuration
 
-The Golden Template (`config/golden-template-v137.toml`) includes profiling configuration:
+The Golden Template (`config/golden-template-v137.toml`) includes profiling
+configuration:
 
 ```toml
 [profiling]
@@ -91,17 +92,17 @@ sample_rate = 0.1
 
 ## Adaptive Hooks (v1.3.8+)
 
-| Hook ID | Category | Status | Min Version |
-|---------|----------|--------|-------------|
-| `cpu.format` | CPU | Placeholder | 1.3.8 |
-| `cpu.sampling` | CPU | Placeholder | 1.3.8 |
-| `cpu.filter` | CPU | Placeholder | 1.3.8 |
-| `heap.gc` | Heap | Placeholder | 1.3.8 |
-| `heap.diff` | Heap | Placeholder | 1.3.8 |
-| `heap.retainers` | Heap | Placeholder | 1.3.8 |
-| `inspector.async` | Inspector | Placeholder | 1.3.8 |
-| `inspector.events` | Inspector | Placeholder | 1.3.8 |
-| `transpiler.persist` | Transpiler | Placeholder | 1.3.8 |
+| Hook ID              | Category   | Status      | Min Version |
+| -------------------- | ---------- | ----------- | ----------- |
+| `cpu.format`         | CPU        | Placeholder | 1.3.8       |
+| `cpu.sampling`       | CPU        | Placeholder | 1.3.8       |
+| `cpu.filter`         | CPU        | Placeholder | 1.3.8       |
+| `heap.gc`            | Heap       | Placeholder | 1.3.8       |
+| `heap.diff`          | Heap       | Placeholder | 1.3.8       |
+| `heap.retainers`     | Heap       | Placeholder | 1.3.8       |
+| `inspector.async`    | Inspector  | Placeholder | 1.3.8       |
+| `inspector.events`   | Inspector  | Placeholder | 1.3.8       |
+| `transpiler.persist` | Transpiler | Placeholder | 1.3.8       |
 
 ## CLI Usage
 
@@ -158,18 +159,18 @@ src/schema/
 ## TypeScript Type Enforcement
 
 ```typescript
-import type { BunAnnotation } from "./schema/index.js";
+import type { BunAnnotation } from './schema/index.js';
 
 const annotation: BunAnnotation = {
-  domain: "BUN",
-  scope: "CLI",
-  type: "FEATURE",
-  meta: { stability: "STABLE" },
-  class: "BUN",
-  function: "--cpu-prof-md",
-  interface: "CPUProfileOptions",
-  ref: "--cpu-prof",
-  impl: "src/cli/profiling-cli.ts",
+  domain: 'BUN',
+  scope: 'CLI',
+  type: 'FEATURE',
+  meta: { stability: 'STABLE' },
+  class: 'BUN',
+  function: '--cpu-prof-md',
+  interface: 'CPUProfileOptions',
+  ref: '--cpu-prof',
+  impl: 'src/cli/profiling-cli.ts',
   bunNative: true,
 };
 ```

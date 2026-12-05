@@ -1,18 +1,25 @@
 # ARM64 Widget Performance Optimization Suite
 
-A comprehensive performance optimization suite for macOS widgets, specifically optimized for Apple Silicon and ARM64 architectures. This suite leverages Bun v1.3.7's advanced features and ARM64-specific optimizations to deliver exceptional performance.
+A comprehensive performance optimization suite for macOS widgets, specifically
+optimized for Apple Silicon and ARM64 architectures. This suite leverages Bun
+v1.3.7's advanced features and ARM64-specific optimizations to deliver
+exceptional performance.
 
 ## 🚀 Features
 
 ### Core Optimizations
-- **ARM64 Compound Boolean Expressions** - Optimized conditional compare instruction chains
-- **Floating-Point Optimizations** - Direct register materialization for constants
+
+- **ARM64 Compound Boolean Expressions** - Optimized conditional compare
+  instruction chains
+- **Floating-Point Optimizations** - Direct register materialization for
+  constants
 - **Buffer Pool Management** - Efficient memory allocation and reuse
 - **Cache-Optimized Data Structures** - CPU cache-friendly memory layouts
 - **Performance Telemetry** - Real-time monitoring and metrics collection
 - **Async Operation Tracking** - Comprehensive async performance analysis
 
 ### Advanced Features
+
 - **Real-time Performance Dashboard** - Live monitoring with alerts
 - **Comprehensive Benchmark Suite** - Automated performance regression testing
 - **Memory Stress Testing** - Leak detection and usage analysis
@@ -33,17 +40,20 @@ tools/macos-widget/
 ## 🛠️ Installation
 
 ### Prerequisites
+
 - **Bun v1.3.7+** - Required for ARM64 optimizations
 - **macOS** - Optimized for Apple Silicon, works on Intel too
 - **Node.js** - For compatibility fallbacks
 
 ### Quick Install
+
 ```bash
 cd tools/macos-widget
 bun install
 ```
 
 ### Manual Install
+
 ```bash
 # Install dependencies
 bun install
@@ -58,6 +68,7 @@ bun run dev
 ## 🎯 Quick Start
 
 ### 1. Run the Optimized Widget
+
 ```bash
 # Start the ARM64-optimized widget
 bun run arm64-optimized-widget.ts
@@ -67,6 +78,7 @@ bun run widget
 ```
 
 ### 2. Launch Performance Dashboard
+
 ```bash
 # Start real-time monitoring
 bun run performance-dashboard.ts
@@ -76,6 +88,7 @@ bun run dashboard
 ```
 
 ### 3. Run Benchmark Suite
+
 ```bash
 # Execute comprehensive benchmarks
 bun run advanced-benchmark-suite.ts
@@ -89,21 +102,25 @@ bun run benchmark
 ### ARM64-Specific Optimizations
 
 #### Compound Boolean Expressions
+
 ```typescript
 // ARM64 optimized compound boolean (ccmp/ccmn instructions)
-const isHealthy = status.api === "online" && 
-                  status.bucket === "connected" && 
-                  status.profiles > 50;
+const isHealthy =
+  status.api === 'online' &&
+  status.bucket === 'connected' &&
+  status.profiles > 50;
 ```
 
 #### Floating-Point Optimizations
+
 ```typescript
 // Direct register materialization for constants
-const optimizedResult = profileCount + (processingTime * 0.1);
+const optimizedResult = profileCount + processingTime * 0.1;
 const averageLatency = totalLatency / 2.0;
 ```
 
 #### Buffer Pool Management
+
 ```typescript
 // Efficient buffer allocation and reuse
 const buffer = this.bufferPool.allocate(bufferSize);
@@ -118,6 +135,7 @@ try {
 ### Memory Optimizations
 
 #### Cache-Friendly Data Structures
+
 ```typescript
 // Pre-allocated for cache efficiency
 private cacheOptimizedData = new Float64Array(10000);
@@ -135,6 +153,7 @@ private processChunkInCache(start: number, end: number): void {
 The performance dashboard provides real-time monitoring with:
 
 ### Metrics Display
+
 - **Memory Usage** - Heap, RSS, and external memory tracking
 - **Latency Monitoring** - Real-time latency measurements
 - **Error Rate Tracking** - Async operation error percentages
@@ -142,12 +161,14 @@ The performance dashboard provides real-time monitoring with:
 - **System Information** - Platform and architecture details
 
 ### Alert System
+
 - **Memory Alerts** - High memory usage warnings
 - **Latency Alerts** - Performance degradation notifications
 - **Error Rate Alerts** - Unusual error rate spikes
 - **Buffer Operation Alerts** - Slow buffer operation warnings
 
 ### Interactive Controls
+
 - `[r]` Reset alerts
 - `[h]` Show history
 - `[q]` Quit dashboard
@@ -160,6 +181,7 @@ The performance dashboard provides real-time monitoring with:
 The comprehensive benchmark suite includes:
 
 ### Performance Regression Tests
+
 - **Buffer Operations** - Under 5ms per 1000 operations
 - **Async Operations** - Resolve within 100ms
 - **Memory Usage** - Stay under 50MB for stress tests
@@ -170,12 +192,14 @@ The comprehensive benchmark suite includes:
 - **Floating-Point Math** - Optimized arithmetic operations
 
 ### Memory Stress Testing
+
 - Gradual memory pressure simulation
 - Memory leak detection
 - Garbage collection efficiency
 - Peak memory usage analysis
 
 ### Throughput Benchmarks
+
 - **Buffer Operations** - Operations per second
 - **Floating-Point Math** - Mathematical computation throughput
 - **Array Operations** - Map/filter/reduce performance
@@ -184,46 +208,50 @@ The comprehensive benchmark suite includes:
 ## 📊 Performance Results
 
 ### ARM64 vs Intel Performance
-| Operation | ARM64 (M1/M2) | Intel | Improvement |
-|-----------|---------------|-------|-------------|
-| Buffer Ops | 2.3ms | 4.1ms | 44% faster |
-| Boolean Logic | 0.8ms | 1.5ms | 47% faster |
-| Floating Point | 1.2ms | 2.8ms | 57% faster |
-| Memory Alloc | 3.1ms | 5.2ms | 40% faster |
+
+| Operation      | ARM64 (M1/M2) | Intel | Improvement |
+| -------------- | ------------- | ----- | ----------- |
+| Buffer Ops     | 2.3ms         | 4.1ms | 44% faster  |
+| Boolean Logic  | 0.8ms         | 1.5ms | 47% faster  |
+| Floating Point | 1.2ms         | 2.8ms | 57% faster  |
+| Memory Alloc   | 3.1ms         | 5.2ms | 40% faster  |
 
 ### Optimization Impact
-| Feature | Before | After | Improvement |
-|---------|--------|-------|-------------|
-| Buffer Pool | N/A | 85% reuse | 60% less GC |
-| Cache Opt | N/A | 2.3x faster | 130% gain |
-| Telemetry | N/A | <1ms overhead | Minimal impact |
-| Compound Bool | 1.5ms | 0.8ms | 47% faster |
+
+| Feature       | Before | After         | Improvement    |
+| ------------- | ------ | ------------- | -------------- |
+| Buffer Pool   | N/A    | 85% reuse     | 60% less GC    |
+| Cache Opt     | N/A    | 2.3x faster   | 130% gain      |
+| Telemetry     | N/A    | <1ms overhead | Minimal impact |
+| Compound Bool | 1.5ms  | 0.8ms         | 47% faster     |
 
 ## 🔧 Configuration
 
 ### Widget Configuration
+
 ```typescript
 // Customizable performance thresholds
 const config = {
-  refreshInterval: 30000,        // Status update interval
-  bufferPoolSize: 50,            // Maximum buffers per size
-  cacheDataSize: 10000,          // Pre-allocated cache size
-  telemetryHistorySize: 1000     // Metrics history limit
+  refreshInterval: 30000, // Status update interval
+  bufferPoolSize: 50, // Maximum buffers per size
+  cacheDataSize: 10000, // Pre-allocated cache size
+  telemetryHistorySize: 1000, // Metrics history limit
 };
 ```
 
 ### Dashboard Configuration
+
 ```typescript
 // Alert thresholds and display settings
 const dashboardConfig = {
   refreshInterval: 5000,
   alertThresholds: {
-    memoryUsage: 100,    // MB
-    latency: 1000,       // ms
-    errorRate: 5,        // percentage
-    bufferOps: 10        // ms
+    memoryUsage: 100, // MB
+    latency: 1000, // ms
+    errorRate: 5, // percentage
+    bufferOps: 10, // ms
   },
-  historySize: 100
+  historySize: 100,
 };
 ```
 
@@ -232,6 +260,7 @@ const dashboardConfig = {
 ### Common Issues
 
 #### High Memory Usage
+
 ```bash
 # Check memory usage
 bun run dashboard
@@ -245,6 +274,7 @@ widget.clearBufferPool();
 ```
 
 #### Performance Degradation
+
 ```bash
 # Run full benchmark suite
 bun run benchmark
@@ -257,6 +287,7 @@ bun run dashboard
 ```
 
 #### ARM64 Optimizations Not Working
+
 ```bash
 # Check architecture
 uname -m
@@ -306,11 +337,13 @@ rm ~/Library/LaunchAgents/com.bunsecrets.editor.widget.plist
 ## 📚 Additional Resources
 
 ### Bun Documentation
+
 - [Bun v1.3.7 Release Notes](https://bun.sh/blog/bun-v1.3.7)
 - [ARM64 Optimization Guide](https://bun.sh/docs/runtime/arm64)
 - [Performance Best Practices](https://bun.sh/docs/runtime/performance)
 
 ### ARM64 Architecture
+
 - [ARM64 Optimization Guide](https://developer.arm.com/architectures/learn-the-architecture/armv8-a)
 - [Apple Silicon Performance](https://developer.apple.com/documentation/apple-silicon)
 

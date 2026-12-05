@@ -3,9 +3,9 @@
 ## API Performance
 
 | API | Metrics |
-|-----|---------|
+| --- | ------- |
 
-## Performance Improvements in v1.3.7
+## Performance Improvements
 
 - **Buffer.from()**: 50% faster using CPU intrinsics
 - **Buffer.swap16()**: 1.8x faster

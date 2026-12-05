@@ -41,6 +41,7 @@ Edit `config/app.toml` to customize:
 ## Secrets Management
 
 Secrets are resolved in priority order:
+
 1. CLI flags: `--secrets-dir /path`
 2. Environment: `BUN_SECRETS_DIR`
 3. XDG spec: `XDG_CONFIG_HOME/bun-secrets`
@@ -77,6 +78,7 @@ bun run docker:run
 ### Environment Variables
 
 Set `NODE_ENV` to control profile selection:
+
 - `development` - Uses dev secrets and local services
 - `staging` - Uses staging secrets
 - `production` - Uses production secrets

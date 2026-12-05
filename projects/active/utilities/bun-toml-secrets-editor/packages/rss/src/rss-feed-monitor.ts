@@ -2,11 +2,18 @@ import { getLogger, isInternalIP, SecurityError } from "@bun-toml/core";
 import { RSSFetcher } from "./rss-fetcher";
 
 export interface RSSFeedMonitorOptions {
-	maxFeeds: number;
-	maxItemsPerFeed: number;
-	defaultInterval: number;
-	userAgent: string;
+	maxFeeds?: number;
+	maxItemsPerFeed?: number;
+	defaultInterval?: number;
+	userAgent?: string;
 }
+
+const DEFAULT_OPTIONS: Required<RSSFeedMonitorOptions> = {
+	maxFeeds: 100,
+	maxItemsPerFeed: 50,
+	defaultInterval: 300,
+	userAgent: "Bun-RSS/1.0",
+};
 
 export interface RSSFeedMetadata {
 	title?: string;
@@ -33,17 +40,50 @@ export interface RSSFeedItem {
 	guid?: string;
 }
 
+type XmlObject = Record<string, unknown>;
+
+function xmlObject(v: unknown): XmlObject | undefined {
+	return v !== null && typeof v === "object" && !Array.isArray(v)
+		? (v as XmlObject)
+		: undefined;
+}
+
+function xmlChild(v: unknown, key: string): XmlObject | undefined {
+	const o = xmlObject(v);
+	return o ? xmlObject(o[key]) : undefined;
+}
+
+function xmlChildren(v: unknown): XmlObject[] {
+	if (Array.isArray(v)) {
+		return v.flatMap((x) => {
+			const o = xmlObject(x);
+			return o ? [o] : [];
+		});
+	}
+	const o = xmlObject(v);
+	return o ? [o] : [];
+}
+
+function xmlText(v: unknown): string | undefined {
+	if (typeof v === "string") return v;
+	const t = xmlObject(v)?.["#text"];
+	return typeof t === "string" ? t : undefined;
+}
+
 export class RSSFeedMonitor {
 	private feeds: Map<string, RSSFeed> = new Map();
 	private fetcher: RSSFetcher;
 	private logger = getLogger();
 	private intervalId?: Timer;
 
-	constructor(private options: RSSFeedMonitorOptions) {
+	private options: Required<RSSFeedMonitorOptions>;
+
+	constructor(options: RSSFeedMonitorOptions = {}) {
+		this.options = { ...DEFAULT_OPTIONS, ...options };
 		this.fetcher = new RSSFetcher();
 		this.logger.info("RSSFeedMonitor initialized", {
-			maxFeeds: options.maxFeeds,
-			defaultInterval: options.defaultInterval,
+			maxFeeds: this.options.maxFeeds,
+			defaultInterval: this.options.defaultInterval,
 		});
 	}
 
@@ -202,53 +242,32 @@ export class RSSFeedMonitor {
 	}
 
 	private generateId(): string {
-		return `feed-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+		return `feed-${Bun.randomUUIDv7()}`;
 	}
 
 	private parseRSS(content: string): RSSFeedItem[] {
-		const items: RSSFeedItem[] = [];
-
-		// Simple regex-based RSS parsing
-		const itemRegex = /<item>(.*?)<\/item>/gs;
-		const titleRegex = /<title>(.*?)<\/title>/i;
-		const linkRegex = /<link>(.*?)<\/link>/i;
-		const descRegex = /<description>(.*?)<\/description>/i;
-		const pubDateRegex = /<pubDate>(.*?)<\/pubDate>/i;
-		const guidRegex = /<guid>(.*?)<\/guid>/i;
-
-		let match: RegExpExecArray | null = null;
-		match = itemRegex.exec(content);
-		while (match !== null) {
-			const itemContent = match[1];
-
-			const titleMatch = titleRegex.exec(itemContent);
-			const linkMatch = linkRegex.exec(itemContent);
-			const descMatch = descRegex.exec(itemContent);
-			const pubDateMatch = pubDateRegex.exec(itemContent);
-			const guidMatch = guidRegex.exec(itemContent);
-
-			if (titleMatch && linkMatch) {
-				items.push({
-					title: this.unescapeXml(titleMatch[1]),
-					link: this.unescapeXml(linkMatch[1]),
-					description: descMatch ? this.unescapeXml(descMatch[1]) : undefined,
-					pubDate: pubDateMatch ? new Date(pubDateMatch[1]) : undefined,
-					guid: guidMatch ? this.unescapeXml(guidMatch[1]) : undefined,
-				});
-			}
-			match = itemRegex.exec(content);
+		let doc: unknown;
+		try {
+			doc = Bun.XML.parse(content);
+		} catch {
+			return [];
 		}
-
-		return items;
+		const channel = xmlChild(xmlChild(doc, "rss"), "channel");
+		return xmlChildren(channel?.item).flatMap((item) => {
+			const title = xmlText(item.title);
+			const link = xmlText(item.link);
+			if (title === undefined || link === undefined) return [];
+			const pubDate = xmlText(item.pubDate);
+			return [
+				{
+					title,
+					link,
+					description: xmlText(item.description),
+					pubDate: pubDate ? new Date(pubDate) : undefined,
+					guid: xmlText(item.guid),
+				},
+			];
+		});
 	}
 
-	private unescapeXml(str: string): string {
-		return str
-			.replace(/</g, "<")
-			.replace(/>/g, ">")
-			.replace(/&/g, "&")
-			.replace(/"/g, '"')
-			.replace(/'/g, "'")
-			.replace(/<![CDATA[(.*?)]]>/s, "$1");
-	}
 }

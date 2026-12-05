@@ -1,5 +1,5 @@
 // examples/bucket-integration.ts
-// Bucket Storage Integration with Bun v1.3.7 features
+// Bucket Storage Integration with Bun features
 
 import {
 	BucketClient,

@@ -1,5 +1,5 @@
 /**
- * Enterprise-grade enhanced logging system leveraging Bun v1.3.7 features
+ * Enterprise-grade enhanced logging system leveraging Bun features
  * - Bun.JSONL for structured log streaming
  * - Bun.wrapAnsi() for better terminal output
  * - Comprehensive error handling and validation
@@ -15,9 +15,9 @@ import type {
 	LogFilter,
 	LoggerMetrics,
 	LoggerOptions,
-	LogLevel as LogLevelType,
+	LogLevelType,
 	LogSession,
-} from "../types";
+} from "./types";
 
 // Re-export LogLevel for convenience
 export const LogLevel = {
@@ -30,8 +30,8 @@ export const LogLevel = {
 
 export type LogLevel = LogLevelType;
 
-import { ErrorFactory, ErrorRecovery, LoggerError } from "../utils/errors";
-import { ConfigValidator, InputValidator } from "../utils/validation";
+import { ErrorFactory, ErrorRecovery, LoggerError } from "../../core/utils/errors";
+import { ConfigValidator, InputValidator } from "../../core/utils/validation";
 
 // ============================================================================
 // ENHANCED LOGGER CLASS
@@ -89,7 +89,7 @@ export class EnhancedLogger {
 	}
 
 	private generateSessionId(): string {
-		return `session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+		return `session-${Bun.randomUUIDv7()}`;
 	}
 
 	private async initialize(): Promise<void> {
@@ -251,7 +251,7 @@ export class EnhancedLogger {
 	}
 
 	private generateCorrelationId(): string {
-		return `corr-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+		return `corr-${Bun.randomUUIDv7()}`;
 	}
 
 	private updateMetrics(entry: LogEntry): void {
@@ -335,7 +335,7 @@ export class EnhancedLogger {
 
 			// Use Bun.wrapAnsi() for better terminal formatting if available
 			if (typeof Bun !== "undefined" && Bun.wrapAnsi) {
-				const wrapped = Bun.wrapAnsi(output, { width: 120 });
+				const wrapped = Bun.wrapAnsi(output, 120);
 				console.info(wrapped);
 			} else {
 				console.info(output);
@@ -487,4 +487,4 @@ export function createDefaultLogger(): EnhancedLogger {
 // EXPORTS
 // ============================================================================
 
-export * from "../types";
+export * from "./types";

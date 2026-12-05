@@ -2,13 +2,16 @@
 
 ## 🤖 Automation Overview
 
-The Enhanced Matrix CLI provides powerful workflow automation capabilities with conditional logic, retry policies, and real-time monitoring for enterprise DevOps workflows.
+The Enhanced Matrix CLI provides powerful workflow automation capabilities with
+conditional logic, retry policies, and real-time monitoring for enterprise
+DevOps workflows.
 
 ---
 
 ## 🔧 Automation Architecture
 
 ### **Workflow Engine**
+
 - **Multi-step Workflows**: Complex orchestration with dependencies
 - **Built-in Actions**: Validation, deployment, security, backup
 - **Custom Commands**: Execute any shell command
@@ -17,6 +20,7 @@ The Enhanced Matrix CLI provides powerful workflow automation capabilities with 
 - **Real-time Monitoring**: Execution tracking and logging
 
 ### **Core Components**
+
 - **Automation Engine**: Workflow orchestration core
 - **Step Executor**: Action execution engine
 - **Retry Manager**: Failure handling and retries
@@ -28,6 +32,7 @@ The Enhanced Matrix CLI provides powerful workflow automation capabilities with 
 ## 📋 Workflow Types
 
 ### **Built-in Workflows**
+
 ```bash
 # Profile Deployment Pipeline
 - Validate profile compliance
@@ -38,6 +43,7 @@ The Enhanced Matrix CLI provides powerful workflow automation capabilities with 
 ```
 
 ### **Custom Workflows**
+
 ```bash
 # Custom CI/CD Pipeline
 - Run tests
@@ -53,6 +59,7 @@ The Enhanced Matrix CLI provides powerful workflow automation capabilities with 
 ## 🎯 Workflow Creation
 
 ### **Interactive Creation**
+
 ```bash
 # Create workflow interactively
 bun run matrix:automation:create
@@ -67,13 +74,12 @@ bun run matrix:automation:create
 ```
 
 ### **Manual Creation**
+
 ```json
 {
   "name": "Custom Deployment Pipeline",
   "description": "Automated deployment with validation and security",
-  "triggers": [
-    { "type": "manual", "config": {} }
-  ],
+  "triggers": [{ "type": "manual", "config": {} }],
   "steps": [
     {
       "id": "validate",
@@ -128,6 +134,7 @@ bun run matrix:automation:create
 ## ⚡ Built-in Actions
 
 ### **Validation Actions**
+
 ```bash
 validate_profile          # Validate profile compliance
 validate_config          # Validate configuration files
@@ -135,6 +142,7 @@ validate_security        # Security validation check
 ```
 
 ### **Deployment Actions**
+
 ```bash
 deploy_profile           # Deploy profile to environment
 deploy_config           # Deploy configuration files
@@ -142,6 +150,7 @@ rollback_profile         # Rollback to previous version
 ```
 
 ### **Security Actions**
+
 ```bash
 security_scan            # Perform security scan
 security_audit           # Run security audit
@@ -149,6 +158,7 @@ threat_check            # Check for security threats
 ```
 
 ### **Backup Actions**
+
 ```bash
 backup_profiles          # Backup all profiles
 backup_config           # Backup configuration files
@@ -156,6 +166,7 @@ create_snapshot         # Create system snapshot
 ```
 
 ### **Notification Actions**
+
 ```bash
 send_email              # Send email notification
 send_slack              # Send Slack message
@@ -167,6 +178,7 @@ send_webhook            # Send webhook notification
 ## 🔧 Custom Actions
 
 ### **Shell Commands**
+
 ```json
 {
   "id": "custom_step",
@@ -185,6 +197,7 @@ send_webhook            # Send webhook notification
 ```
 
 ### **Script Execution**
+
 ```json
 {
   "id": "script_step",
@@ -205,6 +218,7 @@ send_webhook            # Send webhook notification
 ## 🔄 Conditional Logic
 
 ### **JavaScript Expressions**
+
 ```json
 {
   "id": "conditional_step",
@@ -217,6 +231,7 @@ send_webhook            # Send webhook notification
 ```
 
 ### **Complex Conditions**
+
 ```json
 {
   "condition": "variables.compliance_score > 80 && variables.security_scan === 'passed'",
@@ -229,6 +244,7 @@ send_webhook            # Send webhook notification
 ## 🔁 Retry Policies
 
 ### **Linear Backoff**
+
 ```json
 {
   "retryPolicy": {
@@ -240,6 +256,7 @@ send_webhook            # Send webhook notification
 ```
 
 ### **Exponential Backoff**
+
 ```json
 {
   "retryPolicy": {
@@ -251,6 +268,7 @@ send_webhook            # Send webhook notification
 ```
 
 ### **Custom Retry Logic**
+
 ```json
 {
   "retryPolicy": {
@@ -268,6 +286,7 @@ send_webhook            # Send webhook notification
 ## 📊 Workflow Execution
 
 ### **Execute Workflow**
+
 ```bash
 # Execute workflow with variables
 bun run matrix:automation:execute --workflow=deployment-pipeline --variables='{"environment": "production", "backup_enabled": true}'
@@ -280,6 +299,7 @@ bun run matrix:automation:execute --workflow=long-running --background
 ```
 
 ### **Monitor Execution**
+
 ```bash
 # Check execution status
 bun run matrix:automation:status
@@ -296,6 +316,7 @@ bun run matrix:automation:cancel --execution=exec_123
 ## 📈 Performance Optimization
 
 ### **Parallel Execution**
+
 ```json
 {
   "steps": [
@@ -306,7 +327,7 @@ bun run matrix:automation:cancel --execution=exec_123
       "parallel": true
     },
     {
-      "id": "parallel_step_2", 
+      "id": "parallel_step_2",
       "name": "Parallel Task 2",
       "action": "build_app",
       "parallel": true
@@ -316,6 +337,7 @@ bun run matrix:automation:cancel --execution=exec_123
 ```
 
 ### **Resource Management**
+
 ```json
 {
   "resources": {
@@ -331,6 +353,7 @@ bun run matrix:automation:cancel --execution=exec_123
 ## 🔍 Monitoring & Logging
 
 ### **Execution Monitoring**
+
 ```bash
 # Real-time monitoring
 bun run matrix:automation:monitor --workflow=deployment-pipeline
@@ -343,6 +366,7 @@ bun run matrix:automation:errors --workflow=deployment-pipeline
 ```
 
 ### **Log Management**
+
 ```bash
 # View execution logs
 bun run matrix:automation:logs --execution=exec_123 --level=debug
@@ -359,6 +383,7 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ## 🚨 Error Handling
 
 ### **Error Recovery**
+
 ```json
 {
   "errorHandling": {
@@ -371,13 +396,10 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ```
 
 ### **Failure Notifications**
+
 ```json
 {
-  "onFailure": [
-    "notify_admin",
-    "rollback_changes",
-    "create_incident"
-  ]
+  "onFailure": ["notify_admin", "rollback_changes", "create_incident"]
 }
 ```
 
@@ -386,6 +408,7 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ## 🔧 Advanced Features
 
 ### **Dynamic Variables**
+
 ```json
 {
   "variables": {
@@ -398,6 +421,7 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ```
 
 ### **Template Workflows**
+
 ```json
 {
   "template": true,
@@ -417,6 +441,7 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ```
 
 ### **Workflow Chaining**
+
 ```json
 {
   "onSuccess": [
@@ -431,6 +456,7 @@ bun run matrix:automation:logs --search="error" --time-range=1h
 ## 📊 Analytics Integration
 
 ### **Workflow Analytics**
+
 ```bash
 # Track workflow performance
 bun run matrix:analytics:workflow --name=deployment-pipeline
@@ -443,6 +469,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ```
 
 ### **Performance Metrics**
+
 - **Execution Time**: Average workflow duration
 - **Success Rate**: Percentage of successful executions
 - **Error Rate**: Frequency of failures
@@ -453,6 +480,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ## 🎯 Best Practices
 
 ### **Workflow Design**
+
 ```json
 {
   "bestPractices": {
@@ -466,6 +494,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ```
 
 ### **Security Considerations**
+
 ```json
 {
   "security": {
@@ -483,6 +512,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ## 📚 Example Workflows
 
 ### **CI/CD Pipeline**
+
 ```json
 {
   "name": "CI/CD Pipeline",
@@ -500,6 +530,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ```
 
 ### **Security Compliance**
+
 ```json
 {
   "name": "Security Compliance Check",
@@ -518,6 +549,7 @@ bun run matrix:analytics:trends --metric=workflow_success_rate
 ## 🆘 Troubleshooting
 
 ### **Common Issues**
+
 ```bash
 # Workflow stuck in running state
 bun run matrix:automation:cancel --execution=stuck_exec_id
@@ -530,6 +562,7 @@ bun run matrix:automation:metrics --workflow=problematic_workflow
 ```
 
 ### **Debug Mode**
+
 ```bash
 # Enable debug logging
 export MATRIX_LOG_LEVEL="debug"
@@ -546,6 +579,7 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 ## 📈 Scaling & Performance
 
 ### **High-Volume Execution**
+
 ```json
 {
   "scaling": {
@@ -558,6 +592,7 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 ```
 
 ### **Resource Optimization**
+
 ```json
 {
   "optimization": {
@@ -574,6 +609,7 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 ## 🎯 Automation Checklist
 
 ### **Workflow Creation**
+
 - [ ] Define clear objectives
 - [ ] Break into small steps
 - [ ] Add error handling
@@ -582,6 +618,7 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 - [ ] Test thoroughly
 
 ### **Production Deployment**
+
 - [ ] Security review
 - [ ] Performance testing
 - [ ] Monitoring setup
@@ -589,6 +626,7 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 - [ ] Documentation complete
 
 ### **Ongoing Maintenance**
+
 - [ ] Regular performance reviews
 - [ ] Security audits
 - [ ] Log analysis
@@ -600,14 +638,18 @@ bun run matrix:automation:diagnostic --workflow=problematic_workflow
 ## 📚 Additional Resources
 
 ### **Documentation**
+
 - [API Reference](../API_REFERENCE.md) - Automation commands
 - [Enterprise Features](../ENTERPRISE_FEATURES.md) - Automation overview
 - [Troubleshooting](../TROUBLESHOOTING.md) - Common issues
 
 ### **Examples**
-- [Workflow Templates](../../src/enterprise/automation-engine.ts) - Built-in workflows
+
+- [Workflow Templates](../../src/enterprise/automation-engine.ts) - Built-in
+  workflows
 - [Bun Examples](../../examples/) - General usage examples
 
 ---
 
-**🤖 Build powerful, scalable automation workflows with enterprise-grade reliability and monitoring!**
+**🤖 Build powerful, scalable automation workflows with enterprise-grade
+reliability and monitoring!**
