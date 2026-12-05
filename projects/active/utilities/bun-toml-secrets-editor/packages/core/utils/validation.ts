@@ -98,7 +98,7 @@ export class ConfigValidator {
 					errors: error.errors.map((err) => ({
 						field: err.path.join("."),
 						message: err.message,
-						value: err.received,
+						value: "received" in err ? err.received : undefined,
 						constraint: err.code,
 					})),
 				};
@@ -133,7 +133,7 @@ export class ConfigValidator {
 					errors: error.errors.map((err) => ({
 						field: err.path.join("."),
 						message: err.message,
-						value: err.received,
+						value: "received" in err ? err.received : undefined,
 						constraint: err.code,
 					})),
 				};
@@ -168,7 +168,7 @@ export class ConfigValidator {
 					errors: error.errors.map((err) => ({
 						field: err.path.join("."),
 						message: err.message,
-						value: err.received,
+						value: "received" in err ? err.received : undefined,
 						constraint: err.code,
 					})),
 				};
@@ -203,7 +203,7 @@ export class ConfigValidator {
 					errors: error.errors.map((err) => ({
 						field: err.path.join("."),
 						message: err.message,
-						value: err.received,
+						value: "received" in err ? err.received : undefined,
 						constraint: err.code,
 					})),
 				};

@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
 /**
- * Markdown Profile Demo - Bun v1.3.7 New Features
+ * Markdown Profile Demo - Bun New Features
  *
  * Demonstrates the new --cpu-prof-md and --heap-prof-md flags
  * for generating profiling data in Markdown format.
  */
 
-console.info("🔥 Bun v1.3.7 Markdown Profiling Demo");
+console.info("🔥 Bun Markdown Profiling Demo");
 console.info("=====================================\n");
 
 // Simulate some CPU-intensive work for profiling

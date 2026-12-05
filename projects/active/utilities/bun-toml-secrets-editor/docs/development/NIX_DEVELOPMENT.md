@@ -1,6 +1,7 @@
 # Nix Development Guide for bun:ffi
 
-This directory contains a complete Nix-based development environment for contributing to Bun's FFI module with C_INCLUDE_PATH and LIBRARY_PATH support.
+This directory contains a complete Nix-based development environment for
+contributing to Bun's FFI module with C_INCLUDE_PATH and LIBRARY_PATH support.
 
 ## 🚀 Quick Start
 
@@ -25,14 +26,17 @@ make test-all
 ## 📁 Files Created
 
 ### **Nix Configuration**
+
 - `flake.nix` - Complete Nix development environment
 - `Makefile` - Convenient commands for Nix users
 
 ### **Testing**
+
 - `test/js/bun/ffi/nix-integration.test.ts` - NixOS-specific tests
 - `.github/workflows/nix-ffi-test.yml` - CI with Nix support
 
 ### **Debugging**
+
 - `scripts/debug-nix-paths.ts` - Environment debugging script
 
 ## 🔧 Environment Variables
@@ -92,18 +96,21 @@ nix develop --command bash -c '
 ## 🎯 Key Features
 
 ### **Security-First Design**
+
 - Path traversal protection (`../etc/passwd` blocked)
 - Shell injection prevention (`;|&` characters blocked)
 - Absolute path requirement
 - Length limits to prevent DoS
 
 ### **NixOS Compatibility**
+
 - Automatic Nix store path detection
 - Multiple package support
 - Reproducible builds
 - No manual configuration needed
 
 ### **Performance Optimized**
+
 - <1ms overhead for typical usage
 - Efficient path validation
 - Graceful fallback for invalid paths
@@ -111,18 +118,21 @@ nix develop --command bash -c '
 ## 📊 Test Coverage
 
 ### **Functional Tests**
+
 - ✅ Custom header inclusion
 - ✅ Library linking
 - ✅ Multiple path support
 - ✅ Nix store paths
 
 ### **Security Tests**
+
 - ✅ Path traversal blocking
 - ✅ Shell injection prevention
 - ✅ Relative path rejection
 - ✅ Malicious character filtering
 
 ### **Integration Tests**
+
 - ✅ NixOS environment detection
 - ✅ libxml2 compilation
 - ✅ OpenSSL linking
@@ -150,6 +160,7 @@ make test-security
 ## 🚀 CI/CD Integration
 
 The GitHub Actions workflow automatically:
+
 - Sets up Nix environment
 - Builds Bun with LLVM 16
 - Tests FFI with Nix store paths
@@ -168,10 +179,12 @@ The GitHub Actions workflow automatically:
 ## 🎉 Benefits
 
 This Nix setup ensures:
+
 - **Reproducible builds** across all machines
 - **Automatic environment** configuration
 - **Security validation** of all paths
 - **NixOS compatibility** out of the box
 - **Zero configuration** for contributors
 
-Your C_INCLUDE_PATH/LIBRARY_PATH implementation will work seamlessly for NixOS contributors, fulfilling Bun's v1.3.7 commitment to fixing NixOS support!
+Your C_INCLUDE_PATH/LIBRARY_PATH implementation will work seamlessly for NixOS
+contributors, fulfilling Bun's v1.3.7 commitment to fixing NixOS support!

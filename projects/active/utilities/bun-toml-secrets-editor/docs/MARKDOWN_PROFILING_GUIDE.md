@@ -2,7 +2,8 @@
 
 ## 🆕 New Features Overview
 
-Bun v1.3.7 introduces **Markdown profiling output** that makes it easy to share profiles on GitHub and analyze them with LLMs.
+Bun v1.3.7 introduces **Markdown profiling output** that makes it easy to share
+profiles on GitHub and analyze them with LLMs.
 
 ## 📊 CPU Profiling with Markdown
 
@@ -29,7 +30,7 @@ bun --cpu-prof-md --cpu-prof-name=config-load src/config-loader.ts
 ### What's Included in CPU Markdown Output
 
 - **Summary table** with duration, sample count, and interval
-- **Hot functions** ranked by self-time percentage  
+- **Hot functions** ranked by self-time percentage
 - **Call tree** showing total time including children
 - **Function details** with caller/callee relationships
 - **File breakdown** showing time spent per source file
@@ -40,25 +41,25 @@ bun --cpu-prof-md --cpu-prof-name=config-load src/config-loader.ts
 # CPU Profile
 
 | Duration | Samples | Interval | Functions |
-|----------|---------|----------|----------|
-| 125.4ms | 1,254 | 100μs | 89 |
+| -------- | ------- | -------- | --------- |
+| 125.4ms  | 1,254   | 100μs    | 89        |
 
 **Top 10:** `performCPUWork` 23.4%, `Math.sqrt` 18.2%, `Array.fill` 12.1%
 
 ## Hot Functions (Self Time)
 
-| Self% | Self | Total% | Total | Function | Location |
-|------:|-----:|-------:|------:|----------|----------|
-| 23.4% | 29.3ms | 23.4% | 29.3ms | `performCPUWork` | `demo.ts:15` |
-| 18.2% | 22.8ms | 41.6% | 52.2ms | `Math.sqrt` | `[native code]` |
-| 12.1% | 15.2ms | 12.1% | 15.2ms | `Array.fill` | `[native code]` |
+| Self% |   Self | Total% |  Total | Function         | Location        |
+| ----: | -----: | -----: | -----: | ---------------- | --------------- |
+| 23.4% | 29.3ms |  23.4% | 29.3ms | `performCPUWork` | `demo.ts:15`    |
+| 18.2% | 22.8ms |  41.6% | 52.2ms | `Math.sqrt`      | `[native code]` |
+| 12.1% | 15.2ms |  12.1% | 15.2ms | `Array.fill`     | `[native code]` |
 
 ## File Breakdown
 
-| File | Time | Percentage |
-|------|------|-----------:|
-| demo.ts | 45.2ms | 36.0% |
-| [native code] | 80.2ms | 64.0% |
+| File          | Time   | Percentage |
+| ------------- | ------ | ---------: |
+| demo.ts       | 45.2ms |      36.0% |
+| [native code] | 80.2ms |      64.0% |
 ```
 
 ## 💾 Heap Profiling with Markdown
@@ -90,28 +91,28 @@ bun --heap-prof --heap-prof-dir ./profiles --heap-prof-name=my-snapshot.heapsnap
 
 ### Example Heap Markdown Output
 
-```markdown
+`````markdown
 # Heap Profile
 
 ## Summary
 
-| Metric | Value |
-|--------|-------:|
+| Metric          |  Value |
+| --------------- | -----: |
 | Total Heap Size | 2.4 MB |
-| Total Objects | 15,234 |
-| GC Roots | 426 |
+| Total Objects   | 15,234 |
+| GC Roots        |    426 |
 
 ## Top 50 Types by Retained Size
 
-| Rank | Type | Count | Self Size | Retained Size |
-|-----:|------|------:|---------:|--------------:|
-| 1 | `Function` | 568 | 18.7 KB | 1.2 MB |
-| 2 | `Structure` | 247 | 27.0 KB | 856.3 KB |
-| 3 | `Array` | 1,234 | 45.2 KB | 234.1 KB |
+| Rank | Type        | Count | Self Size | Retained Size |
+| ---: | ----------- | ----: | --------: | ------------: |
+|    1 | `Function`  |   568 |   18.7 KB |        1.2 MB |
+|    2 | `Structure` |   247 |   27.0 KB |      856.3 KB |
+|    3 | `Array`     | 1,234 |   45.2 KB |      234.1 KB |
 
 ## Quick Analysis Commands
 
-```bash
+````bash
 grep 'type=Function' profile.md      # Find all Function objects
 grep 'size=[0-9]\{5,\}' profile.md   # Find objects >= 10KB
 grep 'gcroot=1' profile.md           # Find all GC roots
@@ -125,7 +126,7 @@ Run the included demo to see both profiling types in action:
 # CPU profiling with markdown output
 bun --cpu-prof-md examples/profiling/markdown-profile-demo.ts
 
-# Heap profiling with markdown output  
+# Heap profiling with markdown output
 bun --heap-prof-md examples/profiling/markdown-profile-demo.ts
 
 # Both CPU and heap profiling
@@ -178,7 +179,7 @@ echo "" >> report.md
 echo "## CPU Profile" >> report.md
 cat CPU.*.md >> report.md
 echo "" >> report.md
-echo "## Heap Profile" >> report.md  
+echo "## Heap Profile" >> report.md
 cat Heap.*.md >> report.md
 ```text
 
@@ -231,7 +232,7 @@ git commit -m "Performance profile: feature-x implementation"
 # Before
 bun --cpu-prof-md --cpu-prof-name=before src/optimized-function.ts
 
-# After optimization  
+# After optimization
 bun --cpu-prof-md --cpu-prof-name=after src/optimized-function.ts
 
 # Compare
@@ -273,8 +274,14 @@ done
 Bun v1.3.7's Markdown profiling makes performance analysis:
 
 - ✅ **Accessible** - No tools required
-- ✅ **Shareable** - Perfect for collaboration  
+- ✅ **Shareable** - Perfect for collaboration
 - ✅ **Analyzable** - LLM and CLI friendly
 - ✅ **Trackable** - Version control ready
 
 Start using `--cpu-prof-md` and `--heap-prof-md` today to make performance profiling a team sport! 🚀
+````
+`````
+
+```
+
+```

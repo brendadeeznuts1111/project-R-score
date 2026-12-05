@@ -1,6 +1,7 @@
 # 🎯 Smart Profiling System
 
-A comprehensive, environment-adaptive profiling system for Bun applications that automatically adjusts settings based on runtime conditions.
+A comprehensive, environment-adaptive profiling system for Bun applications that
+automatically adjusts settings based on runtime conditions.
 
 ## 🚀 Quick Start
 
@@ -28,22 +29,26 @@ bun run serve:monitored
 ## 📊 Available Scripts
 
 ### Schema Validation & Benchmarks (NEW v1.3.7)
+
 - `schema-validator` - Validate Bun v1.3.7 profiling API schema
 - `hyperfine` - Run performance benchmarks (2-8x improvements documented)
 - `markdown-profile-demo` - Demonstrate markdown profiling capabilities
 
 ### Smart Profiling Scripts
+
 - `profile:smart` - Adaptive profiling based on environment
 - `profile:smart:cpu` - CPU-only adaptive profiling
 - `profile:smart:heap` - Heap-only adaptive profiling
 - `profile:smart:config` - Show environment detection results
 
 ### Environment-Specific Scripts
+
 - `profile:dev` - Development profiling with high-frequency sampling
 - `profile:prod` - Production profiling with optimized settings
 - `profile:critical` - Critical debugging with full source maps
 
 ### Monitoring & Analysis
+
 - `serve:monitored` - Run with memory guardian monitoring
 - `profile:compare` - Compare two performance profiles
 - `profile:memory-guardian` - Standalone memory monitoring
@@ -51,12 +56,13 @@ bun run serve:monitored
 ## 📈 Performance Benchmarks (v1.3.7)
 
 ### Hyperfine Results
+
 ```bash
 # Schema validation performance
 hyperfine --warmup 3 --runs 10 'bun run examples/profiling/schema-validator.ts' 'node examples/profiling/schema-validator.ts'
 # Results: Bun 7.91x faster than Node.js
 
-# Test suite performance  
+# Test suite performance
 hyperfine --warmup 2 --runs 5 --ignore-failure 'bun test tests/profiler.test.ts' 'node --test tests/profiler.test.ts'
 # Results: Bun 2.08x faster than Node.js
 
@@ -66,9 +72,10 @@ hyperfine --warmup 3 --runs 10 'bun run build:dev' 'npm run build:dev'
 ```
 
 ### Schema Coverage
+
 - **16 APIs total**: 11 implemented (68.8%), 11 tested (68.8%)
 - **CPU Profiling**: 4/4 APIs working correctly
-- **Heap Profiling**: 4/4 APIs working correctly  
+- **Heap Profiling**: 4/4 APIs working correctly
 - **Buffer Optimizations**: 3/3 APIs active with performance gains
 - **Inspector APIs**: 5/5 Node.js APIs not available in Bun (expected)
 
@@ -77,6 +84,7 @@ hyperfine --warmup 3 --runs 10 'bun run build:dev' 'npm run build:dev'
 The smart profiler automatically detects and adapts to:
 
 ### Development Environment
+
 ```json
 {
   "samplingInterval": 100,
@@ -92,6 +100,7 @@ The smart profiler automatically detects and adapts to:
 ```
 
 ### Production Environment
+
 ```json
 {
   "samplingInterval": 2000,
@@ -107,6 +116,7 @@ The smart profiler automatically detects and adapts to:
 ```
 
 ### CI/CD Environment
+
 ```json
 {
   "samplingInterval": 500,
@@ -166,6 +176,7 @@ bun scripts/memory-guardian.js | bun src/main.ts
 ```
 
 ### Memory Thresholds
+
 - 🟡 **Warning**: Memory usage is high, monitor closely
 - 🟠 **Critical**: Memory usage is critical, consider cleanup
 - 🔴 **Profiling**: Memory usage triggers automatic profiling
@@ -183,6 +194,7 @@ bun scripts/compare-profiles.js --baseline profiles/baseline.md --current profil
 ```
 
 ### Comparison Report Features
+
 - ✅ Performance improvements with percentage gains
 - ❌ Performance regressions with impact analysis
 - 📊 Overall performance score (0-100)
@@ -191,6 +203,7 @@ bun scripts/compare-profiles.js --baseline profiles/baseline.md --current profil
 ## 🎯 Advanced Usage
 
 ### Custom Target Scripting
+
 ```bash
 # Profile specific CLI command
 bun scripts/smart-profiler.js --adaptive --target src/cli/duoplus-cli.ts
@@ -200,6 +213,7 @@ NODE_ENV=production bun scripts/smart-profiler.js --cpu
 ```
 
 ### Automated Workflows
+
 ```bash
 # CI/CD pipeline integration
 bun run profile:smart:config  # Show environment detection
@@ -208,6 +222,7 @@ bun run profile:compare       # Compare with baseline
 ```
 
 ### Memory Monitoring in Production
+
 ```bash
 # Deploy with memory guardian
 docker run -e MEMORY_WARNING_THRESHOLD=1024 \
@@ -223,7 +238,7 @@ Profiles are automatically organized by environment:
 ```text
 profiles/
 ├── development/          # Development profiles
-├── production/           # Production profiles  
+├── production/           # Production profiles
 ├── ci/                   # CI/CD profiles
 ├── critical/             # Critical debugging profiles
 ├── auto-memory/          # Auto-triggered memory profiles
@@ -235,6 +250,7 @@ profiles/
 ### Common Issues
 
 **High memory usage during profiling**
+
 ```bash
 # Reduce sample count
 export BUN_CPU_PROF_MAX_SAMPLES=50000
@@ -244,6 +260,7 @@ export BUN_CPU_PROF_SAMPLING_INTERVAL=2000
 ```
 
 **Missing source maps in production**
+
 ```bash
 # Enable source preservation
 export BUN_PRESERVE_SOURCE_LOCATIONS=true
@@ -253,6 +270,7 @@ bun run profile:critical
 ```
 
 **Profile files too large**
+
 ```bash
 # Use adaptive profiling (auto-optimizes)
 bun run profile:smart
@@ -263,11 +281,11 @@ export BUN_CPU_PROF_MAX_SAMPLES=25000
 
 ### Performance Impact
 
-| Environment | Overhead | Recommendation |
-|-------------|----------|----------------|
-| Development | ~5-10% | Use high-frequency sampling |
-| Production  | ~1-3%   | Use optimized settings |
-| CI/CD       | ~3-5%   | Balance speed and detail |
+| Environment | Overhead | Recommendation              |
+| ----------- | -------- | --------------------------- |
+| Development | ~5-10%   | Use high-frequency sampling |
+| Production  | ~1-3%    | Use optimized settings      |
+| CI/CD       | ~3-5%    | Balance speed and detail    |
 
 ## 📚 Best Practices
 
@@ -280,6 +298,7 @@ export BUN_CPU_PROF_MAX_SAMPLES=25000
 ## 🎨 Integration Examples
 
 ### GitHub Actions
+
 ```yaml
 - name: Profile Performance
   run: |
@@ -289,6 +308,7 @@ export BUN_CPU_PROF_MAX_SAMPLES=25000
 ```
 
 ### Docker Integration
+
 ```dockerfile
 COPY .env.profiling .env.profiling
 RUN bun run profile:smart:config
@@ -296,6 +316,7 @@ CMD ["bun", "scripts/memory-guardian.js", "|", "bun", "src/main.ts"]
 ```
 
 ### Development Workflow
+
 ```bash
 # Start with monitoring
 bun run serve:monitored
@@ -304,7 +325,7 @@ bun run serve:monitored
 bun run profile:smart
 
 # Make changes
-# ... 
+# ...
 
 # Compare performance
 bun run profile:compare --baseline profiles/baseline.md --current profiles/current.md
@@ -312,4 +333,5 @@ bun run profile:compare --baseline profiles/baseline.md --current profiles/curre
 
 ---
 
-*Smart profiling system that adapts to your environment for optimal performance insights.*
+_Smart profiling system that adapts to your environment for optimal performance
+insights._

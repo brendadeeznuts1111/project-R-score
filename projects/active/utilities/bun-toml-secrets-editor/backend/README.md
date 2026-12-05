@@ -1,6 +1,7 @@
 # Bun Payment Linker Backend
 
-Enterprise-grade auto-underwriting platform with AI-powered risk assessment, real-time fraud detection, and blockchain audit trails.
+Enterprise-grade auto-underwriting platform with AI-powered risk assessment,
+real-time fraud detection, and blockchain audit trails.
 
 ## 🚀 Features
 
@@ -23,23 +24,27 @@ Enterprise-grade auto-underwriting platform with AI-powered risk assessment, rea
 ## 🛠️ Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd bun-payment-linker/backend
 ```
 
 2. **Install dependencies**
+
 ```bash
 npm install
 ```
 
 3. **Set up environment variables**
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
 4. **Set up database**
+
 ```bash
 # Create database
 createdb bun_payment_linker
@@ -52,6 +57,7 @@ npm run seed
 ```
 
 5. **Start the application**
+
 ```bash
 # Development
 npm run dev
@@ -101,12 +107,15 @@ DUOPLUS_API_KEY=your-duoplus-api-key
 ## 📊 API Documentation
 
 ### Base URL
+
 ```text
 http://localhost:3000/api/v1
 ```
 
 ### Authentication
+
 All endpoints require JWT authentication:
+
 ```bash
 Authorization: Bearer <your-jwt-token>
 ```
@@ -114,12 +123,14 @@ Authorization: Bearer <your-jwt-token>
 ### Key Endpoints
 
 #### Underwriting
+
 - `POST /applications` - Submit new application
 - `GET /applications` - List applications with filtering
 - `GET /applications/:id` - Get application details
 - `PATCH /applications/:id/decision` - Update decision (manual review)
 
 #### Device Management
+
 - `GET /devices` - List devices
 - `POST /devices/provision` - Provision new device
 - `POST /devices/:id/adb` - Execute ADB command
@@ -127,12 +138,14 @@ Authorization: Bearer <your-jwt-token>
 - `GET /devices/:id/sms` - Get SMS messages
 
 #### Stripe Integration
+
 - `POST /connected-accounts` - Create connected account
 - `POST /account-links` - Generate onboarding link
 - `POST /transfers` - Create transfer
 - `GET /balance/:accountId` - Get account balance
 
 #### Blockchain
+
 - `POST /log-decision` - Log decision to blockchain
 - `GET /audit-trail` - Get audit trail
 - `POST /merkle-proof` - Generate Merkle proof
@@ -140,6 +153,7 @@ Authorization: Bearer <your-jwt-token>
 ## 🏗️ Architecture
 
 ### Microservices
+
 ```text
 ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
 │   API Gateway   │  │  Underwriting   │  │  Device Manager │
@@ -155,6 +169,7 @@ Authorization: Bearer <your-jwt-token>
 ```
 
 ### Database Schema
+
 - **applications**: Core application data and decisions
 - **devices**: Cloud device management
 - **audit_logs**: Immutable audit trail
@@ -162,6 +177,7 @@ Authorization: Bearer <your-jwt-token>
 - **tenants**: Multi-tenant configuration
 
 ### Data Flow
+
 1. Application submission → Validation → Risk assessment
 2. Risk assessment → ML model → Decision
 3. Decision → Blockchain logging → Response
@@ -170,18 +186,21 @@ Authorization: Bearer <your-jwt-token>
 ## 🔒 Security
 
 ### Authentication & Authorization
+
 - JWT-based authentication with refresh tokens
 - Role-based access control (RBAC)
 - Multi-tenant isolation
 - API key authentication for services
 
 ### Data Protection
+
 - AES-256 encryption for sensitive data
 - TLS 1.3 for all communications
 - Field-level encryption for PII
 - Automatic data retention policies
 
 ### Security Features
+
 - Rate limiting per user/IP
 - SQL injection prevention
 - XSS protection
@@ -192,12 +211,14 @@ Authorization: Bearer <your-jwt-token>
 ## 📈 Performance
 
 ### Benchmarks
+
 - **Application Processing**: <850ms average
 - **API Response Time**: <200ms average
 - **Concurrent Users**: 10,000+
 - **Throughput**: 1,000+ applications/minute
 
 ### Optimization
+
 - Redis caching for frequently accessed data
 - Database query optimization
 - Connection pooling
@@ -221,6 +242,7 @@ npm test -- tests/underwriting.test.js
 ```
 
 ### Test Structure
+
 - Unit tests: Individual function testing
 - Integration tests: API endpoint testing
 - E2E tests: Full workflow testing
@@ -229,6 +251,7 @@ npm test -- tests/underwriting.test.js
 ## 🚢 Deployment
 
 ### Docker
+
 ```bash
 # Build image
 npm run docker:build
@@ -238,6 +261,7 @@ npm run docker:run
 ```
 
 ### Production Deployment
+
 1. Set up production environment variables
 2. Configure SSL certificates
 3. Set up database and Redis clusters
@@ -245,6 +269,7 @@ npm run docker:run
 5. Configure monitoring and logging
 
 ### Environment Support
+
 - **Development**: Local development with hot reload
 - **Staging**: Pre-production testing environment
 - **Production**: High-availability deployment
@@ -252,12 +277,14 @@ npm run docker:run
 ## 📊 Monitoring
 
 ### Health Checks
+
 - `/health` - Overall system health
 - `/health/database` - Database connectivity
 - `/health/redis` - Redis connectivity
 - `/health/external` - External service status
 
 ### Metrics
+
 - Application performance metrics
 - Database query performance
 - External API response times
@@ -265,6 +292,7 @@ npm run docker:run
 - Error rates and types
 
 ### Logging
+
 - Structured JSON logging
 - Log levels: error, warn, info, debug
 - Log rotation and archival
@@ -273,6 +301,7 @@ npm run docker:run
 ## 🔧 Development
 
 ### Code Structure
+
 ```text
 src/
 ├── routes/          # API route definitions
@@ -285,6 +314,7 @@ src/
 ```
 
 ### Coding Standards
+
 - ESLint for code linting
 - Prettier for code formatting
 - Comprehensive error handling
@@ -292,6 +322,7 @@ src/
 - Security-first development
 
 ### Git Workflow
+
 1. Create feature branch from main
 2. Implement changes with tests
 3. Submit pull request
@@ -304,6 +335,7 @@ src/
 ### Common Issues
 
 **Database Connection Failed**
+
 ```bash
 # Check PostgreSQL status
 pg_isready -h localhost -p 5432
@@ -313,6 +345,7 @@ echo $DATABASE_URL
 ```
 
 **Redis Connection Failed**
+
 ```bash
 # Check Redis status
 redis-cli ping
@@ -322,13 +355,16 @@ redis-cli -h localhost -p 6379 ping
 ```
 
 **External API Errors**
+
 - Check API keys and secrets
 - Verify rate limits
 - Review network connectivity
 - Check service status pages
 
 ### Debug Mode
+
 Enable debug logging:
+
 ```bash
 LOG_LEVEL=debug npm run dev
 ```
@@ -336,12 +372,14 @@ LOG_LEVEL=debug npm run dev
 ## 📞 Support
 
 ### Documentation
+
 - [API Reference](./docs/api.md)
 - [Database Schema](./docs/database.md)
 - [Security Guide](./docs/security.md)
 - [Deployment Guide](./docs/deployment.md)
 
 ### Contact
+
 - **Technical Support**: support@bun-payment-linker.com
 - **Security Issues**: security@bun-payment-linker.com
 - **Documentation**: docs@bun-payment-linker.com

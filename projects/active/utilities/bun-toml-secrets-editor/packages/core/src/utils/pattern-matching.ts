@@ -9,9 +9,16 @@ export interface Case<T, R> {
 
 export interface Matcher<T, R> {
   case: (predicate: ((value: T) => boolean) | T, then: (value: T) => R) => Matcher<T, R>;
-  default: (then: (value: T) => R) => R;
-  otherwise: (then: (value: T) => R) => R;
+  default: (then: (value: T) => R) => Matcher<T, R>;
+  otherwise: (then: (value: T) => R) => Matcher<T, R>;
   match: () => R;
+}
+
+export interface TypeMatcher<T extends { type: string }, R> {
+  case<K extends T['type']>(type: K, then: (value: Extract<T, { type: K }>) => R): TypeMatcher<T, R>;
+  default(then: (value: T) => R): R;
+  otherwise(then: (value: T) => R): R;
+  match(): R;
 }
 
 /**
@@ -64,12 +71,7 @@ export function match<T, R = any>(value: T): Matcher<T, R> {
  */
 export function matchType<T extends { type: string }, R = any>(
   value: T
-): { 
-  case<K extends T['type']>(type: K, then: (value: Extract<T, { type: K }>) => R): Matcher<T, R>;
-  default(then: (value: T) => R): R;
-  otherwise(then: (value: T) => R): R;
-  match(): R;
-} {
+): TypeMatcher<T, R> {
   const cases: Case<T, R>[] = [];
   let defaultCase: ((value: T) => R) | null = null;
 
@@ -142,7 +144,7 @@ export class StringCase extends CaseClass<string> {
  */
 export class RegExpCase extends CaseClass<RegExpMatchArray> {
   constructor(private readonly regex: RegExp) {
-    super(regex);
+    super(null as any);
   }
 
   matches(value: any): boolean {

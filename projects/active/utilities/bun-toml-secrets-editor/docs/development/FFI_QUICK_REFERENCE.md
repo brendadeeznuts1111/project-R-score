@@ -3,12 +3,14 @@
 ## 🎯 4 Golden Rules
 
 ### 1. File Path Only
+
 ```typescript
-cc({ source: "./file.c" })  // ✅
-cc({ source: "inline code" })  // ❌
+cc({ source: './file.c' }); // ✅
+cc({ source: 'inline code' }); // ❌
 ```
 
 ### 2. Environment Variables Auto-Read
+
 ```bash
 export C_INCLUDE_PATH="/path/to/headers"
 export LIBRARY_PATH="/path/to/libs"
@@ -16,6 +18,7 @@ bun run script.ts  # Bun reads them automatically
 ```
 
 ### 3. Nix Integration
+
 ```nix
 shellHook = ''
   export C_INCLUDE_PATH="${pkgs.libxml2.dev}/include"
@@ -24,9 +27,10 @@ shellHook = ''
 ```
 
 ### 4. Null-Terminated Strings
+
 ```typescript
-const str = Buffer.from("hello\0")  // ✅
-const str = Buffer.from("hello")    // ❌
+const str = Buffer.from('hello\0'); // ✅
+const str = Buffer.from('hello'); // ❌
 ```
 
 ## 🚀 30-Second Setup
@@ -62,6 +66,7 @@ console.log('2+3=', symbols.add(2, 3));
 - [ ] Header paths include .include directories?
 
 ## 📁 File Structure
+
 ```text
 src/
 ├── parsers/
@@ -69,7 +74,6 @@ src/
 │   └── rss-native.ts     # TypeScript wrapper
 ├── server.ts             # Main server
 shell.nix                 # Nix environment
-FFI_V1.3.7_GUIDE.md      # Full guide
 ```
 
 **That's it! You're ready for native FFI performance! 🚀**

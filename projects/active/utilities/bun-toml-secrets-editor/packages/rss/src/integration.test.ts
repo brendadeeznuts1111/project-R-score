@@ -1,12 +1,17 @@
 import { expect, test } from "bun:test";
+import { SecurityError } from "@bun-toml/core";
 import { RSSFeedMonitor } from "./rss-feed-monitor";
 import { RSSFetcher } from "./rss-fetcher";
 
 test("RSS Fetcher blocks internal IPs", async () => {
 	const fetcher = new RSSFetcher();
-	expect(async () => {
+	let error: unknown;
+	try {
 		await fetcher.fetch("http://192.168.1.1/feed");
-	}).toThrow();
+	} catch (e) {
+		error = e;
+	}
+	expect(error).toBeInstanceOf(SecurityError);
 });
 
 test("RSS Monitor lifecycle", () => {
@@ -19,8 +24,8 @@ test("RSS Monitor lifecycle", () => {
 
 	const id = monitor.addFeed("https://example.com/rss", { title: "Test" });
 	expect(id).toBeTruthy();
-	expect(monitor.feeds.size).toBe(1);
+	expect(monitor.getAllFeeds().length).toBe(1);
 
 	monitor.removeFeed(id);
-	expect(monitor.feeds.size).toBe(0);
+	expect(monitor.getAllFeeds().length).toBe(0);
 });

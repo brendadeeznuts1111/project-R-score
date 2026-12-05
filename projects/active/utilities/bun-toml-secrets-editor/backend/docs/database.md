@@ -2,13 +2,16 @@
 
 ## Overview
 
-The Bun Payment Linker uses PostgreSQL as its primary database with Redis for caching and real-time data. The database is designed for multi-tenant architecture with complete data isolation and audit capabilities.
+The Bun Payment Linker uses PostgreSQL as its primary database with Redis for
+caching and real-time data. The database is designed for multi-tenant
+architecture with complete data isolation and audit capabilities.
 
 ## Database Schema
 
 ### Core Tables
 
 #### applications
+
 Stores loan application data and risk assessment results.
 
 ```sql
@@ -18,7 +21,7 @@ CREATE TABLE applications (
     stripe_account_id VARCHAR(255),
     duoplus_device_id VARCHAR(255),
     blockchain_tx_hash VARCHAR(255),
-    
+
     -- Applicant Information
     full_legal_name VARCHAR(255) NOT NULL,
     ssn_encrypted TEXT NOT NULL,
@@ -26,40 +29,40 @@ CREATE TABLE applications (
     employment_status VARCHAR(20) NOT NULL,
     requested_limit DECIMAL(12,2),
     credit_score INTEGER,
-    
+
     -- Contact Information
     email VARCHAR(255),
     phone VARCHAR(20),
     address JSONB,
-    
+
     -- Risk Assessment
     risk_score INTEGER,
     fraud_probability DECIMAL(5,2),
     identity_match DECIMAL(5,2),
     decision VARCHAR(20),
     confidence DECIMAL(5,2),
-    
+
     -- Processing Information
     processing_time_ms INTEGER,
     model_version VARCHAR(50),
     shap_explanation JSONB,
     risk_factors JSONB,
-    
+
     -- Verification Status
     identity_verification JSONB,
     credit_report JSONB,
     kyc_documents JSONB,
-    
+
     -- Manual Review
     reviewed_by VARCHAR(255),
     review_reason TEXT,
     reviewed_at TIMESTAMP,
-    
+
     -- Audit Trail
     ip_address INET,
     user_agent TEXT,
     device_fingerprint JSONB,
-    
+
     -- Status and Timestamps
     status VARCHAR(20) DEFAULT 'created',
     created_at TIMESTAMP DEFAULT NOW(),
@@ -69,6 +72,7 @@ CREATE TABLE applications (
 ```
 
 #### devices
+
 Manages cloud device provisioning and automation.
 
 ```sql
@@ -76,64 +80,64 @@ CREATE TABLE devices (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     device_id_external VARCHAR(255) UNIQUE NOT NULL,
     tenant_id UUID NOT NULL,
-    
+
     -- Device Information
     device_type VARCHAR(50) NOT NULL,
     model VARCHAR(100),
     os_version VARCHAR(50),
     region VARCHAR(20) NOT NULL,
-    
+
     -- Status and Health
     status VARCHAR(20) DEFAULT 'offline',
     current_task VARCHAR(255),
     last_heartbeat TIMESTAMP,
     last_seen TIMESTAMP,
-    
+
     -- Capabilities
     capabilities JSONB,
     installed_apps JSONB,
-    
+
     -- Metrics
     battery_level DECIMAL(5,2),
     signal_strength INTEGER,
     data_usage_mb DECIMAL(10,2),
     temperature_celsius DECIMAL(5,2),
     uptime_seconds INTEGER,
-    
+
     -- Connectivity
     wifi_connected BOOLEAN DEFAULT FALSE,
     cellular_connected BOOLEAN DEFAULT FALSE,
     bluetooth_enabled BOOLEAN DEFAULT FALSE,
     ip_address INET,
     mac_address VARCHAR(17),
-    
+
     -- Configuration
     configuration JSONB,
     automation_rules JSONB,
-    
+
     -- Provisioning Information
     provisioned_by VARCHAR(255),
     provisioned_at TIMESTAMP,
     decommissioned_by VARCHAR(255),
     decommissioned_at TIMESTAMP,
-    
+
     -- Usage Statistics
     total_tasks_processed INTEGER DEFAULT 0,
     successful_tasks INTEGER DEFAULT 0,
     failed_tasks INTEGER DEFAULT 0,
     last_task_at TIMESTAMP,
-    
+
     -- Security
     security_profile VARCHAR(100),
     security_events JSONB,
     compromised BOOLEAN DEFAULT FALSE,
     last_security_scan TIMESTAMP,
-    
+
     -- Maintenance
     last_maintenance TIMESTAMP,
     maintenance_notes TEXT,
     next_maintenance_due TIMESTAMP,
-    
+
     -- Metadata
     metadata JSONB,
     created_at TIMESTAMP DEFAULT NOW(),
@@ -143,6 +147,7 @@ CREATE TABLE devices (
 ```
 
 #### audit_logs
+
 Immutable audit trail for compliance and regulatory requirements.
 
 ```sql
@@ -150,57 +155,57 @@ CREATE TABLE audit_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     application_id UUID REFERENCES applications(id) ON DELETE CASCADE,
     tenant_id UUID NOT NULL,
-    
+
     -- Blockchain Information
     blockchain_tx_hash VARCHAR(255),
     block_number VARCHAR(50),
     merkle_root VARCHAR(255),
     block_timestamp TIMESTAMP,
-    
+
     -- Event Information
     event_type VARCHAR(100) NOT NULL,
     event_category VARCHAR(50) NOT NULL,
     event_description TEXT,
-    
+
     -- Decision Information
     decision VARCHAR(20),
     risk_score INTEGER,
     confidence DECIMAL(5,2),
-    
+
     -- User Information
     user_id VARCHAR(255),
     user_role VARCHAR(50),
     ip_address INET,
     user_agent TEXT,
-    
+
     -- System Information
     service_name VARCHAR(100) NOT NULL,
     service_version VARCHAR(50),
     environment VARCHAR(20),
-    
+
     -- Event Data
     event_data JSONB,
     previous_state JSONB,
     new_state JSONB,
     metadata JSONB,
-    
+
     -- Compliance Information
     compliance_requirement VARCHAR(100),
     regulation VARCHAR(50),
     audit_required BOOLEAN DEFAULT TRUE,
     retention_until TIMESTAMP,
-    
+
     -- Verification Information
     verification_hash VARCHAR(255),
     signature TEXT,
     signing_key_id VARCHAR(100),
-    
+
     -- Status
     status VARCHAR(20) DEFAULT 'pending',
     verification_notes TEXT,
     verified_at TIMESTAMP,
     verified_by VARCHAR(255),
-    
+
     -- Timestamps
     event_timestamp TIMESTAMP DEFAULT NOW(),
     created_at TIMESTAMP DEFAULT NOW(),
@@ -210,37 +215,38 @@ CREATE TABLE audit_logs (
 ```
 
 #### users
+
 User authentication and authorization.
 
 ```sql
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     tenant_id UUID NOT NULL,
-    
+
     -- Authentication
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     last_login_at TIMESTAMP,
-    
+
     -- Profile
     first_name VARCHAR(100),
     last_name VARCHAR(100),
     phone VARCHAR(20),
-    
+
     -- Authorization
     role VARCHAR(50) DEFAULT 'user',
     permissions JSONB,
-    
+
     -- Status
     is_active BOOLEAN DEFAULT TRUE,
     is_verified BOOLEAN DEFAULT FALSE,
-    
+
     -- Security
     mfa_enabled BOOLEAN DEFAULT FALSE,
     mfa_secret VARCHAR(255),
     failed_login_attempts INTEGER DEFAULT 0,
     locked_until TIMESTAMP,
-    
+
     -- Audit
     created_by UUID,
     created_at TIMESTAMP DEFAULT NOW(),
@@ -250,34 +256,35 @@ CREATE TABLE users (
 ```
 
 #### tenants
+
 Multi-tenant configuration and isolation.
 
 ```sql
 CREATE TABLE tenants (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    
+
     -- Tenant Information
     name VARCHAR(255) NOT NULL,
     slug VARCHAR(100) UNIQUE NOT NULL,
     domain VARCHAR(255),
-    
+
     -- Configuration
     settings JSONB,
     feature_flags JSONB,
-    
+
     -- Limits and Quotas
     max_applications_per_month INTEGER DEFAULT 10000,
     max_devices INTEGER DEFAULT 100,
     max_users INTEGER DEFAULT 50,
-    
+
     -- Status
     is_active BOOLEAN DEFAULT TRUE,
     subscription_plan VARCHAR(50) DEFAULT 'basic',
-    
+
     -- Billing
     billing_email VARCHAR(255),
     billing_address JSONB,
-    
+
     -- Audit
     created_at TIMESTAMP DEFAULT NOW(),
     updated_at TIMESTAMP DEFAULT NOW(),
@@ -336,7 +343,9 @@ bun x knex migrate:make create_new_table
 
 ### Migration Files
 
-Migration files are located in `src/database/migrations/` and follow the naming convention:
+Migration files are located in `src/database/migrations/` and follow the naming
+convention:
+
 ```text
 001_create_applications_table.js
 002_create_devices_table.js
@@ -359,6 +368,7 @@ bun x knex seed:run --specific=001_tenants.js
 ### Seed Data
 
 Seed files are located in `src/database/seeds/` and include:
+
 - Default tenant configurations
 - Test user accounts
 - Sample device configurations
@@ -394,14 +404,15 @@ const knex = require('knex')({
   connection: process.env.DATABASE_URL,
   pool: {
     min: 2,
-    max: 10
-  }
+    max: 10,
+  },
 });
 ```
 
 ### Connection Configuration
 
 Development:
+
 ```javascript
 {
   host: 'localhost',
@@ -413,6 +424,7 @@ Development:
 ```
 
 Production:
+
 ```javascript
 {
   connectionString: process.env.DATABASE_URL,
@@ -443,6 +455,7 @@ SELECT pg_reload_conf();
 ### Common Query Patterns
 
 #### Paginated Results
+
 ```javascript
 const result = await db('applications')
   .where('tenant_id', tenantId)
@@ -452,6 +465,7 @@ const result = await db('applications')
 ```
 
 #### Aggregated Statistics
+
 ```javascript
 const stats = await db('applications')
   .where('tenant_id', tenantId)
@@ -494,13 +508,17 @@ SELECT pg_reload_conf();
 
 ```javascript
 async function healthCheck() {
-  const result = await db.raw('SELECT version() as version, NOW() as timestamp');
-  const connections = await db.raw('SELECT count(*) as active_connections FROM pg_stat_activity WHERE state = "active"');
-  
+  const result = await db.raw(
+    'SELECT version() as version, NOW() as timestamp'
+  );
+  const connections = await db.raw(
+    'SELECT count(*) as active_connections FROM pg_stat_activity WHERE state = "active"'
+  );
+
   return {
     status: 'healthy',
     version: result.rows[0].version,
-    activeConnections: connections.rows[0].active_connections
+    activeConnections: connections.rows[0].active_connections,
   };
 }
 ```
@@ -517,8 +535,8 @@ ANALYZE audit_logs;
 REINDEX INDEX CONCURRENTLY idx_applications_tenant_id;
 
 -- Clean up old audit logs (based on retention policy)
-DELETE FROM audit_logs 
-WHERE event_timestamp < NOW() - INTERVAL '7 years' 
+DELETE FROM audit_logs
+WHERE event_timestamp < NOW() - INTERVAL '7 years'
 AND retention_until < NOW();
 ```
 
@@ -534,11 +552,11 @@ AND retention_until < NOW();
 
 ```sql
 -- Set retention policies
-UPDATE audit_logs 
+UPDATE audit_logs
 SET retention_until = created_at + INTERVAL '7 years'
 WHERE regulation = 'GDPR';
 
-UPDATE audit_logs 
+UPDATE audit_logs
 SET retention_until = created_at + INTERVAL '10 years'
 WHERE regulation = 'FCRA';
 ```
@@ -615,7 +633,7 @@ ORDER BY mean_time DESC
 LIMIT 10;
 
 -- Check table sizes
-SELECT 
+SELECT
   schemaname,
   tablename,
   pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as size

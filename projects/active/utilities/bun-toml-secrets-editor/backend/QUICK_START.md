@@ -3,6 +3,7 @@
 ## 🎯 Feature Demonstrations
 
 ### Individual Feature Demos
+
 ```bash
 # Core Bun v1.3.7 features (JSON5, JSONL, profiling, etc.)
 bun run features:demo
@@ -20,6 +21,7 @@ bun run features:complete
 ## 📊 Performance Testing
 
 ### Benchmark Suite
+
 ```bash
 # Run all benchmarks (core + backend comparison)
 bun run benchmark:all
@@ -32,6 +34,7 @@ bun run benchmark:backend
 ```
 
 ### Performance Profiling
+
 ```bash
 # Complete profiling (CPU + heap, both formats)
 bun run profile:all
@@ -52,12 +55,14 @@ bun run profile:heap-md
 ## 🔧 Specific Testing
 
 ### Header Case Preservation
+
 ```bash
 # Test HTTP header case preservation with real APIs
 bun run test:headers
 ```
 
 ### Backend Services
+
 ```bash
 # Start optimized server with all Bun v1.3.7 features
 bun run start:optimized
@@ -69,30 +74,37 @@ bun run performance:demo
 ## 📋 Recommended Workflow
 
 ### 1. Quick Overview (2 minutes)
+
 ```bash
 bun run features:complete
 ```
+
 See ALL Bun v1.3.7 features working together!
 
 ### 2. Performance Analysis (5 minutes)
+
 ```bash
 bun run benchmark:all
 bun run profile:all
 ```
+
 Get comprehensive performance metrics.
 
 ### 3. Deep Dive (10 minutes)
+
 ```bash
 bun run features:demo      # Core features
 bun run features:http      # HTTP features
 bun run features:buffer    # Buffer optimization
 bun run test:headers       # Header testing
 ```
+
 Explore individual features in detail.
 
 ## 🎯 What Each Command Shows
 
 ### `features:demo`
+
 - ✅ JSON5 native parsing
 - ✅ JSONL streaming support
 - ✅ CPU/Heap profiling capabilities
@@ -101,12 +113,14 @@ Explore individual features in detail.
 - ✅ S3 features
 
 ### `features:http`
+
 - ✅ Header case preservation (84.2% success rate)
 - ✅ ANSI text wrapping (33-88x faster)
 - ✅ CLI formatting
 - ✅ API compatibility testing
 
 ### `features:buffer`
+
 - ✅ Buffer.from() optimization (50% faster)
 - ✅ ML model preprocessing
 - ✅ Analytics data processing
@@ -114,6 +128,7 @@ Explore individual features in detail.
 - ✅ WebSocket message buffering
 
 ### `features:complete`
+
 - ✅ ALL 16 Bun v1.3.7 features
 - ✅ ARM64 optimizations
 - ✅ Complete backend pipeline
@@ -122,12 +137,14 @@ Explore individual features in detail.
 - ✅ 327 applications/second throughput
 
 ### `benchmark:all`
+
 - ✅ Core optimization benchmarks
 - ✅ Backend performance comparison
 - ✅ Real-world impact measurements
 - ✅ 29.3% overall backend improvement
 
 ### `profile:all`
+
 - ✅ CPU performance analysis
 - ✅ Memory usage profiling
 - ✅ Chrome DevTools + Markdown formats
@@ -136,12 +153,15 @@ Explore individual features in detail.
 ## 🚀 Production Usage
 
 ### Start the Optimized Backend
+
 ```bash
 bun run start:optimized
 ```
+
 Runs the backend with all Bun v1.3.7 optimizations enabled.
 
 ### Monitor Performance
+
 ```bash
 # Generate production profile
 bun --cpu-prof-md --heap-prof-md src/index.js
@@ -153,6 +173,7 @@ ls profiles/
 ## 📊 Expected Results
 
 ### Performance Metrics
+
 - **Risk Assessment**: Sub-3ms ⚡
 - **Real-Time Analytics**: <100ms 📊
 - **API Throughput**: 327+ apps/sec 🚀
@@ -160,6 +181,7 @@ ls profiles/
 - **Header Compatibility**: 77.8%+ success 🌐
 
 ### Key Improvements
+
 - **Buffer.from()**: 50% faster
 - **Array operations**: 2-3x faster
 - **String operations**: 90% faster
@@ -169,6 +191,7 @@ ls profiles/
 ## 🎉 Success Indicators
 
 When you run `bun run features:complete`, you should see:
+
 - ✅ All 16 features demonstrated
 - ✅ Sub-3ms application processing
 - ✅ 327+ applications/second throughput
@@ -178,6 +201,7 @@ When you run `bun run features:complete`, you should see:
 ## 🔧 Troubleshooting
 
 ### If benchmarks fail:
+
 ```bash
 # Check Bun version
 bun --version  # Should be 1.3.7+
@@ -191,6 +215,7 @@ bun run test:headers
 ```
 
 ### If profiling doesn't work:
+
 ```bash
 # Create profiles directory
 mkdir -p profiles
@@ -204,8 +229,10 @@ bun --cpu-prof --cpu-prof-dir ./profiles script.js
 ## 🌟 Ready to Experience Bun v1.3.7 Power?
 
 **Start with the complete showcase:**
+
 ```bash
 bun run features:complete
 ```
 
-**This demonstrates the absolute pinnacle of modern web development with Bun v1.3.7!** 🚀
+**This demonstrates the absolute pinnacle of modern web development with Bun
+v1.3.7!** 🚀

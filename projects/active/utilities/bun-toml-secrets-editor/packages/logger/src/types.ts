@@ -1,12 +1,44 @@
 /**
- * Enterprise logging types for Bun v1.3.7 JSONL integration
+ * Enterprise logging types for Bun JSONL integration
  */
 
-import type { LogEntry, LoggerConfig, LogLevel } from "./index";
+export type LogLevelType = "debug" | "info" | "warn" | "error" | "success";
+
+export interface LogEntry {
+	level: LogLevelType;
+	message: string;
+	timestamp: string;
+	sessionId?: string;
+	version?: string;
+	service?: string;
+	metadata?: Record<string, unknown>;
+	correlationId?: string;
+	userId?: string;
+}
+
+export interface LogSession {
+	timestamp: string;
+	type: "log_session_start" | "log_session_end";
+	version: string;
+	bun_version: string;
+	node_env: string;
+	sessionId: string;
+}
+
+export interface LoggerConfig {
+	logFile?: string;
+	terminal?: boolean;
+	level?: LogLevelType;
+	service?: string;
+	enableColors?: boolean;
+	enableMetrics?: boolean;
+	bufferSize?: number;
+	flushInterval?: number;
+}
 
 export interface LoggerMetrics {
 	totalLogs: number;
-	logsByLevel: Record<LogLevel, number>;
+	logsByLevel: Record<LogLevelType, number>;
 	errorRate: number;
 	averageLogSize: number;
 	bufferUtilization: number;
@@ -22,7 +54,7 @@ export interface LogBuffer {
 }
 
 export interface LogFilter {
-	levels?: LogLevel[];
+	levels?: LogLevelType[];
 	services?: string[];
 	timeRange?: {
 		start: string;
@@ -53,7 +85,7 @@ export interface LogTransport {
 	type: "file" | "console" | "http" | "websocket" | "database";
 	config: Record<string, any>;
 	enabled: boolean;
-	level: LogLevel;
+	level: LogLevelType;
 }
 
 export interface LogRotation {
@@ -73,5 +105,3 @@ export interface LoggerOptions extends LoggerConfig {
 	correlationId?: boolean;
 	structured?: boolean;
 }
-
-export * from "./index";

@@ -70,7 +70,7 @@ describe("Pattern Matching", () => {
     it("should match discriminated union types", () => {
       const response: ApiResponse = { type: 'success', data: { id: 1 } };
       
-      const result = matchType(response)
+      const result = matchType<ApiResponse, string>(response)
         .case('success', ({ data }) => `Success: ${data.id}`)
         .case('error', ({ message }) => `Error: ${message}`)
         .case('loading', () => 'Loading...')
@@ -82,7 +82,7 @@ describe("Pattern Matching", () => {
     it("should handle error case", () => {
       const response: ApiResponse = { type: 'error', message: 'Not found' };
       
-      const result = matchType(response)
+      const result = matchType<ApiResponse, string>(response)
         .case('success', ({ data }) => `Success: ${data.id}`)
         .case('error', ({ message }) => `Error: ${message}`)
         .match();

@@ -1,0 +1,25 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"allowSyntheticDefaultImports": true,
+		"esModuleInterop": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"resolveJsonModule": true,
+		"types": ["bun"],
+		"jsx": "react-jsx",
+		"jsxImportSource": "react"
+	},
+	"include": ["src"],
+	// rss-secrets-simple-cli.ts + rss/ are orphaned demo copies: they import
+	// ../config/secrets-config-resolver.js etc., which exist only in
+	// .migration-backup/. Excluded until those modules are migrated or the
+	// demo files are deleted.
+	"exclude": ["node_modules", "dist", "src/rss-secrets-simple-cli.ts", "rss"]
+}

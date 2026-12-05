@@ -5,25 +5,31 @@ A comprehensive suite of Bun-native CLI tools for modern development.
 ## 📦 What's Included
 
 ### 1. Connection Utilities (`src/utils/bun-connections.ts`)
+
 High-performance networking with Bun-native APIs:
 
 ```typescript
-import { Connections } from "./utils/bun-connections";
+import { Connections } from './utils/bun-connections';
 
 // HTTP with pooling & HTTP/2
 const http = Connections.duoplus(apiKey);
-const devices = await http.get("/api/v1/devices");
+const devices = await http.get('/api/v1/devices');
 
 // TCP sockets
-const tcp = Connections.tcp({ hostname: "api.example.com", port: 443, tls: true });
+const tcp = Connections.tcp({
+  hostname: 'api.example.com',
+  port: 443,
+  tls: true,
+});
 await tcp.connect();
 
 // WebSocket
-const ws = Connections.websocket("wss://api.example.com/ws");
+const ws = Connections.websocket('wss://api.example.com/ws');
 await ws.connect();
 ```
 
 **Features:**
+
 - ✅ Connection pooling (automatic keepalive)
 - ✅ HTTP/2 support with negotiation
 - ✅ gzip/brotli compression
@@ -32,6 +38,7 @@ await ws.connect();
 - ✅ Request timeout handling
 
 ### 2. DuoPlus Native CLI (`src/cli/duoplus-cli-native.ts`)
+
 Modern cloud phone management with Bun-native APIs:
 
 ```bash
@@ -49,6 +56,7 @@ bun run duoplus:native --adb "shell getprop" --device DEVICE_ID
 ```
 
 **Features:**
+
 - ✅ Bun.secrets integration (when available)
 - ✅ Bun.password for secure hashing
 - ✅ Bun.fetch with connection pooling
@@ -56,6 +64,7 @@ bun run duoplus:native --adb "shell getprop" --device DEVICE_ID
 - ✅ Automatic retry on failure
 
 ### 3. Project Scaffolding (`src/cli/bun-init-cli.ts`)
+
 Create new projects with Bun-native templates:
 
 ```bash
@@ -65,7 +74,7 @@ bun run bun-init cli my-awesome-cli
 # API server
 bun run bun-init api my-api
 
-# WebSocket server  
+# WebSocket server
 bun run bun-init websocket my-ws
 
 # Library package
@@ -73,6 +82,7 @@ bun run bun-init lib my-library
 ```
 
 **Features:**
+
 - ✅ Bun.write() for fast file creation
 - ✅ Bun.$ for shell execution
 - ✅ crypto.getRandomValues for secrets
@@ -80,6 +90,7 @@ bun run bun-init lib my-library
 - ✅ Hot reload configuration
 
 ### 4. Kimi CLI (`src/cli/kimi-cli.ts`)
+
 AI-assisted development tools:
 
 ```bash
@@ -97,6 +108,7 @@ bun run kimi create api my-project
 ```
 
 **Features:**
+
 - ✅ TOML security scanning
 - ✅ Risk scoring (0-100)
 - ✅ Bun-native connection testing
@@ -104,6 +116,7 @@ bun run kimi create api my-project
 - ✅ CI/CD integration ready
 
 ### 5. Kimi Skill (`.kimi/skills/bun-native-dev/SKILL.md`)
+
 Specialized Kimi CLI skill for this codebase:
 
 - Architecture understanding
@@ -155,18 +168,19 @@ bun run duoplus:native --list
 
 ## 📊 Performance Comparison
 
-| Feature | Node.js Equivalent | Bun-Native | Speedup |
-|---------|-------------------|------------|---------|
-| HTTP Requests | `node-fetch` | `Bun.fetch` | 3x |
-| File Write | `fs.writeFile` | `Bun.write` | 2x |
-| Hashing | `crypto.createHash` | `Bun.hash.crc32` | 5x |
-| Password Hash | `bcrypt` | `Bun.password` | 2x |
-| TOML Parse | `@iarna/toml` | `Bun.TOML` | 24x |
-| Sleep | `setTimeout` | `Bun.sleep` | Native |
+| Feature       | Node.js Equivalent  | Bun-Native       | Speedup |
+| ------------- | ------------------- | ---------------- | ------- |
+| HTTP Requests | `node-fetch`        | `Bun.fetch`      | 3x      |
+| File Write    | `fs.writeFile`      | `Bun.write`      | 2x      |
+| Hashing       | `crypto.createHash` | `Bun.hash.crc32` | 5x      |
+| Password Hash | `bcrypt`            | `Bun.password`   | 2x      |
+| TOML Parse    | `@iarna/toml`       | `Bun.TOML`       | 24x     |
+| Sleep         | `setTimeout`        | `Bun.sleep`      | Native  |
 
 ## 🔧 Bun-Native APIs Used
 
 ### Core APIs
+
 - `Bun.fetch()` - HTTP client with pooling
 - `Bun.connect()` - TCP sockets
 - `Bun.serve()` - HTTP/WebSocket server
@@ -180,6 +194,7 @@ bun run duoplus:native --list
 - `Bun.stringWidth` - Unicode width
 
 ### Advanced Features
+
 - Connection pooling (automatic)
 - HTTP/2 negotiation
 - gzip/brotli compression
@@ -255,16 +270,17 @@ bun run build:all
 
 ## 📖 Documentation
 
-| Document | Purpose |
-|----------|---------|
-| `README.md` | Main project documentation |
-| `docs/reference/BUN_NATIVE_APIS.md` | Complete Bun API reference |
-| `KIMI_INTEGRATION.md` | Kimi CLI usage guide |
-| `BUN_NATIVE_TOOLKIT.md` | This file - complete summary |
+| Document                            | Purpose                      |
+| ----------------------------------- | ---------------------------- |
+| `README.md`                         | Main project documentation   |
+| `docs/reference/BUN_NATIVE_APIS.md` | Complete Bun API reference   |
+| `KIMI_INTEGRATION.md`               | Kimi CLI usage guide         |
+| `BUN_NATIVE_TOOLKIT.md`             | This file - complete summary |
 
 ## 🤝 Integration
 
 ### With DuoPlus
+
 ```bash
 bun run kimi security config/duoplus.toml
 bun run duoplus:native --login $API_KEY
@@ -272,6 +288,7 @@ bun run duoplus:native --list
 ```
 
 ### With TOML Secrets
+
 ```bash
 bun run kimi security config/*.toml
 bun run src/main.ts validate config/secrets.toml
@@ -279,13 +296,14 @@ bun run src/main.ts sync --service my-app config/secrets.toml
 ```
 
 ### CI/CD Pipeline
+
 ```yaml
 - name: Security Scan
   run: bun run kimi security config/*.toml --json
-  
+
 - name: Connection Test
   run: bun run kimi connections
-  
+
 - name: Build Binary
   run: bun build ./src/cli/kimi-cli.ts --compile --outfile kimi
 ```

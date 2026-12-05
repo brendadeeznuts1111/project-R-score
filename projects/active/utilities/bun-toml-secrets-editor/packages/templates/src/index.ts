@@ -55,7 +55,7 @@ export const webTemplate: TemplateDefinition = {
 				2,
 			),
 
-		"src/index.ts": `import { serve } from "bun";
+		"src/index.ts": (opts) => `import { serve } from "bun";
 
 serve({
   port: process.env.PORT || 3000,
@@ -67,7 +67,7 @@ serve({
 console.info("Server running on http://localhost:3000");
 `,
 
-		"README.md": `# ${opts.name}
+		"README.md": (opts) => `# ${opts.name}
 
 ${opts.description || "A modern web application"}
 
@@ -117,7 +117,7 @@ export const apiTemplate: TemplateDefinition = {
 				2,
 			),
 
-		"src/index.ts": `import { serve } from "bun";
+		"src/index.ts": (opts) => `import { serve } from "bun";
 import { resolveConfig } from "@golden/core/config";
 
 const config = resolveConfig();
@@ -183,7 +183,7 @@ export const libraryTemplate: TemplateDefinition = {
 				2,
 			),
 
-		"src/index.ts": `/**
+		"src/index.ts": (opts) => `/**
  * ${opts.name}
  * 
  * ${opts.description || "A TypeScript library"}
@@ -194,7 +194,7 @@ export function hello(): string {
 }
 `,
 
-		"src/index.test.ts": `import { describe, it, expect } from "bun:test";
+		"src/index.test.ts": (opts) => `import { describe, it, expect } from "bun:test";
 import { hello } from "./index";
 
 describe("${opts.name}", () => {

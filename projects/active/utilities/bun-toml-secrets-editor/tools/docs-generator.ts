@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Automated Documentation Generator for Bun v1.3.7+
+// Automated Documentation Generator for Bun+
 // Uses structured annotation protocol for API documentation
 
 import { existsSync, mkdirSync, writeFileSync } from "fs";
@@ -93,7 +93,7 @@ class DocumentationGenerator {
 {{performance}}
 			`,
 			index: `
-# Bun v1.3.7+ API Documentation
+# Bun+ API Documentation
 
 {{navigation}}
 
@@ -450,7 +450,7 @@ class DocumentationGenerator {
 
 	private generateOverview(): string {
 		return `
-Bun v1.3.7 introduces significant performance improvements and new APIs:
+Bun introduces significant performance improvements and new APIs:
 
 - **88x faster ANSI text wrapping** with \`Bun.wrapAnsi()\`
 - **Native JSON5 support** with comments and trailing commas
@@ -482,7 +482,7 @@ await bucket.uploadFile('data.json', content);
 
 	private generateMigration(): string {
 		return `
-### From v1.3.6 to v1.3.7
+### Recent Bun releases
 
 **Breaking Changes:**
 - None - fully backward compatible
@@ -516,7 +516,7 @@ await bucket.uploadFile('data.json', content);
 
 	// Generate all documentation
 	async generateDocumentation(sourceFiles: string[]): Promise<void> {
-		console.info("🚀 Generating Bun v1.3.7+ Documentation...\n");
+		console.info("🚀 Generating Bun+ Documentation...\n");
 
 		const parsed = await this.extractAnnotations(sourceFiles);
 		console.info(`📊 Extracted ${parsed.annotations.length} annotations\n`);
@@ -560,7 +560,7 @@ await bucket.uploadFile('data.json', content);
 			output += `| \`${api}\` | ${metrics} |\n`;
 		}
 
-		output += "\n## Performance Improvements in v1.3.7\n\n";
+		output += "\n## Performance Improvements\n\n";
 		output += "- **Buffer.from()**: 50% faster using CPU intrinsics\n";
 		output += "- **Buffer.swap16()**: 1.8x faster\n";
 		output += "- **Buffer.swap64()**: 3.6x faster\n";
@@ -614,18 +614,15 @@ async function main() {
 
 	async function findFiles(dir: string) {
 		try {
-			// Use a simple approach with known files
-			const files = [
-				"src/utils/bun137-annotated.ts",
-				"src/utils/bun137-features.ts",
-				"src/cli/bun137-cli.ts",
-				"src/cli/bun137-simple.ts",
+			const patterns = [
+				"packages/core/utils/bun137-*.ts",
+				"src/cli/bun137-*.ts",
 				"examples/profile-usage.ts",
 				"examples/bucket-integration.ts",
 			];
 
-			for (const file of files) {
-				if (existsSync(file)) {
+			for (const pattern of patterns) {
+				for await (const file of new Bun.Glob(pattern).scan({ cwd: dir })) {
 					sourceFiles.push(file);
 					console.info(`📄 Found: ${file}`);
 				}

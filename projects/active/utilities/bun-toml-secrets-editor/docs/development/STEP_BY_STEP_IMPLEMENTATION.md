@@ -1,6 +1,7 @@
 # Step-by-Step Implementation Guide
 
-This guide provides the exact workflow to implement and test C_INCLUDE_PATH/LIBRARY_PATH support in bun:ffi.
+This guide provides the exact workflow to implement and test
+C_INCLUDE_PATH/LIBRARY_PATH support in bun:ffi.
 
 ## Step 1: Make Your Changes
 
@@ -28,35 +29,35 @@ fn getEnvPaths(allocator: std.mem.Allocator, env_var: []const u8) ![][]const u8 
         error.EnvironmentVariableNotFound => return &[_][]const u8{},
         else => return err,
     };
-    
+
     var paths = std.ArrayList([]const u8).init(allocator);
     var it = std.mem.split(u8, paths_str, ":");
-    
+
     while (it.next()) |path| {
         if (path.len == 0) continue;
         try paths.append(try allocator.dupe(u8, path));
     }
-    
+
     return paths.toOwnedSlice();
 }
 
 // In the compile function, after creating TCC state:
 pub fn compile(args: CompileArgs) !CompiledFFI {
     // ... existing setup code ...
-    
+
     // Get environment paths
     const include_paths = try getEnvPaths(args.allocator, "C_INCLUDE_PATH");
     const library_paths = try getEnvPaths(args.allocator, "LIBRARY_PATH");
-    
+
     // Add to TinyCC
     for (include_paths) |path| {
         _ = tcc.tcc_add_include_path(s, path.ptr);
     }
-    
+
     for (library_paths) |path| {
         _ = tcc.tcc_add_library_path(s, path.ptr);
     }
-    
+
     // ... rest of compilation ...
 }
 ```
@@ -75,6 +76,7 @@ bun run build:release
 ```
 
 **Watch for these build outputs:**
+
 ```text
 [ 95%] Building CXX object CMakeFiles/bun.dir/src/bun.js/api/ffi.zig.o
 [100%] Linking CXX executable bun
@@ -85,10 +87,10 @@ bun run build:release
 Create `test_ffi_env.ts`:
 
 ```typescript
-import { cc } from "bun:ffi";
+import { cc } from 'bun:ffi';
 
-console.log("C_INCLUDE_PATH:", process.env.C_INCLUDE_PATH);
-console.log("LIBRARY_PATH:", process.env.LIBRARY_PATH);
+console.log('C_INCLUDE_PATH:', process.env.C_INCLUDE_PATH);
+console.log('LIBRARY_PATH:', process.env.LIBRARY_PATH);
 
 // Test 1: Simple header
 const { symbols: test1 } = cc({
@@ -97,16 +99,16 @@ const { symbols: test1 } = cc({
     int hello() { return 42; }
   `,
   symbols: {
-    hello: { returns: "int", args: [] }
-  }
+    hello: { returns: 'int', args: [] },
+  },
 });
 
-console.log("Test 1 (basic):", test1.hello() === 42 ? "PASS ✅" : "FAIL ❌");
+console.log('Test 1 (basic):', test1.hello() === 42 ? 'PASS ✅' : 'FAIL ❌');
 
 // Test 2: With env vars set
-const testDir = "/tmp/bun_ffi_test_$$";
+const testDir = '/tmp/bun_ffi_test_$$';
 await Bun.$`mkdir -p ${testDir}/include`;
-await Bun.write(`${testDir}/include/myheader.h`, "#define MAGIC 123\n");
+await Bun.write(`${testDir}/include/myheader.h`, '#define MAGIC 123\n');
 
 const originalInclude = process.env.C_INCLUDE_PATH;
 process.env.C_INCLUDE_PATH = `${testDir}/include`;
@@ -117,20 +119,24 @@ const { symbols: test2 } = cc({
     int get_magic() { return MAGIC; }
   `,
   symbols: {
-    get_magic: { returns: "int", args: [] }
-  }
+    get_magic: { returns: 'int', args: [] },
+  },
 });
 
-console.log("Test 2 (env path):", test2.get_magic() === 123 ? "PASS ✅" : "FAIL ❌");
+console.log(
+  'Test 2 (env path):',
+  test2.get_magic() === 123 ? 'PASS ✅' : 'FAIL ❌'
+);
 
 // Restore
 process.env.C_INCLUDE_PATH = originalInclude;
 await Bun.$`rm -rf ${testDir}`;
 
-console.log("\nAll FFI env tests complete!");
+console.log('\nAll FFI env tests complete!');
 ```
 
 Run it:
+
 ```bash
 ./build/bun run test_ffi_env.ts
 ```
@@ -150,12 +156,12 @@ Run it:
 Create `test_security.ts`:
 
 ```typescript
-import { cc } from "bun:ffi";
+import { cc } from 'bun:ffi';
 
-console.log("Testing security constraints...");
+console.log('Testing security constraints...');
 
 // Should fail gracefully (not crash or expose files)
-process.env.C_INCLUDE_PATH = "/etc:/secret:/../../../etc/shadow";
+process.env.C_INCLUDE_PATH = '/etc:/secret:/../../../etc/shadow';
 
 try {
   cc({
@@ -163,11 +169,11 @@ try {
       #include <stdio.h>
       int test() { return 0; }
     `,
-    symbols: { test: { returns: "int", args: [] } }
+    symbols: { test: { returns: 'int', args: [] } },
   });
-  console.log("Security: Should have validated paths ❌");
+  console.log('Security: Should have validated paths ❌');
 } catch (e) {
-  console.log("Security: Invalid paths rejected ✅");
+  console.log('Security: Invalid paths rejected ✅');
 }
 ```
 
@@ -226,18 +232,22 @@ All FFI env tests complete!
 ## Troubleshooting
 
 ### Build Errors
+
 - Check LLVM version compatibility
 - Verify Zig syntax
 - Ensure proper memory management
 
 ### Runtime Errors
+
 - Check environment variable format
 - Verify path existence
 - Test with absolute paths
 
 ### Security Issues
+
 - Add path validation
 - Reject relative paths
 - Block dangerous characters
 
-This workflow ensures your implementation is properly tested and ready for contribution to Bun core!
+This workflow ensures your implementation is properly tested and ready for
+contribution to Bun core!

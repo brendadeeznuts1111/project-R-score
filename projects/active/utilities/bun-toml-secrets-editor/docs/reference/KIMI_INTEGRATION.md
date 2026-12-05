@@ -1,10 +1,12 @@
 # 🤖 Kimi CLI Integration
 
-AI-assisted development tools for the Bun-native codebase, seamlessly integrating with TOML secrets management and DuoPlus CLI.
+AI-assisted development tools for the Bun-native codebase, seamlessly
+integrating with TOML secrets management and DuoPlus CLI.
 
 ## Overview
 
 The Kimi CLI provides specialized commands for:
+
 - **Security scanning** of TOML secrets files
 - **Connection analysis** with Bun-native performance metrics
 - **Optimization recommendations** for TOML processing
@@ -43,6 +45,7 @@ bun run kimi security config/secrets.toml --fix
 ```
 
 **Detects:**
+
 - Secrets in HTTP URLs (critical)
 - Weak password entropy
 - Hardcoded credentials
@@ -50,6 +53,7 @@ bun run kimi security config/secrets.toml --fix
 - Risk scoring (0-100)
 
 **Example Output:**
+
 ```text
 🔐 Security Analysis Results
 
@@ -76,6 +80,7 @@ bun run kimi connections
 ```
 
 **Analyzes:**
+
 - HTTP/2 support
 - Keepalive connection pooling
 - Compression (gzip/brotli)
@@ -83,6 +88,7 @@ bun run kimi connections
 - Latency metrics
 
 **Example Output:**
+
 ```text
 🔌 Bun-Native Connection Analysis
 
@@ -115,6 +121,7 @@ bun run kimi optimize config/*.toml
 ```
 
 **Recommends:**
+
 - CRC32-based deduplication (66% memory reduction)
 - SIMD-accelerated scanning (1.3M secrets/sec)
 - Fast TOML parsing with cache (24x speedup)
@@ -181,16 +188,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v1
-        
+
       - name: Install dependencies
         run: bun install
-        
+
       - name: Security scan
         run: bun run kimi security config/*.toml --json > security-report.json
-        
+
       - name: Check for high-risk issues
         run: |
           HIGH_RISK=$(jq '[.[] | select(.riskScore > 75)] | length' security-report.json)
@@ -219,14 +226,14 @@ fi
 
 ### Bun-Native API Usage
 
-| Feature | API | Performance |
-|---------|-----|-------------|
-| TOML Parsing | `Bun.TOML.parse()` | Native, 24x faster with cache |
-| HTTP Requests | `Bun.fetch()` | HTTP/2, keepalive, pooling |
-| Hashing | `Bun.hash.crc32()` | 10M hashes/sec |
-| File I/O | `Bun.file()`, `Bun.write()` | Zero-copy where possible |
-| Passwords | `Bun.password.hash()` | Argon2 native |
-| Delays | `Bun.sleep()` | Nanosecond precision |
+| Feature       | API                         | Performance                   |
+| ------------- | --------------------------- | ----------------------------- |
+| TOML Parsing  | `Bun.TOML.parse()`          | Native, 24x faster with cache |
+| HTTP Requests | `Bun.fetch()`               | HTTP/2, keepalive, pooling    |
+| Hashing       | `Bun.hash.crc32()`          | 10M hashes/sec                |
+| File I/O      | `Bun.file()`, `Bun.write()` | Zero-copy where possible      |
+| Passwords     | `Bun.password.hash()`       | Argon2 native                 |
+| Delays        | `Bun.sleep()`               | Nanosecond precision          |
 
 ### File Structure
 
@@ -268,14 +275,14 @@ bun run duoplus:native --status
 
 ### Common Issues
 
-**Issue:** `Cannot find module '../services/toml-secrets-editor'`
-**Fix:** Run `bun install` to ensure all dependencies are installed.
+**Issue:** `Cannot find module '../services/toml-secrets-editor'` **Fix:** Run
+`bun install` to ensure all dependencies are installed.
 
-**Issue:** Security scan shows false positives
-**Fix:** Use `--verbose` flag to see detailed analysis or adjust rules in `src/services/security-validator.ts`.
+**Issue:** Security scan shows false positives **Fix:** Use `--verbose` flag to
+see detailed analysis or adjust rules in `src/services/security-validator.ts`.
 
-**Issue:** Connection tests timeout
-**Fix:** Check network connectivity and firewall settings. Use `--timeout` flag if needed.
+**Issue:** Connection tests timeout **Fix:** Check network connectivity and
+firewall settings. Use `--timeout` flag if needed.
 
 ## Contributing
 

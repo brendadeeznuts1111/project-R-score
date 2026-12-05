@@ -1,5 +1,7 @@
 // EMERGENCY STUB - Migration in progress
-export const VERSION = "1.0.0";
+import pkg from "../package.json";
+
+export const VERSION = pkg.version;
 export class LoggerStub {
 	info(m: string, meta?: any) {
 		console.info(`[INFO] ${m}`, meta || "");
@@ -19,8 +21,33 @@ export class LoggerStub {
 }
 export const getLogger = () => new LoggerStub();
 export const resetLogger = () => {};
-export const isInternalIP = (url: string) =>
-	/^(192\.168\.|10\.|127\.|0\.0\.0\.0|localhost|::1)/i.test(url);
+export const isInternalIP = (url: string): boolean => {
+	let host: string;
+	try {
+		host = new URL(url).hostname;
+		if (!host) throw new Error("empty hostname");
+	} catch {
+		// Bare host[:port][/path] without a scheme (also catches inputs like
+		// "localhost:3000" that URL parses as a scheme with empty hostname).
+		const bare = url.split("/")[0] ?? url;
+		host = bare.startsWith("[")
+			? bare.slice(1, bare.indexOf("]"))
+			: (bare.split(":")[0] ?? bare);
+	}
+	const h = host.toLowerCase().replace(/^\[|\]$/g, "");
+	if (h === "localhost" || h === "::1" || h === "0.0.0.0") {
+		return true;
+	}
+	const octets = h.split(".");
+	if (octets.length !== 4) {
+		return false;
+	}
+	const [a, b] = octets.map(Number);
+	if (a === 10 || a === 127) return true;
+	if (a === 192 && b === 168) return true;
+	if (a === 172 && b !== undefined && b >= 16 && b <= 31) return true;
+	return false;
+};
 export interface ProfileConfig {
 	name: string;
 	version?: string;

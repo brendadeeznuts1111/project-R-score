@@ -518,6 +518,8 @@ tools/portal-probe.ts
 
 # Nested standalone repo (oddsblaze) — own git history, published separately
 /oddsblaze/
+# Nested standalone repo (aot) — own git history, published separately
+/aot/
 # Tier 4 scrape observation warehouse (append-only)
 artifacts/raw-limits/*.jsonl
 /artifacts/raw-limits/alert-state.json

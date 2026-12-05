@@ -17,6 +17,7 @@ Get up and running with the Enhanced Matrix CLI in minutes.
 ## ⚡ Installation
 
 ### **Option 1: Clone Repository**
+
 ```bash
 git clone https://github.com/your-org/bun-toml-secrets-editor.git
 cd bun-toml-secrets-editor
@@ -24,6 +25,7 @@ bun install
 ```
 
 ### **Option 2: Install Dependencies**
+
 ```bash
 bun install
 ```
@@ -33,11 +35,13 @@ bun install
 ## 🎯 First Steps
 
 ### **1. Verify Installation**
+
 ```bash
 bun run matrix:analytics:dashboard
 ```
 
 ### **2. Create Your First Profile**
+
 ```bash
 # Create a development profile
 bun run matrix:profile:create dev-my-app-web
@@ -47,6 +51,7 @@ bun run matrix:profile:use dev-my-app-web --validate-rules
 ```
 
 ### **3. Explore Analytics**
+
 ```bash
 # View analytics dashboard
 bun run matrix:analytics:dashboard
@@ -56,6 +61,7 @@ bun run matrix:analytics:report --output=my-report.json
 ```
 
 ### **4. Test Security**
+
 ```bash
 # Perform security scan
 bun run matrix:security:scan
@@ -65,6 +71,7 @@ bun run matrix:security:status
 ```
 
 ### **5. Try Automation**
+
 ```bash
 # List available workflows
 bun run matrix:automation:list
@@ -78,6 +85,7 @@ bun run matrix:automation execute --workflow=deployment-pipeline
 ## 🔧 Basic Configuration
 
 ### **Environment Setup**
+
 ```bash
 # Copy environment template
 cp .env.development .env.local
@@ -87,6 +95,7 @@ bun run matrix:config:generate --template=basic --output=config.toml
 ```
 
 ### **Profile Structure**
+
 ```bash
 profiles/
 ├── dev-my-app-web.json
@@ -95,6 +104,7 @@ profiles/
 ```
 
 ### **Profile Example**
+
 ```json
 {
   "name": "dev-my-app-web",
@@ -119,6 +129,7 @@ profiles/
 ## 📊 Core Features
 
 ### **🔍 Profile Management**
+
 ```bash
 # List all profiles
 bun run matrix:profile:list
@@ -134,6 +145,7 @@ bun run matrix:profile:use prod-api-service --force
 ```
 
 ### **📈 Analytics & Monitoring**
+
 ```bash
 # Real-time dashboard
 bun run matrix:analytics:dashboard
@@ -149,6 +161,7 @@ bun run matrix:analytics:metrics
 ```
 
 ### **🛡️ Security**
+
 ```bash
 # Security scan
 bun run matrix:security:scan
@@ -164,6 +177,7 @@ bun run matrix:security:report
 ```
 
 ### **🤖 Automation**
+
 ```bash
 # List workflows
 bun run matrix:automation:list
@@ -186,6 +200,7 @@ bun run matrix:automation:logs --execution=exec_123
 ## 🎯 Common Workflows
 
 ### **Development Workflow**
+
 ```bash
 # 1. Create development profile
 bun run matrix:profile:create dev-my-feature
@@ -201,6 +216,7 @@ bun run matrix:security:scan
 ```
 
 ### **Deployment Workflow**
+
 ```bash
 # 1. Validate production profile
 bun run matrix:profile:analyze prod-api-service
@@ -216,6 +232,7 @@ bun run matrix:security:scan
 ```
 
 ### **Security Audit Workflow**
+
 ```bash
 # 1. Generate security report
 bun run matrix:security:report --output=security-audit.json
@@ -235,6 +252,7 @@ bun run matrix:security block --user=suspicious-user
 ## 🔧 Configuration Options
 
 ### **Core Settings**
+
 ```toml
 # config.toml
 [database]
@@ -257,6 +275,7 @@ default_timeout = 30000
 ```
 
 ### **Environment Variables**
+
 ```bash
 # .env.local
 MATRIX_CONFIG_PATH="./config.toml"
@@ -271,6 +290,7 @@ MATRIX_ANALYTICS_ENABLED="true"
 ## 📚 Learning Resources
 
 ### **Documentation**
+
 - [API Reference](./API_REFERENCE.md) - Complete command reference
 - [Enterprise Features](./ENTERPRISE_FEATURES.md) - Advanced features guide
 - [Setup Guide](./guides/SETUP.md) - Detailed setup instructions
@@ -278,6 +298,7 @@ MATRIX_ANALYTICS_ENABLED="true"
 - [Automation Guide](./guides/AUTOMATION.md) - Workflow automation guide
 
 ### **Examples**
+
 ```bash
 # Run demo commands
 bun run matrix:demo:advanced-validation
@@ -297,6 +318,7 @@ bun run matrix:automation:create
 ### **Common Issues**
 
 #### **Profile Not Found**
+
 ```bash
 # Check available profiles
 bun run matrix:profile:list
@@ -306,6 +328,7 @@ ls profiles/
 ```
 
 #### **Validation Failed**
+
 ```bash
 # Check validation details
 bun run matrix:profile:analyze profile-name
@@ -315,6 +338,7 @@ bun run matrix:profile:use profile-name --force
 ```
 
 #### **Security Issues**
+
 ```bash
 # Check security status
 bun run matrix:security:status
@@ -324,6 +348,7 @@ bun run matrix:security:threats
 ```
 
 #### **Automation Problems**
+
 ```bash
 # Check workflow status
 bun run matrix:automation:status
@@ -333,6 +358,7 @@ bun run matrix:automation:logs --execution=exec_123
 ```
 
 ### **Get Help**
+
 ```bash
 # Show command help
 matrix --help
@@ -352,12 +378,14 @@ rm -rf ~/.matrix/
 ## 🚀 Next Steps
 
 ### **Advanced Features**
+
 1. **Custom Workflows**: Create your own automation workflows
 2. **Security Policies**: Configure custom security patterns
 3. **Analytics Integration**: Export data to external systems
 4. **API Integration**: Use programmatic APIs
 
 ### **Production Deployment**
+
 1. **Security Hardening**: Configure production security settings
 2. **Monitoring**: Set up comprehensive monitoring
 3. **Backup**: Configure automated backups
@@ -378,4 +406,5 @@ Congratulations! You've successfully set up the Enhanced Matrix CLI with:
 
 **🚀 Start exploring the advanced features and transform your DevOps workflow!**
 
-For more detailed information, check out the [API Reference](./API_REFERENCE.md) and [Enterprise Features](./ENTERPRISE_FEATURES.md) guides.
+For more detailed information, check out the [API Reference](./API_REFERENCE.md)
+and [Enterprise Features](./ENTERPRISE_FEATURES.md) guides.

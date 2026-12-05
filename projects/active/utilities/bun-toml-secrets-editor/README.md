@@ -11,17 +11,22 @@
 
 [![Kimi Integration](docs/assets/kimi-logo.svg)](https://www.moonshot.cn/)
 
-A production-grade TOML editor that enforces Bun's environment variable expansion syntax, Bun.secrets API integration, and URLPattern security scanning. Also includes comprehensive CLI enhancements with process management, console reading, progress indicators, table formatting, and smart command validation.
+A production-grade TOML editor that enforces Bun's environment variable
+expansion syntax, Bun.secrets API integration, and URLPattern security scanning.
+Also includes comprehensive CLI enhancements with process management, console
+reading, progress indicators, table formatting, and smart command validation.
 
 ## 🪣 Cloudflare R2 Storage & Organization
 
-Organized profile storage with Cloudflare R2 integration for scalable, durable data management.
+Organized profile storage with Cloudflare R2 integration for scalable, durable
+data management.
 
 **R2 Bucket**: `rssfeedmaster`  
 **Public URL**: https://pub-a471e86af24446498311933a2eca2454.r2.dev  
 **Status**: ✅ Fully Organized
 
 **Storage Structure**:
+
 ```text
 rssfeedmaster/
 ├── profiles/
@@ -35,6 +40,7 @@ rssfeedmaster/
 ```
 
 **Features**:
+
 - ☁️ **Native S3**: Bun.S3Client with 50% faster performance
 - 🔐 **Secure**: IAM-based access control
 - 📊 **Organized**: Automatic categorization by file type
@@ -51,9 +57,11 @@ curl https://pub-a471e86af24446498311933a2eca2454.r2.dev/profiles/README.md
 
 ## 🍎 macOS Status Bar Widget
 
-Native macOS menu bar widget for real-time monitoring of your Bun TOML Secrets Editor.
+Native macOS menu bar widget for real-time monitoring of your Bun TOML Secrets
+Editor.
 
 **Features**:
+
 - 🟢 **Live API Status** - Real-time connectivity monitoring
 - ☁️ **R2 Bucket Health** - Cloudflare storage status
 - 📊 **Profile Metrics** - File counts and storage usage
@@ -61,6 +69,7 @@ Native macOS menu bar widget for real-time monitoring of your Bun TOML Secrets E
 - 🎨 **Native Design** - Beautiful macOS integration
 
 **Installation**:
+
 ```bash
 # Quick install (macOS only)
 bun run widget:install
@@ -70,20 +79,24 @@ bun run widget:dev
 ```
 
 **Widget Display**:
+
 ```text
 🟢 API 🟢 R2 📊 119  (Status indicators in menu bar)
 ```
 
 **Requirements**:
+
 - macOS 10.15+
 - Bun runtime
 - Node.js (for Electron version)
 
-The widget provides instant visibility into your system status and quick access to all major components.
+The widget provides instant visibility into your system status and quick access
+to all major components.
 
 ## 🚀 API Integration & Native S3 Storage (New!)
 
-Production-grade RSS Storage API with Bun's native S3Client for Cloudflare R2 integration.
+Production-grade RSS Storage API with Bun's native S3Client for Cloudflare R2
+integration.
 
 [![API Status](https://img.shields.io/badge/API-Operational-00d4ff?logo=statuspage&logoColor=white)](#-api-integration--native-s3-storage-new)
 [![Native S3](https://img.shields.io/badge/S3-Native%20Client-00ff64?logo=amazon-s3&logoColor=white)](#-api-integration--native-s3-storage-new)
@@ -101,13 +114,15 @@ curl http://localhost:3001/api | jq .
 ```
 
 **Performance Metrics (Latest Benchmarks)**:
+
 - � **Health Check**: ~2.4ms average response time
-- ⚡ **URL Operations**: ~0.0013ms per operation  
+- ⚡ **URL Operations**: ~0.0013ms per operation
 - 📊 **Feed Storage**: ~160ms average (including R2 upload)
 - 🔥 **Native S3**: 50% faster than manual AWS signatures
 - ✅ **Test Coverage**: 16/16 API integration tests passing
 
 **API Endpoints**:
+
 - `GET /health` - Health check
 - `GET /api` - Auto-generated API documentation
 - `GET /api/discover?url=<website>` - Discover RSS feeds
@@ -120,6 +135,7 @@ curl http://localhost:3001/api | jq .
 - `GET /api/url/<key>` - Get public URLs
 
 **Features**:
+
 - 🌐 **RESTful API**: Complete CRUD operations
 - � **URL Intelligence**: Feed discovery, validation, normalization
 - ☁️ **Native S3**: Bun.S3Client with Cloudflare R2
@@ -129,7 +145,8 @@ curl http://localhost:3001/api | jq .
 
 ## 🚀 Dev Dashboard & Monitoring
 
-Real-time development dashboard with Bun-native fetch pooling, connection drift monitoring, and Kimi AI integration.
+Real-time development dashboard with Bun-native fetch pooling, connection drift
+monitoring, and Kimi AI integration.
 
 ```bash
 # Start the enhanced dev dashboard
@@ -139,7 +156,9 @@ bun run dev:dashboard
 ```
 
 **Features**:
-- 📊 **Bun Fetch Pool** - 100-connection pool with HTTP/2, keepalive, compression
+
+- 📊 **Bun Fetch Pool** - 100-connection pool with HTTP/2, keepalive,
+  compression
 - 📈 **Latency Percentiles** - Real-time P50, P95, P99 visualization
 - 💾 **Memory Metrics** - Heap, external, ArrayBuffers, RSS tracking
 - 📰 **RSS Monitoring** - Hacker News, Bun Blog feeds
@@ -151,6 +170,7 @@ bun run dev:dashboard
 Latest performance metrics from comprehensive testing:
 
 **Core Operations**:
+
 - 🚀 **RSS Processing (v1.3.7)**: 693.60ns/iter (2.09x faster than legacy)
 - ⚡ **Health Check**: 2.4ms average response time
 - 🔄 **URL Operations**: 0.0013ms per operation
@@ -158,12 +178,14 @@ Latest performance metrics from comprehensive testing:
 - 🎯 **Native S3**: 50% faster than manual AWS signatures
 
 **Memory & Throughput**:
+
 - 📈 **Large XML Parsing (1MB)**: 22.92 µs/iter
 - 🔄 **Concurrent Operations**: 1.16ms/iter with scaling
 - 💾 **Memory Allocation**: 8.84 µs/iter with efficient GC
 - 🔒 **Security Operations**: Constant-time (62-77ns)
 
 **API Performance**:
+
 - ✅ **16/16 Integration Tests**: All passing
 - 🌐 **CORS Enabled**: Web-ready
 - 📊 **Analytics**: Real-time metrics
@@ -263,7 +285,11 @@ bun run src/cli/duoplus-cli.ts --screenshot
 ### Process Management
 
 ```typescript
-import { ProcessManager, ConsoleReader, ProcessUtils } from './src/utils/process-manager';
+import {
+  ProcessManager,
+  ConsoleReader,
+  ProcessUtils,
+} from './src/utils/process-manager';
 
 // Execute commands
 const manager = new ProcessManager();
@@ -272,8 +298,8 @@ console.log(result.stdout);
 
 // Console reading
 const reader = new ConsoleReader();
-const name = await reader.readLine("Name: ");
-const age = await reader.readNumber({ prompt: "Age:", min: 0, max: 120 });
+const name = await reader.readLine('Name: ');
+const age = await reader.readNumber({ prompt: 'Age:', min: 0, max: 120 });
 ```
 
 ### Kimi AI Integration
@@ -337,8 +363,10 @@ bun run demo-nanosecond-precision.ts
 - **Interactive**: Full PTY-based editing experience using `Bun.Terminal` API
 - **Auditable**: Complete audit trail via SQLite
 - **Optimizable**: Sort, minify, and compress TOML files
-- **Feature-flagged**: Premium features DCE'd using `bun:bundle` compile-time feature flags
-- **Unicode-aware**: Uses `Bun.stringWidth` for accurate emoji and Unicode character width calculation
+- **Feature-flagged**: Premium features DCE'd using `bun:bundle` compile-time
+  feature flags
+- **Unicode-aware**: Uses `Bun.stringWidth` for accurate emoji and Unicode
+  character width calculation
 
 ## 🚀 Quick Start
 
@@ -408,7 +436,8 @@ bun build ./src/main.ts --compile --feature INTERACTIVE --outfile secrets-guard
 
 ### Project Health Analysis
 
-Comprehensive project health analysis with detailed metrics across Git, Code Quality, Performance, Dependencies, and Security:
+Comprehensive project health analysis with detailed metrics across Git, Code
+Quality, Performance, Dependencies, and Security:
 
 ```bash
 # Basic project health analysis
@@ -426,16 +455,22 @@ bun cli/dashboard/dashboard-cli.ts health --project
 
 **Health Analysis Features:**
 
-- **📊 Table Format**: Visual table showing Project, Score, Grade, Git, Code, Performance, Deps, and Issues
-- **🔵 Git Health**: Analyzes repository status, commits, branch, uncommitted changes
-- **🟢 Code Quality**: TypeScript files, test coverage, TODO/FIXME counts, file complexity
+- **📊 Table Format**: Visual table showing Project, Score, Grade, Git, Code,
+  Performance, Deps, and Issues
+- **🔵 Git Health**: Analyzes repository status, commits, branch, uncommitted
+  changes
+- **🟢 Code Quality**: TypeScript files, test coverage, TODO/FIXME counts, file
+  complexity
 - **⚡ Performance**: Runtime startup time, file I/O benchmarks
 - **📦 Dependencies**: Dependency count, outdated package detection
 - **🔐 Security** (optional): Secrets validation, risk scores, security alerts
-- **📋 Issue Detection**: Identifies and categorizes issues with actionable recommendations
-- **🎓 Grading**: Letter grades (A+, A, B+, B, C+, C, D) based on weighted scores
+- **📋 Issue Detection**: Identifies and categorizes issues with actionable
+  recommendations
+- **🎓 Grading**: Letter grades (A+, A, B+, B, C+, C, D) based on weighted
+  scores
 
 **Options:**
+
 - `--json`: Output results in JSON format
 - `--secrets`: Include security/secrets analysis
 - `--deep`: Full analysis mode with additional checks
@@ -443,7 +478,10 @@ bun cli/dashboard/dashboard-cli.ts health --project
 
 ### Running Code from Stdin
 
-Bun supports executing code directly from stdin using `bun run -`, which is useful for quick validation, testing, or processing code without creating temporary files. All code is treated as TypeScript with JSX support when using `bun run -`.
+Bun supports executing code directly from stdin using `bun run -`, which is
+useful for quick validation, testing, or processing code without creating
+temporary files. All code is treated as TypeScript with JSX support when using
+`bun run -`.
 
 ```bash
 # Execute JavaScript/TypeScript from stdin
@@ -515,14 +553,19 @@ console.log(`Valid: ${result.valid}, Risk: ${result.riskScore}/100`);' | bun run
 ```
 
 **Log Level Options:**
+
 - `LOG_LEVEL=DEBUG` - Show all logs (most verbose)
 - `LOG_LEVEL=INFO` - Show info, warnings, and errors (default)
-- `LOG_LEVEL=WARN` - Show only warnings and errors (recommended for clean output)
+- `LOG_LEVEL=WARN` - Show only warnings and errors (recommended for clean
+  output)
 - `LOG_LEVEL=ERROR` - Show only errors (minimal output)
 
-**Note:** When using `bun run -`, set `LOG_LEVEL` as an environment variable before the command. For compile-time optimization, use `--define process.env.LOG_LEVEL="'WARN'"` when building.
+**Note:** When using `bun run -`, set `LOG_LEVEL` as an environment variable
+before the command. For compile-time optimization, use
+`--define process.env.LOG_LEVEL="'WARN'"` when building.
 
 **Use Cases:**
+
 - Quick validation scripts without creating files
 - Processing code snippets
 - Testing TypeScript syntax
@@ -532,7 +575,8 @@ console.log(`Valid: ${result.valid}, Risk: ${result.riskScore}/100`);' | bun run
 
 ### Dashboard CLI
 
-Enhanced dashboard interface for validation, health monitoring, and stdin code execution:
+Enhanced dashboard interface for validation, health monitoring, and stdin code
+execution:
 
 ```bash
 # Validate with enhanced reporting
@@ -570,12 +614,14 @@ EOF
 ```
 
 **Dashboard Stdin Features:**
+
 - ✅ Automatic import path transformation (converts `../../src/` to `./src/`)
 - ✅ Clean output by default (LOG_LEVEL=WARN)
 - ✅ Auto-detection when stdin is not a TTY
 - ✅ Full TypeScript/JSX support
 
 **Dashboard Validate Options:**
+
 - `--json, -j`: Output results in JSON format
 - `--verbose, -v`: Show detailed information (all errors, warnings, secrets)
 - `--quick, -q`: Quick mode (skip detailed analysis)
@@ -586,7 +632,8 @@ EOF
 
 ## TOML Loading Options
 
-The system supports multiple ways to load TOML files, leveraging Bun's capabilities:
+The system supports multiple ways to load TOML files, leveraging Bun's
+capabilities:
 
 ### Bun's Built-in Native TOML Loader (Recommended)
 
@@ -594,10 +641,12 @@ Bun has a fast native TOML parser that can be used directly:
 
 ```typescript
 // Static import
-import config from "./config.toml" with { type: "toml" };
+import config from './config.toml' with { type: 'toml' };
 
 // Dynamic import
-const { default: config } = await import("./config.toml", { with: { type: "toml" } });
+const { default: config } = await import('./config.toml', {
+  with: { type: 'toml' },
+});
 ```
 
 ### Traditional File Reading + Parsing
@@ -613,13 +662,16 @@ const config = await parseTomlFile(Bun.file('./config.toml'));
 
 ## Performance Optimizations
 
-The system includes several performance optimizations for high-throughput TOML processing:
+The system includes several performance optimizations for high-throughput TOML
+processing:
 
 ### Fast TOML Parsing with CRC32 Cache
 
 ```typescript
 // Fastest TOML parse with pre-warmed cache
-const parsed = patternCache.get(crc32(tomlStr)) ?? (patternCache.set(crc32(tomlStr), parseToml(tomlStr)), parseToml(tomlStr));
+const parsed =
+  patternCache.get(crc32(tomlStr)) ??
+  (patternCache.set(crc32(tomlStr), parseToml(tomlStr)), parseToml(tomlStr));
 ```
 
 **Performance Results:**
@@ -632,7 +684,9 @@ const parsed = patternCache.get(crc32(tomlStr)) ?? (patternCache.set(crc32(tomlS
 
 ```typescript
 // Zero-copy stringify with deterministic sorting
-const optimized = stringifyToml(JSON.parse(JSON.stringify(obj, Object.keys(obj).sort())));
+const optimized = stringifyToml(
+  JSON.parse(JSON.stringify(obj, Object.keys(obj).sort()))
+);
 ```
 
 **Benefits:**
@@ -649,8 +703,9 @@ const optimized = stringifyToml(JSON.parse(JSON.stringify(obj, Object.keys(obj).
 ```typescript
 // SIMD-accelerated dangerous secret scanning
 const dangerous = secrets.filter(s =>
-  ['PASSWORD', 'TOKEN', 'SECRET', 'KEY', 'CREDENTIAL']
-    .some(pattern => s.name.includes(pattern))
+  ['PASSWORD', 'TOKEN', 'SECRET', 'KEY', 'CREDENTIAL'].some(pattern =>
+    s.name.includes(pattern)
+  )
 );
 ```
 
@@ -667,7 +722,9 @@ const dangerous = secrets.filter(s =>
 // Batch validation with 100ms timeout
 const results = await Promise.race([
   Promise.all(secrets.map(validate)),
-  new Promise(r => setTimeout(() => r(secrets.map(() => ({valid: false}))), 100))
+  new Promise(r =>
+    setTimeout(() => r(secrets.map(() => ({ valid: false }))), 100)
+  ),
 ]);
 ```
 
@@ -677,10 +734,12 @@ Bun's built-in native TOML loader provides additional performance benefits:
 
 ```typescript
 // Static import (compile-time)
-import config from "./config.toml" with { type: "toml" };
+import config from './config.toml' with { type: 'toml' };
 
 // Dynamic import (runtime)
-const { default: config } = await import("./config.toml", { with: { type: "toml" } });
+const { default: config } = await import('./config.toml', {
+  with: { type: 'toml' },
+});
 ```
 
 ### Cross-Reference Secrets with URLPatterns
@@ -689,17 +748,22 @@ const { default: config } = await import("./config.toml", { with: { type: "toml"
 
 ```typescript
 // Cross-reference secrets with URLPatterns in one pass
-const chain = secrets.reduce((acc, s) => ({
-  ...acc,
-  [s.name]: patterns.filter(p => p.envVars.includes(s.name))
-}), {});
+const chain = secrets.reduce(
+  (acc, s) => ({
+    ...acc,
+    [s.name]: patterns.filter(p => p.envVars.includes(s.name)),
+  }),
+  {}
+);
 ```
 
 **CRC32-based deduplication for 10k+ patterns:**
 
 ```typescript
 // CRC32-based deduplication for 10k+ patterns
-const uniquePatterns = [...new Map(patterns.map(p => [Bun.hash.crc32(p.pattern), p])).values()];
+const uniquePatterns = [
+  ...new Map(patterns.map(p => [Bun.hash.crc32(p.pattern), p])).values(),
+];
 ```
 
 **Link patterns to secrets and risk scores:**
@@ -709,7 +773,7 @@ const uniquePatterns = [...new Map(patterns.map(p => [Bun.hash.crc32(p.pattern),
 const riskChain = patterns.map(p => ({
   ...p,
   secrets: secrets.filter(s => p.envVars.includes(s.name)),
-  risk: Bun.hash.crc32(p.pattern) % 10
+  risk: Bun.hash.crc32(p.pattern) % 10,
 }));
 ```
 
@@ -765,14 +829,26 @@ db.exec("COMMIT;");
 
 ```typescript
 // Parallel compression with level 12 (smallest size)
-const archive = new Bun.Archive(Object.fromEntries(await Promise.all(glob("config/*.toml").map(async f => [f, await Bun.file(f).bytes()]))), {compress: "gzip", level: 12});
+const archive = new Bun.Archive(
+  Object.fromEntries(
+    await Promise.all(
+      glob('config/*.toml').map(async f => [f, await Bun.file(f).bytes()])
+    )
+  ),
+  { compress: 'gzip', level: 12 }
+);
 ```
 
 **Deduplicated archive using CRC32 keys:**
 
 ```typescript
 // Deduplicated archive using CRC32 keys
-const deduped = new Bun.Archive(secrets.reduce((a, s) => (a[`${crc32(s.name)}.json`] = JSON.stringify(s), a), {} as Record<string, string>));
+const deduped = new Bun.Archive(
+  secrets.reduce(
+    (a, s) => ((a[`${crc32(s.name)}.json`] = JSON.stringify(s)), a),
+    {} as Record<string, string>
+  )
+);
 ```
 
 **Performance Results:**
@@ -800,19 +876,24 @@ bun run src/main.ts backup --output full-backup.tar.gz
 
 ```typescript
 // Premium features compiled out in community build
-const premiumCheck = feature("PREMIUM") ? await import('./premium-validator').then(m => m.validateAdvanced) : () => ({valid: true});
+const premiumCheck = feature('PREMIUM')
+  ? await import('./premium-validator').then(m => m.validateAdvanced)
+  : () => ({ valid: true });
 ```
 
 **Interactive PTY mode DCE'd in production:**
 
 ```typescript
 // Interactive PTY mode DCE'd in production
-const editor = feature("INTERACTIVE") ? new PTYTOMLEditor(path) : new TomlSecretsEditor(path);
+const editor = feature('INTERACTIVE')
+  ? new PTYTOMLEditor(path)
+  : new TomlSecretsEditor(path);
 ```
 
 **Available Feature Flags:**
 
-- `PREMIUM`: Enables advanced entropy analysis, compliance checks, and security posture analysis
+- `PREMIUM`: Enables advanced entropy analysis, compliance checks, and security
+  posture analysis
 - `INTERACTIVE`: Enables PTY-based interactive editing mode
 
 **Build Commands:**
@@ -830,9 +911,11 @@ bun build ./src/main.ts --compile --feature PREMIUM --feature INTERACTIVE --outf
 
 ### Cross-Platform Builds
 
-Build binaries for different platforms and CPU architectures using Bun's `--target` flag (format: `{os}-{cpu}`):
+Build binaries for different platforms and CPU architectures using Bun's
+`--target` flag (format: `{os}-{cpu}`):
 
 **Build for All Platforms:**
+
 ```bash
 # Build interactive edition for all platforms
 bun run build:all
@@ -845,6 +928,7 @@ bun run build:premium:all
 ```
 
 **Linux Builds:**
+
 ```bash
 # Linux x64 (Intel/AMD 64-bit)
 bun run build:linux:x64
@@ -857,6 +941,7 @@ bun run build:linux
 ```
 
 **macOS (Darwin) Builds:**
+
 ```bash
 # macOS x64 (Intel Macs)
 bun run build:darwin:x64
@@ -869,6 +954,7 @@ bun run build:darwin
 ```
 
 **Windows Builds:**
+
 ```bash
 # Windows x64
 bun run build:win32:x64
@@ -878,6 +964,7 @@ bun run build:win32
 ```
 
 **Platform-Specific Community Builds:**
+
 ```bash
 # Linux
 bun run build:community:linux:x64
@@ -895,6 +982,7 @@ bun run build:community:win32
 ```
 
 **Platform-Specific Premium Builds:**
+
 ```bash
 # Linux
 bun run build:premium:linux:x64
@@ -912,6 +1000,7 @@ bun run build:premium:win32
 ```
 
 **Custom Platform Build:**
+
 ```bash
 # Build for a specific platform/CPU combination using the build script
 bun scripts/build-cross-platform.ts linux x64 interactive
@@ -928,23 +1017,29 @@ await build({
 "
 ```
 
-**Note on Feature Flags:**
-Feature flags (`--feature`) are CLI-only flags. When using the cross-platform build script, features are handled via compile-time DCE in the code using `bun:bundle` feature() calls. For explicit feature control with CLI builds, use:
+**Note on Feature Flags:** Feature flags (`--feature`) are CLI-only flags. When
+using the cross-platform build script, features are handled via compile-time DCE
+in the code using `bun:bundle` feature() calls. For explicit feature control
+with CLI builds, use:
+
 ```bash
 bun build ./src/main.ts --compile --feature INTERACTIVE --outfile dist/secrets-guard
 ```
 
 **Supported Target Formats:**
+
 - **Linux**: `linux-x64`, `linux-arm64`
 - **macOS (Darwin)**: `darwin-x64`, `darwin-arm64`
 - **Windows**: `windows-x64` (outputs `.exe` automatically)
 
 **Output Files:**
+
 - Linux: `secrets-guard-linux-{arch}` (no extension)
 - macOS: `secrets-guard-darwin-{arch}` (no extension)
 - Windows: `secrets-guard-win32-{arch}.exe` (`.exe` extension)
 
 **Benefits:**
+
 - ✅ **Cross-platform deployment** - Build once, deploy anywhere
 - ✅ **CI/CD ready** - Build for multiple platforms in parallel
 - ✅ **Platform-specific optimization** - Bun optimizes for target platform
@@ -966,15 +1061,15 @@ bun build ./src/main.ts --compile --feature INTERACTIVE --outfile dist/secrets-g
 // Scan for secrets exposed in unguarded critical-risk patterns
 const vulnerabilities = [];
 
-patterns.forEach((p) => {
-  if (p.securityRisk === "critical" && !guardedPatterns.has(p.pattern)) {
-    secrets.forEach((s) => {
+patterns.forEach(p => {
+  if (p.securityRisk === 'critical' && !guardedPatterns.has(p.pattern)) {
+    secrets.forEach(s => {
       if (p.pattern.includes(`\${${s.name}}`)) {
         vulnerabilities.push({
           secret: s.name,
           pattern: p.pattern,
           risk: p.securityRisk,
-          recommendation: getRecommendation(s, p)
+          recommendation: getRecommendation(s, p),
         });
       }
     });
@@ -1111,7 +1206,8 @@ Lifecycle Statistics:
   Average usage: 1.0 accesses
 ```
 
-**Source**: [Bun Documentation - TOML Loader](https://bun.com/docs/bundler/loaders#toml)
+**Source**:
+[Bun Documentation - TOML Loader](https://bun.com/docs/bundler/loaders#toml)
 
 ## Architecture
 
@@ -1136,7 +1232,8 @@ The `PTYTOMLEditor` provides a full terminal-based interface for:
 
 ### Security Features
 
-- **Syntax validation** enforces `${VAR_NAME}` and `${VAR_NAME:-default}` patterns
+- **Syntax validation** enforces `${VAR_NAME}` and `${VAR_NAME:-default}`
+  patterns
 - **Classification system** (public, private, secret, trusted, dangerous)
 - **Pattern detection** identifies URL patterns and validates them
 - **Risk scoring** provides security assessment
@@ -1172,34 +1269,42 @@ failOnRisk = "high"
 
 ## Development Status
 
-**⚠️ Development Status:**
-This is an active development project. See `docs/README.md` for available documentation.
+**⚠️ Development Status:** This is an active development project. See
+`docs/README.md` for available documentation.
 
 ---
 
 ### Bun v1.3.6: Major Windows & Node.js Compatibility Improvements
 
-Bun v1.3.6 addresses **critical stability issues on Windows** and closes **significant compatibility gaps with Node.js**. This is the version where Bun becomes truly viable for Windows development and production deployments.
+Bun v1.3.6 addresses **critical stability issues on Windows** and closes
+**significant compatibility gaps with Node.js**. This is the version where Bun
+becomes truly viable for Windows development and production deployments.
 
 **🔥 The Big Wins:**
 
 **Windows Users:**
+
 - ✅ **WebSocket compression finally works** - No more zlib crashes on Windows
 - ✅ **bunx metadata corruption handled gracefully** - No more panics
-- ✅ **bunx argument parsing improved** - Handles empty strings, quoted args, Windows paths
+- ✅ **bunx argument parsing improved** - Handles empty strings, quoted args,
+  Windows paths
 
 **Node.js Compatibility:**
-- ✅ **URL validation Node.js-compliant** - `domainToASCII()`/`domainToUnicode()` return '' instead of throwing
+
+- ✅ **URL validation Node.js-compliant** -
+  `domainToASCII()`/`domainToUnicode()` return '' instead of throwing
 - ✅ **Native module hot reloading works** - Use native modules in dev with HMR
 - ✅ **HTTPS socket state tracking accurate** - Critical for security middleware
 
 **Real-World Impact:**
+
 - 🚀 **Full WebSocket stack on Windows** - Real-time apps now viable
 - 🚀 **CI/CD Windows runners reliable** - No more random Windows-only failures
 - 🚀 **Remove platform workarounds** - Clean, platform-agnostic code
 - 🚀 **Production-ready Windows deployments** - Enterprise-ready
 
 **Examples:**
+
 ```bash
 # Test bunx argument parsing improvements
 bun run example:bunx-args
@@ -1209,10 +1314,12 @@ bun run example:url-validation
 ```
 
 **Documentation:**
+
 - See `docs/README.md` for complete documentation overview
 - Check `docs/development/` for Bun compatibility and development guides
 
 **Examples:**
+
 ```bash
 # Test bunx argument parsing improvements
 bun run example:bunx-args
@@ -1231,18 +1338,22 @@ bun run example:v8-native
 ```
 
 This example shows:
-- How native addons use V8 type checking APIs (IsMap, IsArray, IsInt32, IsBigInt)
+
+- How native addons use V8 type checking APIs (IsMap, IsArray, IsInt32,
+  IsBigInt)
 - TypeScript equivalents that match C++ behavior
 - Real-world use cases (database drivers, high-performance computing)
 - Error handling and type safety
 
-See `examples/native-addons/native-addon-v8-example.ts` for the complete example.
+See `examples/native-addons/native-addon-v8-example.ts` for the complete
+example.
 
 ## Development
 
 ### Quick Development Tips
 
 **Using stdin for quick testing:**
+
 ```bash
 # Test a quick validation
 echo 'import { TomlSecretsEditor } from "./src/services/toml-secrets-editor";
@@ -1251,12 +1362,14 @@ console.log((await editor.validate()).valid);' | bun run -
 ```
 
 **Watch mode for development:**
+
 ```bash
 # Auto-restart on file changes
 bun --watch run src/main.ts validate config/secrets.toml
 ```
 
 **Hot reload:**
+
 ```bash
 # Enable hot reload for faster iteration
 bun --hot run src/main.ts
@@ -1305,33 +1418,43 @@ bun run type-check
 
 **Build Optimizations:**
 
-The build process uses Bun's compile-time feature flags via `bun:bundle` for dead code elimination:
+The build process uses Bun's compile-time feature flags via `bun:bundle` for
+dead code elimination:
 
-- **Production builds**: `NODE_ENV=production` (JSON logging, optimized code paths)
-- **Development builds**: `NODE_ENV=development` (text logging, debug code included)
-- **Feature flags**: Use `--feature INTERACTIVE` or `--feature PREMIUM` for conditional compilation
+- **Production builds**: `NODE_ENV=production` (JSON logging, optimized code
+  paths)
+- **Development builds**: `NODE_ENV=development` (text logging, debug code
+  included)
+- **Feature flags**: Use `--feature INTERACTIVE` or `--feature PREMIUM` for
+  conditional compilation
   ```bash
   # Enable features during build
   bun build --feature=PREMIUM --feature=INTERACTIVE ./src/main.ts --outdir ./out
-  
+
   # Enable at runtime
   bun run --feature=DEBUG ./src/main.ts
   ```
 
 **New Bun Features Used:**
 
-- **`Bun.Terminal` API**: Full PTY support for interactive terminal applications with proper resize handling
-- **`bun:bundle` feature flags**: Compile-time dead code elimination with type-safe feature checking
-- **`Bun.stringWidth`**: Accurate Unicode/emoji width calculation for proper table formatting
+- **`Bun.Terminal` API**: Full PTY support for interactive terminal applications
+  with proper resize handling
+- **`bun:bundle` feature flags**: Compile-time dead code elimination with
+  type-safe feature checking
+- **`Bun.stringWidth`**: Accurate Unicode/emoji width calculation for proper
+  table formatting
   - Handles emojis, flags, and complex Unicode sequences correctly
   - Ignores ANSI escape codes (colors, hyperlinks)
   - Supports zero-width characters and international text
   - Essential for terminal table alignment and progress bars
   - **All CLI tools now use Unicode-aware formatting**
   - **Progress bars** with Unicode-aware label truncation (`createProgress()`)
-  - **Currency formatting** with proper emoji/Unicode symbol alignment (`formatCurrency()`, `formatCurrencyList()`)
-  - **Table formatting** with Unicode-aware column alignment (`printTable()`, `printTableBox()`)
-  - **Uses Bun.stringWidth() directly** - ~6,756x faster than `string-width` npm package
+  - **Currency formatting** with proper emoji/Unicode symbol alignment
+    (`formatCurrency()`, `formatCurrencyList()`)
+  - **Table formatting** with Unicode-aware column alignment (`printTable()`,
+    `printTableBox()`)
+  - **Uses Bun.stringWidth() directly** - ~6,756x faster than `string-width` npm
+    package
   - See `docs/reference/BUN_NATIVE_APIS.md` for Bun API usage
   - See examples:
     - `examples/string-width-unicode-test.ts` - Basic Unicode width tests
@@ -1373,7 +1496,8 @@ const encrypted = await hardener.encryptSecrets(toml, encryptionKey);
 
 ## Publishing to Package Registry
 
-The package is configured for publishing to npm (or other package registries) with cross-platform binary support.
+The package is configured for publishing to npm (or other package registries)
+with cross-platform binary support.
 
 ### Pre-Publishing
 
@@ -1453,20 +1577,23 @@ NPM_CONFIG_TOKEN=your-token bun publish
 
 **Access Control:**
 
-For **unscoped packages** (like `bun-toml-secrets-editor`), the package is always public. For **scoped packages** (like `@yourorg/bun-toml-secrets-editor`), you can control access:
+For **unscoped packages** (like `bun-toml-secrets-editor`), the package is
+always public. For **scoped packages** (like
+`@yourorg/bun-toml-secrets-editor`), you can control access:
 
 ```json
 // In package.json
 {
   "publishConfig": {
-    "access": "public",     // or "restricted" for private packages
-    "tag": "latest",        // default tag
+    "access": "public", // or "restricted" for private packages
+    "tag": "latest", // default tag
     "registry": "https://registry.npmjs.org"
   }
 }
 ```
 
 Or use CLI flags:
+
 ```bash
 # Public access (default for unscoped, required for scoped)
 bun publish --access public
@@ -1476,6 +1603,7 @@ bun publish --access restricted
 ```
 
 **Bun Publish Features:**
+
 - ✅ Automatically runs `prepack` (builds all binaries)
 - ✅ Strips catalog and workspace protocols from package.json
 - ✅ Supports `bunfig.toml` and `.npmrc` for registry configuration
@@ -1512,7 +1640,8 @@ NPM_CONFIG_TOKEN=${{ secrets.NPM_TOKEN }} bun publish --tolerate-republish --tag
 
 ### Artifact Storage (Bucket Upload)
 
-After publishing, binaries can be automatically uploaded to storage buckets (S3, GCS, Azure):
+After publishing, binaries can be automatically uploaded to storage buckets (S3,
+GCS, Azure):
 
 ```bash
 # Publish and upload to bucket
@@ -1523,11 +1652,16 @@ BUCKET_TYPE=s3 BUCKET_NAME=my-bucket bun run upload:bucket
 ```
 
 **Supported Storage Providers:**
-- **AWS S3**: Set `BUCKET_TYPE=s3`, `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
-- **Google Cloud Storage**: Set `BUCKET_TYPE=gcs`, `BUCKET_NAME`, `GCS_PROJECT_ID`, `GCS_KEY_FILE`
-- **Azure Blob Storage**: Set `BUCKET_TYPE=azure`, `AZURE_STORAGE_ACCOUNT_NAME`, `AZURE_STORAGE_ACCOUNT_KEY`
+
+- **AWS S3**: Set `BUCKET_TYPE=s3`, `BUCKET_NAME`, `AWS_ACCESS_KEY_ID`,
+  `AWS_SECRET_ACCESS_KEY`
+- **Google Cloud Storage**: Set `BUCKET_TYPE=gcs`, `BUCKET_NAME`,
+  `GCS_PROJECT_ID`, `GCS_KEY_FILE`
+- **Azure Blob Storage**: Set `BUCKET_TYPE=azure`, `AZURE_STORAGE_ACCOUNT_NAME`,
+  `AZURE_STORAGE_ACCOUNT_KEY`
 
 **Bucket Structure:**
+
 ```text
 bucket-name/
   └── v1.0.0/
@@ -1555,6 +1689,7 @@ bun run upload:registry
 ```
 
 **bunx --package Workflow:**
+
 ```bash
 # After uploading, use bunx to run any platform
 bunx --package bun-toml-secrets-editor-linux-x64 validate config/*.toml
@@ -1562,6 +1697,7 @@ bunx --package bun-toml-secrets-editor-darwin-arm64 edit secrets.toml
 ```
 
 **Registry Manager Features:**
+
 - ✅ Build-time embedded metadata (version, commit, build time)
 - ✅ Dynamic OS detection (no rebuilds needed)
 - ✅ Single command uploads all platforms
@@ -1582,6 +1718,7 @@ bun run release:typed
 ```
 
 **Type Safety:**
+
 - ✅ Full TypeScript type definitions
 - ✅ Type tests with `expectTypeOf()` from bun:test
 - ✅ Typed interfaces and configurations
@@ -1589,6 +1726,7 @@ bun run release:typed
 - ✅ Verified at build time
 
 **Type Tests:**
+
 ```bash
 # Run all type tests
 bun test scripts/__tests__/registry-binary-manager.types.test.ts
@@ -1614,15 +1752,22 @@ bun run release:v8
 ```
 
 **v8.0 Enhanced Features:**
-- ✅ **Recursive Platform Builds**: Iterates through all `SUPPORTED_PLATFORMS` using `bun build --target`
-- ✅ **Type-Safe Template Literals**: `${OS}-${Arch}` ensures you never build invalid platforms
+
+- ✅ **Recursive Platform Builds**: Iterates through all `SUPPORTED_PLATFORMS`
+  using `bun build --target`
+- ✅ **Type-Safe Template Literals**: `${OS}-${Arch}` ensures you never build
+  invalid platforms
 - ✅ **Performance Tracking**: Uses `performance.now()` to track build speeds
-- ✅ **Memory Efficient**: Uses `Response.body` for S3 streams, keeping memory footprint low
-- ✅ **Security**: Implements `chmod +x` only on temp binary and immediate cleanup with `rm`
-- ✅ **Baked Metadata**: Replaces env lookups with `--define` constants for faster, independent binaries
+- ✅ **Memory Efficient**: Uses `Response.body` for S3 streams, keeping memory
+  footprint low
+- ✅ **Security**: Implements `chmod +x` only on temp binary and immediate
+  cleanup with `rm`
+- ✅ **Baked Metadata**: Replaces env lookups with `--define` constants for
+  faster, independent binaries
 - ✅ **Deep Validation**: Type tests verify all platform combinations
 
 **Usage:**
+
 ```bash
 # Build manager
 bun run build:registry-manager:v8
@@ -1651,49 +1796,59 @@ bun run build:registry-manager:v8-enhanced
 ```
 
 **V8 Type Checking APIs:**
-- ✅ **v8::Value::IsMap()** - Validates Map structures (build statistics, metadata)
-- ✅ **v8::Value::IsArray()** - Validates array structures (platforms, arguments)
+
+- ✅ **v8::Value::IsMap()** - Validates Map structures (build statistics,
+  metadata)
+- ✅ **v8::Value::IsArray()** - Validates array structures (platforms,
+  arguments)
 - ✅ **v8::Value::IsInt32()** - Validates 32-bit integers (build times, counts)
 - ✅ **v8::Value::IsBigInt()** - Validates BigInt values (large file sizes)
 
-**Native Module Compatibility:**
-These V8 APIs improve compatibility with native Node.js modules (like `node-canvas`, `sqlite3`, `bcrypt`) that rely on V8 type checking. The registry manager uses TypeScript equivalents that match the C++ API behavior.
+**Native Module Compatibility:** These V8 APIs improve compatibility with native
+Node.js modules (like `node-canvas`, `sqlite3`, `bcrypt`) that rely on V8 type
+checking. The registry manager uses TypeScript equivalents that match the C++
+API behavior.
 
-See [BUN_V1.3.7_INTEGRATION.md](docs/BUN_V1.3.7_INTEGRATION.md) for detailed documentation on Bun v1.3.7 features and native module compatibility.
+See the guides in `docs/` for detailed native module compatibility notes.
 
 **Example Usage:**
+
 ```bash
 # Run native addon example demonstrating V8 APIs
 bun run example:v8-native
 ```
 
-This example shows how V8 type checking APIs work in practice, simulating native addon behavior with TypeScript equivalents.
+This example shows how V8 type checking APIs work in practice, simulating native
+addon behavior with TypeScript equivalents.
 
 **Bun Native S3 API Integration:**
+
 - ✅ Uses `import { s3 } from "bun"` for native S3 operations
 - ✅ Content-Disposition support for proper download behavior
 - ✅ Better performance than fetch-based implementations
 - ✅ Native integration with Bun's runtime
 
 **Content Disposition Examples:**
+
 ```typescript
 // Force download with custom filename
-await s3.write("binary.exe", data, {
+await s3.write('binary.exe', data, {
   contentDisposition: 'attachment; filename="my-binary.exe"',
 });
 
 // Display inline in browser
-await s3.write("image.png", imageData, {
-  contentDisposition: "inline",
+await s3.write('image.png', imageData, {
+  contentDisposition: 'inline',
 });
 
 // Simple attachment (download with original filename)
-await s3.write("data.csv", csvData, {
-  contentDisposition: "attachment",
+await s3.write('data.csv', csvData, {
+  contentDisposition: 'attachment',
 });
 ```
 
 **Benefits:**
+
 - ✅ Runtime type validation for better error handling
 - ✅ Compatible with native Node.js modules using V8 APIs
 - ✅ Validates all data structures before operations
@@ -1705,17 +1860,27 @@ await s3.write("data.csv", csvData, {
 ## 📚 Documentation
 
 ### **📖 Comprehensive Documentation**
+
 - **[📋 Documentation Index](docs/README.md)** - Complete documentation overview
-- **[🔍 Validation System](docs/SCHEMA_INTEGRATION.md)** - Advanced validation architecture
-- **[🏢 Enterprise Features](docs/ENTERPRISE_FEATURES.md)** - Enterprise-grade capabilities
-- **[🖥️ CLI Commands](docs/RSS_SECRETS_CLI_COMPLETE.md)** - Complete command reference
-- **[⚙️ Setup & Configuration](docs/GETTING_STARTED.md)** - Installation and setup guide
-- **[🔧 Troubleshooting](docs/TROUBLESHOOTING.md)** - Common issues and solutions
+- **[🔍 Validation System](docs/SCHEMA_INTEGRATION.md)** - Advanced validation
+  architecture
+- **[🏢 Enterprise Features](docs/ENTERPRISE_FEATURES.md)** - Enterprise-grade
+  capabilities
+- **[🖥️ CLI Commands](docs/RSS_SECRETS_CLI_COMPLETE.md)** - Complete command
+  reference
+- **[⚙️ Setup & Configuration](docs/GETTING_STARTED.md)** - Installation and
+  setup guide
+- **[🔧 Troubleshooting](docs/TROUBLESHOOTING.md)** - Common issues and
+  solutions
 
 ### **🎯 Key Documentation Files**
-- **[Advanced Architecture](docs/architecture/ENTERPRISE_REFACTORING_COMPLETE.md)** - Enterprise-grade architecture
-- **[RSS Governance System](docs/architecture/ENTERPRISE_RSS_GOVERNANCE_SYSTEM.md)** - RSS feed governance
-- **[Enterprise Features](docs/ENTERPRISE_FEATURES.md)** - Advanced enterprise capabilities
+
+- **[Advanced Architecture](docs/architecture/ENTERPRISE_REFACTORING_COMPLETE.md)** -
+  Enterprise-grade architecture
+- **[RSS Governance System](docs/architecture/ENTERPRISE_RSS_GOVERNANCE_SYSTEM.md)** -
+  RSS feed governance
+- **[Enterprise Features](docs/ENTERPRISE_FEATURES.md)** - Advanced enterprise
+  capabilities
 - **[API Reference](docs/API_REFERENCE.md)** - Complete API documentation
 
 ## 📁 Project Structure
@@ -1779,6 +1944,7 @@ tests/
 ```
 
 **What Gets Published:**
+
 - ✅ All cross-platform binaries (`dist/secrets-guard-{platform}-{arch}`)
 - ✅ Source TypeScript files (`src/`)
 - ✅ CLI tools (`cli/`)
@@ -1786,6 +1952,7 @@ tests/
 - ✅ Type definitions
 
 **What's Excluded:**
+
 - ❌ Test files and examples
 - ❌ Development config files
 - ❌ Logs and temporary files
@@ -1794,11 +1961,13 @@ tests/
 ### Post-Install Behavior
 
 When users install the package, the `postinstall` script automatically:
+
 1. Detects the user's platform (OS + CPU architecture)
 2. Links the appropriate binary to `dist/secrets-guard`
 3. Makes binaries executable
 
 **Supported Platforms:**
+
 - Linux (x64, arm64)
 - macOS/Darwin (x64, arm64)
 - Windows (x64)
@@ -1806,6 +1975,7 @@ When users install the package, the `postinstall` script automatically:
 ### Package Configuration
 
 The `package.json` includes:
+
 - `files`: Specifies what gets published
 - `os` and `cpu`: Declares supported platforms
 - `prepublishOnly`: Builds all binaries before publishing

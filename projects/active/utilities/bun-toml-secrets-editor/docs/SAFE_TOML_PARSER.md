@@ -1,10 +1,13 @@
 # Safe TOML Parser with Stack Overflow Protection
 
-This document describes the safe TOML parsing utilities added to address the Bun v1.3.7 stack overflow fixes for `Bun.JSONC.parse` and `Bun.TOML.parse`.
+This document describes the safe TOML parsing utilities added to address the Bun
+v1.3.7 stack overflow fixes for `Bun.JSONC.parse` and `Bun.TOML.parse`.
 
 ## Overview
 
-The safe TOML parser provides additional protection against stack overflow errors and other parsing issues on top of Bun v1.3.7's built-in safeguards. It includes:
+The safe TOML parser provides additional protection against stack overflow
+errors and other parsing issues on top of Bun v1.3.7's built-in safeguards. It
+includes:
 
 - **Stack overflow protection** with configurable depth limits
 - **File size validation** to prevent memory exhaustion
@@ -16,11 +19,13 @@ The safe TOML parser provides additional protection against stack overflow error
 ## Files Added
 
 ### Core Implementation
+
 - `src/utils/toml-parser-safe.ts` - Main safe parsing utilities
 - `src/__tests__/toml-parser-safe.test.ts` - Comprehensive test suite
 - `src/cli/safe-toml-cli.ts` - CLI tool for safe TOML parsing
 
 ### Package Scripts
+
 - `safe-toml` - Parse TOML files safely
 - `safe-toml:help` - Show CLI help
 - `safe-toml:stats` - Show cache statistics
@@ -68,11 +73,11 @@ if (result.success) {
 
 ```typescript
 interface SafeTomlParseOptions {
-  maxFileSize?: number;    // Maximum file size in bytes (default: 10MB)
-  maxDepth?: number;       // Maximum nesting depth (default: 1000)
+  maxFileSize?: number; // Maximum file size in bytes (default: 10MB)
+  maxDepth?: number; // Maximum nesting depth (default: 1000)
   verboseErrors?: boolean; // Enable detailed error messages (default: true)
-  enableCache?: boolean;   // Enable caching (default: true)
-  cacheTTL?: number;       // Cache TTL in milliseconds (default: 10 minutes)
+  enableCache?: boolean; // Enable caching (default: true)
+  cacheTTL?: number; // Cache TTL in milliseconds (default: 10 minutes)
 }
 ```
 
@@ -84,10 +89,10 @@ interface TomlParseResult {
   data?: any;
   error?: string;
   metadata?: {
-    size: number;        // Content size in bytes
-    parseTime: number;   // Parse time in milliseconds
-    fromCache: boolean;  // Whether result came from cache
-    depth: number;       // Maximum object depth
+    size: number; // Content size in bytes
+    parseTime: number; // Parse time in milliseconds
+    fromCache: boolean; // Whether result came from cache
+    depth: number; // Maximum object depth
   };
 }
 ```
@@ -232,15 +237,17 @@ Use `safeParseToml` instead of `Bun.TOML.parse` for all TOML parsing needs.
 ### For Existing Projects
 
 1. **Identify TOML parsing locations**:
+
    ```bash
    grep -r "Bun.TOML.parse" src/
    ```
 
 2. **Replace with safe parser**:
+
    ```typescript
    // Old
    const data = Bun.TOML.parse(content);
-   
+
    // New
    const result = safeParseToml(content);
    if (!result.success) {
@@ -290,6 +297,7 @@ bun run safe-toml config/app.toml --verbose
 ```
 
 This shows:
+
 - Parse options used
 - Detailed metadata
 - Full error context
@@ -317,4 +325,5 @@ When contributing to the safe TOML parser:
 
 ## License
 
-This safe TOML parser is part of the bun-toml-secrets-editor project and follows the same MIT license.
+This safe TOML parser is part of the bun-toml-secrets-editor project and follows
+the same MIT license.

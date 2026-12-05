@@ -2,7 +2,9 @@
 
 ## Overview
 
-This document outlines the strategy for splitting the Golden Template into modular packages using Bun's package manager (`bun pm`) and publishing system (`bun publish`).
+This document outlines the strategy for splitting the Golden Template into
+modular packages using Bun's package manager (`bun pm`) and publishing system
+(`bun publish`).
 
 ## Current State (Monolith)
 
@@ -19,6 +21,7 @@ bun-toml-secrets-editor/
 ```
 
 **Problems:**
+
 - Users install all features even if they only need secrets management
 - RSS dependencies (fast-xml-parser) included even for non-RSS users
 - Large bundle size for simple use cases
@@ -50,10 +53,7 @@ golden-template-workspace/
 {
   "name": "@golden/workspace",
   "private": true,
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
+  "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "build": "bun run --filter '*' build",
     "test": "bun run --filter '*' test",
@@ -169,11 +169,12 @@ golden-template-workspace/
 
 ```text
 golden-core/          # Separate repo
-golden-rss/           # Separate repo  
+golden-rss/           # Separate repo
 golden-cli/           # Separate repo
 ```
 
 **Cons:**
+
 - Harder to coordinate releases
 - Cross-repo PRs for changes
 - Version drift between packages
@@ -231,7 +232,7 @@ export const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100
 </svg>`;
 
 // cli/output.ts
-import { logoSvg } from "../assets/icons.js";
+import { logoSvg } from '../assets/icons.js';
 
 export function printLogo() {
   console.log(logoSvg);
@@ -239,11 +240,13 @@ export function printLogo() {
 ```
 
 **Pros:**
+
 - No file system access needed
 - Works in bundled executables
 - Fast
 
 **Cons:**
+
 - Larger bundle size
 
 ### Option B: External Assets
@@ -258,17 +261,19 @@ package/
 ```
 
 ```typescript
-import { readFileSync } from "fs";
-import { join } from "path";
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
-const logo = readFileSync(join(__dirname, "../assets/logo.svg"), "utf-8");
+const logo = readFileSync(join(__dirname, '../assets/logo.svg'), 'utf-8');
 ```
 
 **Pros:**
+
 - Smaller JS bundle
 - Easy to update assets
 
 **Cons:**
+
 - Requires file system access
 - Broken if files moved
 
@@ -276,10 +281,11 @@ const logo = readFileSync(join(__dirname, "../assets/logo.svg"), "utf-8");
 
 ```typescript
 // assets/logo-base64.ts
-export const logoBase64 = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==";
+export const logoBase64 =
+  'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjwvc3ZnPg==';
 
 export function getLogo(): string {
-  return Buffer.from(logoBase64, "base64").toString("utf-8");
+  return Buffer.from(logoBase64, 'base64').toString('utf-8');
 }
 ```
 
@@ -337,11 +343,7 @@ bun publish --filter @golden/core --dry-run
     },
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist/",
-    "README.md",
-    "LICENSE"
-  ],
+  "files": ["dist/", "README.md", "LICENSE"],
   "scripts": {
     "build": "bun build ./src/index.ts --outdir ./dist --target bun",
     "test": "bun test",
@@ -366,7 +368,7 @@ bun add @golden/core
 ```
 
 ```typescript
-import { resolveSecretsDir } from "@golden/core/config";
+import { resolveSecretsDir } from '@golden/core/config';
 ```
 
 ### RSS + Secrets
@@ -399,13 +401,13 @@ bun add @golden/templates
 
 ## Bundle Size Comparison
 
-| Package | Size | With Deps | Use Case |
-|---------|------|-----------|----------|
-| `@golden/core` | 50KB | 50KB | Secrets/config only |
-| `@golden/rss` | 30KB | 200KB | + RSS fetching |
-| `@golden/ui` | 20KB | 20KB | Table formatting |
-| `@golden/cli` | 40KB | 300KB | All CLI tools |
-| `golden-template` (full) | 10KB | 350KB | Everything |
+| Package                  | Size | With Deps | Use Case            |
+| ------------------------ | ---- | --------- | ------------------- |
+| `@golden/core`           | 50KB | 50KB      | Secrets/config only |
+| `@golden/rss`            | 30KB | 200KB     | + RSS fetching      |
+| `@golden/ui`             | 20KB | 20KB      | Table formatting    |
+| `@golden/cli`            | 40KB | 300KB     | All CLI tools       |
+| `golden-template` (full) | 10KB | 350KB     | Everything          |
 
 **Savings:** Users only needing secrets save ~300KB
 
@@ -436,11 +438,11 @@ bun add @golden/templates
 
 ## Trade-offs
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| **Monolith (current)** | Simple, single install | Bloated, can't pick features |
-| **Workspace (recommended)** | Modular, coordinated releases | More complex build |
-| **Separate repos** | True isolation | Version drift, harder coordination |
+| Approach                    | Pros                          | Cons                               |
+| --------------------------- | ----------------------------- | ---------------------------------- |
+| **Monolith (current)**      | Simple, single install        | Bloated, can't pick features       |
+| **Workspace (recommended)** | Modular, coordinated releases | More complex build                 |
+| **Separate repos**          | True isolation                | Version drift, harder coordination |
 
 ---
 

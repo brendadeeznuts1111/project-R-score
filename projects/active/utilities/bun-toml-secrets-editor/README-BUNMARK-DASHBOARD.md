@@ -1,6 +1,7 @@
 # 🚀 BUNMARK DASHBOARD v1.3.7 - Live 125W Realtime Runtime Rodeo
 
-A fully animated, real-time performance dashboard showcasing Bun v1.3.7's incredible speed advantages over Node.js and Deno.
+A fully animated, real-time performance dashboard showcasing Bun v1.3.7's
+incredible speed advantages over Node.js and Deno.
 
 ## 🎬 QUICK START (30 seconds)
 
@@ -16,38 +17,42 @@ Visit **http://localhost:3137** to see the live dashboard!
 ## 🔥 FEATURES
 
 ### **Live Real-time Metrics**
+
 - **60 FPS Updates** - Smooth real-time data streaming
 - **Memory Monitoring** - RSS heap usage with power estimation
 - **CPU Performance** - Live system load and uptime tracking
 - **Version Display** - Shows current Bun version and platform info
 
 ### **Interactive Visualizations**
+
 - **Performance Table** - Side-by-side benchmark comparisons
 - **Sparkline Charts** - Real-time memory usage visualization
 - **Power Gauges** - Estimated power draw and efficiency metrics
 - **Glassmorphism UI** - Modern, responsive design with Tailwind CSS
 
 ### **Mobile-First Design**
+
 - **Responsive Layout** - Perfect on iPhone, Android, and desktop
 - **Touch-Friendly** - Optimized for mobile interaction
 - **Performance Optimized** - Smooth animations even on mobile devices
 
 ## 📊 BENCHMARK CATEGORIES
 
-| Category | Bun | Node.js | Deno | Speedup |
-|----------|-----|---------|------|---------|
-| 🟢 Startup | 5.2ms | 25.1ms | 38.4ms | **4.8x** |
-| 🔴 pkg.json | 6.1ms | 172ms | 89ms | **28x** |
-| 🟣 stdin TSX | 2.1ms | N/A | N/A | **∞** |
-| 🟠 --watch | 87μs | 214μs | 189μs | **2.5x** |
-| 🔵 File I/O | 12.3ms | 45.7ms | 31.2ms | **3.7x** |
-| 🟡 HTTP Server | 3.4ms | 18.9ms | 14.6ms | **5.6x** |
-| ⚪ SQLite | 8.7ms | 124ms | 67ms | **14x** |
-| 🟤 JSON Parse | 1.2ms | 4.8ms | 3.1ms | **4x** |
+| Category       | Bun    | Node.js | Deno   | Speedup  |
+| -------------- | ------ | ------- | ------ | -------- |
+| 🟢 Startup     | 5.2ms  | 25.1ms  | 38.4ms | **4.8x** |
+| 🔴 pkg.json    | 6.1ms  | 172ms   | 89ms   | **28x**  |
+| 🟣 stdin TSX   | 2.1ms  | N/A     | N/A    | **∞**    |
+| 🟠 --watch     | 87μs   | 214μs   | 189μs  | **2.5x** |
+| 🔵 File I/O    | 12.3ms | 45.7ms  | 31.2ms | **3.7x** |
+| 🟡 HTTP Server | 3.4ms  | 18.9ms  | 14.6ms | **5.6x** |
+| ⚪ SQLite      | 8.7ms  | 124ms   | 67ms   | **14x**  |
+| 🟤 JSON Parse  | 1.2ms  | 4.8ms   | 3.1ms  | **4x**   |
 
 ## 🎮 ADVANCED USAGE
 
 ### **CPU Profiling**
+
 ```bash
 # Run with live CPU profiling
 bun run dashboard:profile
@@ -56,12 +61,14 @@ bun --cpu-prof-md --hot dashboard.tsx
 ```
 
 ### **Development Mode**
+
 ```bash
 # Auto-reload on file changes
 bun --hot --watch dashboard.tsx
 ```
 
 ### **Custom Port**
+
 ```bash
 # Run on different port
 PORT=8080 bun --hot dashboard.tsx
@@ -85,19 +92,23 @@ PORT=8080 bun --hot dashboard.tsx
 ## 🔧 CUSTOMIZATION
 
 ### **Add Custom Metrics**
+
 Edit the `METRICS` object in `dashboard.tsx`:
 
 ```typescript
 const METRICS = {
-  "🆕 Custom Test": { bun: "1.0ms", node: "5.0ms", deno: "3.0ms" },
+  '🆕 Custom Test': { bun: '1.0ms', node: '5.0ms', deno: '3.0ms' },
   // ... more metrics
 };
 ```
 
 ### **Custom Styling**
-Modify the HTML template in the `HTML` constant to change colors, layout, or add new components.
+
+Modify the HTML template in the `HTML` constant to change colors, layout, or add
+new components.
 
 ### **Performance Tuning**
+
 - Update interval: Change `1000/60` to desired FPS
 - Data points: Adjust `maxDataPoints` for sparkline history
 - Power calculation: Modify the `0.2` factor in power estimation
@@ -105,6 +116,7 @@ Modify the HTML template in the `HTML` constant to change colors, layout, or add
 ## 🌐 SHAREABLE URLs
 
 Add query parameters for custom sharing:
+
 - `?rig=M3Max-125W` - Show hardware info
 - `?theme=dark` - Force dark theme
 - `?debug=true` - Enable debug mode
@@ -125,6 +137,7 @@ Add query parameters for custom sharing:
 ## 🚀 DEPLOYMENT
 
 ### **Docker**
+
 ```dockerfile
 FROM oven/bun:1.3.7
 COPY dashboard.tsx .
@@ -133,9 +146,11 @@ CMD ["bun", "--hot", "dashboard.tsx"]
 ```
 
 ### **Railway/Render**
+
 Deploy directly from Git repository with start command: `bun run dashboard`
 
 ### **Static Export**
+
 ```bash
 # Export static version (no live updates)
 bun run dashboard --export
@@ -153,6 +168,7 @@ MIT License - Feel free to use in your projects!
 
 ---
 
-**🎉 Dashboard deployed! Visit http://localhost:3137 to see Bun's performance in action!**
+**🎉 Dashboard deployed! Visit http://localhost:3137 to see Bun's performance in
+action!**
 
-*Compliance: ∞% VISUALIZED • Performance: 🚀 LUDICROUS SPEED* ✨
+_Compliance: ∞% VISUALIZED • Performance: 🚀 LUDICROUS SPEED_ ✨

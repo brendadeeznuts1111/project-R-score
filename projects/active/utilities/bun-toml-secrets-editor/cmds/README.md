@@ -17,6 +17,7 @@ bun cmds/publish-dry-run.ts --tag beta
 ```
 
 **Features:**
+
 - ✅ Builds all platform binaries
 - ✅ Tests publish process without publishing
 - ✅ Shows what would be published
@@ -50,6 +51,7 @@ bun cmds/publish.ts --registry https://registry.example.com
 ```
 
 **All `bun publish` flags are supported:**
+
 - `--dry-run` - Test without publishing
 - `--tag <tag>` - Set package tag (default: latest)
 - `--access <public|restricted>` - Access level
@@ -76,6 +78,7 @@ NPM_CONFIG_TOKEN=your-token bun cmds/publish-ci.ts --registry https://registry.e
 ```
 
 **Features:**
+
 - ✅ Automatically uses `--tolerate-republish` (can be overridden)
 - ✅ Supports `NPM_CONFIG_TOKEN` environment variable
 - ✅ Builds all platforms before publishing
@@ -116,6 +119,7 @@ BUCKET_TYPE=s3 BUCKET_NAME=my-bucket bun cmds/publish-with-bucket.ts --dry-run
 ```
 
 **Environment Variables:**
+
 - `BUCKET_TYPE` - Storage provider: `s3`, `gcs`, or `azure`
 - `BUCKET_NAME` - Name of your bucket
 - `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` - For S3
@@ -123,6 +127,7 @@ BUCKET_TYPE=s3 BUCKET_NAME=my-bucket bun cmds/publish-with-bucket.ts --dry-run
 - `AZURE_STORAGE_ACCOUNT_NAME` / `AZURE_STORAGE_ACCOUNT_KEY` - For Azure
 
 **Features:**
+
 - ✅ Builds all platform binaries
 - ✅ Publishes to npm
 - ✅ Uploads binaries to storage bucket
@@ -158,6 +163,7 @@ bunx --package bun-toml-secrets-editor-darwin-arm64 validate config/*.toml
 ```
 
 **Features:**
+
 - ✅ Build-time embedded metadata (BUILD_VERSION, BUILD_TIME, GIT_COMMIT)
 - ✅ Dynamic OS/target detection (no rebuilds!)
 - ✅ Single command uploads all platforms
@@ -183,6 +189,7 @@ bun run release:typed
 ```
 
 **Type Safety Features:**
+
 - ✅ Full TypeScript type definitions
 - ✅ Type tests using `expectTypeOf()` from bun:test
 - ✅ Typed interfaces (BinaryMetadata, S3ClientConfig, etc.)
@@ -191,6 +198,7 @@ bun run release:typed
 - ✅ Union and literal types
 
 **Type Tests:**
+
 ```bash
 # Run type tests
 bun test scripts/__tests__/registry-binary-manager.types.test.ts
@@ -218,6 +226,7 @@ bun run release:v8
 ```
 
 **v8.0 Enhanced Features:**
+
 - ✅ **Recursive Platform Builds**: Iterates through all `SUPPORTED_PLATFORMS`
 - ✅ **Type-Safe Template Literals**: `${OS}-${Arch}` ensures valid platforms
 - ✅ **Performance Tracking**: Uses `performance.now()` for build speed metrics
@@ -227,12 +236,14 @@ bun run release:v8
 - ✅ **Security**: Immediate cleanup with `chmod +x` and `rm`
 
 **Type System:**
+
 - Template literal types: `PlatformTag = \`${OS}-${Arch}\``
 - Const assertions: `readonly PlatformTag[]`
 - Type-safe S3 keys: `` `v${string}/${string}-${PlatformTag}${string}` ``
 - Deep validation of all platform combinations
 
 **Usage:**
+
 ```bash
 # Build manager
 bun run build:registry-manager:v8
@@ -248,6 +259,7 @@ bun run build:registry-manager:v8
 ```
 
 **Verified Types:**
+
 - `BinaryPlatform` - Union of all supported platforms
 - `BucketAction` - Union of all actions
 - `BinaryMetadata` - Complete metadata interface
@@ -273,27 +285,32 @@ bun run build:registry-manager:v8-enhanced
 ```
 
 **V8 Type Checking APIs:**
+
 - ✅ **v8::Value::IsMap()** - Validates Map structures (build statistics)
 - ✅ **v8::Value::IsArray()** - Validates array structures (platforms, args)
 - ✅ **v8::Value::IsInt32()** - Validates 32-bit integers (build times, counts)
 - ✅ **v8::Value::IsBigInt()** - Validates BigInt values (large file sizes)
 
-**Native Module Compatibility:**
-These APIs improve compatibility with native Node.js modules that use V8 C++ type checking. Our TypeScript implementations match the C++ API behavior for consistency.
+**Native Module Compatibility:** These APIs improve compatibility with native
+Node.js modules that use V8 C++ type checking. Our TypeScript implementations
+match the C++ API behavior for consistency.
 
 **Benefits:**
+
 - ✅ Better compatibility with native addons
 - ✅ Faster type checks (C++ level performance)
 - ✅ Memory safety (prevents crashes from wrong types)
 - ✅ Future-proof native module support
 
 **Bun Native S3 API:**
+
 - ✅ Uses `import { s3 } from "bun"` for native S3 operations
 - ✅ Content-Disposition support (`inline` or `attachment`)
 - ✅ Better performance than fetch-based S3 client
 - ✅ Native integration with Bun's runtime
 
 **Content Disposition Examples:**
+
 ```typescript
 // Force download with custom filename (registry binaries)
 await s3.write(key, binaryData, {
@@ -301,17 +318,18 @@ await s3.write(key, binaryData, {
 });
 
 // Display inline in browser (images, PDFs)
-await s3.write("preview.png", imageData, {
-  contentDisposition: "inline",
+await s3.write('preview.png', imageData, {
+  contentDisposition: 'inline',
 });
 
 // Simple attachment (download with original filename)
-await s3.write("data.csv", csvData, {
-  contentDisposition: "attachment",
+await s3.write('data.csv', csvData, {
+  contentDisposition: 'attachment',
 });
 ```
 
 **Test Results:**
+
 ```bash
 # V8 Type Checking: 20 pass, 0 fail
 bun run test:v8-types
@@ -321,9 +339,12 @@ bun run test:s3-disposition
 ```
 
 **How Browsers Interpret Content Disposition:**
-- `inline` - For images → displayed in browser, PDFs → opened in browser tab/viewer
+
+- `inline` - For images → displayed in browser, PDFs → opened in browser
+  tab/viewer
 - `attachment` - Shows "Save as" dialog
-- `attachment; filename="..."` - Downloads with specified name regardless of S3 key name
+- `attachment; filename="..."` - Downloads with specified name regardless of S3
+  key name
 
 ## Package.json Scripts
 
@@ -339,6 +360,7 @@ You can also add these to `package.json` scripts:
 ```
 
 Then use:
+
 ```bash
 bun run publish:cmd --dry-run
 bun run publish:ci

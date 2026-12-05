@@ -5,18 +5,17 @@
 	"main": "./src/index.ts",
 	"exports": {
 		".": "./src/index.ts",
-		"./server": "./src/rss/rss-server.ts",
-		"./fetcher": "./src/rss/rss-fetcher.ts",
-		"./monitor": "./src/rss/rss-feed-monitor.ts"
+		"./server": "./src/api/rss-server.ts",
+		"./fetcher": "./src/rss-fetcher.ts",
+		"./monitor": "./src/rss-feed-monitor.ts"
 	},
 	"scripts": {
 		"build": "bun build ./src/index.ts --outdir ./dist",
 		"test": "bun test",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "bun --check",
 		"smoke": "bun -e \"import * as rss from './src/index.ts'; console.log('✓ RSS smoke passed')\""
 	},
 	"dependencies": {
-		"@bun-toml/core": "workspace:*",
-		"fast-xml-parser": "5.3.3"
+		"@bun-toml/core": "workspace:*"
 	}
 }

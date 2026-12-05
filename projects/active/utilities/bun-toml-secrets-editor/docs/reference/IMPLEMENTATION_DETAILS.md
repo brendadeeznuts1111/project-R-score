@@ -24,7 +24,7 @@ The environment configuration is in `src/utils/env-config.ts`:
 ```typescript
 export function getEnvConfig(): EnvConfig {
   return {
-    secretsDir: Bun.env.BUN_SECRETS_DIR || join(homeDir, ".bun", "secrets"),
+    secretsDir: Bun.env.BUN_SECRETS_DIR || join(homeDir, '.bun', 'secrets'),
     // ... other config
   };
 }
@@ -32,16 +32,16 @@ export function getEnvConfig(): EnvConfig {
 
 ### Supported Environment Variables
 
-| Variable | Default | Purpose |
-|----------|---------|---------|
-| `BUN_SECRETS_DIR` | `~/.bun/secrets` | Secrets storage directory |
-| `BUN_CACHE_DIR` | `~/.bun/cache` | Cache directory |
-| `BUN_LOG_LEVEL` | `info` | Log verbosity |
-| `BUN_API_BASE_URL` | - | API base URL |
-| `BUN_REQUEST_TIMEOUT` | `30000` | Request timeout (ms) |
-| `BUN_ENABLE_HTTP2` | `true` | Enable HTTP/2 |
-| `BUN_ENABLE_COMPRESSION` | `true` | Enable gzip/brotli |
-| `BUN_MAX_RETRIES` | `3` | Max retry attempts |
+| Variable                 | Default          | Purpose                   |
+| ------------------------ | ---------------- | ------------------------- |
+| `BUN_SECRETS_DIR`        | `~/.bun/secrets` | Secrets storage directory |
+| `BUN_CACHE_DIR`          | `~/.bun/cache`   | Cache directory           |
+| `BUN_LOG_LEVEL`          | `info`           | Log verbosity             |
+| `BUN_API_BASE_URL`       | -                | API base URL              |
+| `BUN_REQUEST_TIMEOUT`    | `30000`          | Request timeout (ms)      |
+| `BUN_ENABLE_HTTP2`       | `true`           | Enable HTTP/2             |
+| `BUN_ENABLE_COMPRESSION` | `true`           | Enable gzip/brotli        |
+| `BUN_MAX_RETRIES`        | `3`              | Max retry attempts        |
 
 ## 2. Security Implementation Details
 
@@ -59,10 +59,10 @@ class SecurityValidator {
     if (/password|secret|key|token/i.test(secret.name)) {
       // High sensitivity for these names
     }
-    
+
     // Check for HTTP URLs with embedded secrets
-    if (secret.value.includes("http://") && secret.value.includes("${")) {
-      return { critical: "Secret transmitted over HTTP" };
+    if (secret.value.includes('http://') && secret.value.includes('${')) {
+      return { critical: 'Secret transmitted over HTTP' };
     }
   }
 }
@@ -88,7 +88,7 @@ function calculateEntropy(value: string): number {
 // From src/integrations/bun-secrets-sync.ts
 class BunSecretsSync {
   async sync(secret: TomlSecret): Promise<void> {
-    if (typeof Bun !== "undefined" && "secrets" in Bun) {
+    if (typeof Bun !== 'undefined' && 'secrets' in Bun) {
       // Use native Bun.secrets
       await Bun.secrets.set(`service:${secret.name}`, secret.value);
     } else {
@@ -132,13 +132,13 @@ Generate Report (JSON/Table)
 
 ### Risk Score Calculation
 
-| Issue Type | Score Impact | Example |
-|------------|--------------|---------|
-| Secret in HTTP URL | +50 | `http://api.com?key=${API_KEY}` |
-| Hardcoded credential | +30 | `password = "admin123"` |
-| Weak entropy | +20 | 8-char lowercase password |
-| Missing default | +10 | `${VAR}` without `:-default` |
-| Pattern violation | +5 | Against `.observatory-policy.toml` |
+| Issue Type           | Score Impact | Example                            |
+| -------------------- | ------------ | ---------------------------------- |
+| Secret in HTTP URL   | +50          | `http://api.com?key=${API_KEY}`    |
+| Hardcoded credential | +30          | `password = "admin123"`            |
+| Weak entropy         | +20          | 8-char lowercase password          |
+| Missing default      | +10          | `${VAR}` without `:-default`       |
+| Pattern violation    | +5           | Against `.observatory-policy.toml` |
 
 ## 3. Performance Optimizations
 
@@ -146,14 +146,14 @@ Generate Report (JSON/Table)
 
 From `bun run kimi:demo`:
 
-| Operation | Time | Improvement |
-|-----------|------|-------------|
-| HTTP GET (cold) | 171ms | Baseline |
-| HTTP GET (pooled) | 130ms | 24% faster |
-| TOML Parse (cold) | 2.2ms | Baseline |
-| TOML Parse (cached) | 0.09ms | **24x faster** |
-| CRC32 Hash | 0.1μs | **10M/sec** |
-| Security Scan | 0.77μs | **1.3M secrets/sec** |
+| Operation           | Time   | Improvement          |
+| ------------------- | ------ | -------------------- |
+| HTTP GET (cold)     | 171ms  | Baseline             |
+| HTTP GET (pooled)   | 130ms  | 24% faster           |
+| TOML Parse (cold)   | 2.2ms  | Baseline             |
+| TOML Parse (cached) | 0.09ms | **24x faster**       |
+| CRC32 Hash          | 0.1μs  | **10M/sec**          |
+| Security Scan       | 0.77μs | **1.3M secrets/sec** |
 
 ### Optimization Techniques
 
@@ -161,9 +161,9 @@ From `bun run kimi:demo`:
 
 ```typescript
 // Pattern deduplication for 10k+ patterns
-const uniquePatterns = [...new Map(
-  patterns.map(p => [Bun.hash.crc32(p.pattern), p])
-).values()];
+const uniquePatterns = [
+  ...new Map(patterns.map(p => [Bun.hash.crc32(p.pattern), p])).values(),
+];
 // Result: 66% memory reduction
 ```
 
@@ -172,8 +172,9 @@ const uniquePatterns = [...new Map(
 ```typescript
 // Hardware-accelerated CRC32
 const dangerous = secrets.filter(s =>
-  ['PASSWORD', 'TOKEN', 'SECRET', 'KEY']
-    .some(pattern => s.name.includes(pattern))
+  ['PASSWORD', 'TOKEN', 'SECRET', 'KEY'].some(pattern =>
+    s.name.includes(pattern)
+  )
 );
 // Performance: 1.3M secrets/second
 ```
@@ -185,8 +186,10 @@ const patternCache = new Map<number, any>();
 
 function parseWithCache(tomlStr: string) {
   const hash = Bun.hash.crc32(tomlStr);
-  return patternCache.get(hash) ?? 
-    patternCache.set(hash, Bun.TOML.parse(tomlStr)).get(hash);
+  return (
+    patternCache.get(hash) ??
+    patternCache.set(hash, Bun.TOML.parse(tomlStr)).get(hash)
+  );
 }
 // Cache hit: 0.09ms vs miss: 2.2ms
 ```
@@ -195,22 +198,22 @@ function parseWithCache(tomlStr: string) {
 
 ### Why Bun.fetch over node-fetch?
 
-| Feature | node-fetch | Bun.fetch |
-|---------|------------|-----------|
-| HTTP/2 | Manual | Automatic |
-| Keepalive | Config | Default |
-| Compression | Manual | Automatic |
-| Performance | Good | **3x faster** |
-| Bundle Size | +50KB | **0KB (native)** |
+| Feature     | node-fetch | Bun.fetch        |
+| ----------- | ---------- | ---------------- |
+| HTTP/2      | Manual     | Automatic        |
+| Keepalive   | Config     | Default          |
+| Compression | Manual     | Automatic        |
+| Performance | Good       | **3x faster**    |
+| Bundle Size | +50KB      | **0KB (native)** |
 
 ### Why Bun.TOML over @iarna/toml?
 
-| Metric | @iarna/toml | Bun.TOML |
-|--------|-------------|----------|
-| Parse Time | 2.2ms | 0.09ms (cached) |
-| Memory | Higher | Lower |
-| Bundle Size | +100KB | **0KB (native)** |
-| Validation | Manual | Built-in |
+| Metric      | @iarna/toml | Bun.TOML         |
+| ----------- | ----------- | ---------------- |
+| Parse Time  | 2.2ms       | 0.09ms (cached)  |
+| Memory      | Higher      | Lower            |
+| Bundle Size | +100KB      | **0KB (native)** |
+| Validation  | Manual      | Built-in         |
 
 ### Connection Pooling Strategy
 
@@ -240,11 +243,11 @@ bun run kimi:completion:install
 
 ### Supported Shells
 
-| Shell | Command | Location |
-|-------|---------|----------|
-| Bash | `kimi completion bash` | `~/.kimi-completion.bash` |
-| Zsh | `kimi completion zsh` | `~/.zsh/completions/_kimi` |
-| Fish | `kimi completion fish` | `~/.config/fish/completions/kimi.fish` |
+| Shell | Command                | Location                               |
+| ----- | ---------------------- | -------------------------------------- |
+| Bash  | `kimi completion bash` | `~/.kimi-completion.bash`              |
+| Zsh   | `kimi completion zsh`  | `~/.zsh/completions/_kimi`             |
+| Fish  | `kimi completion fish` | `~/.config/fish/completions/kimi.fish` |
 
 ### Completion Features
 
@@ -257,10 +260,10 @@ bun run kimi:completion:install
 
 ### Workflows
 
-| Workflow | File | Triggers |
-|----------|------|----------|
+| Workflow      | File                                  | Triggers                      |
+| ------------- | ------------------------------------- | ----------------------------- |
 | Security Scan | `.github/workflows/security-scan.yml` | Push to main, PRs, daily cron |
-| Publish | `.github/workflows/publish.yml` | Tags (v*) |
+| Publish       | `.github/workflows/publish.yml`       | Tags (v*)                     |
 
 ### Security Scan Features
 
@@ -306,11 +309,11 @@ kimi security config/*.toml
 
 GitHub Actions automatically builds:
 
-| Platform | Binary |
-|----------|--------|
-| Linux x64 | `kimi-linux-x64` |
-| macOS ARM64 | `kimi-darwin-arm64` |
-| macOS x64 | `kimi-darwin-x64` |
+| Platform    | Binary                 |
+| ----------- | ---------------------- |
+| Linux x64   | `kimi-linux-x64`       |
+| macOS ARM64 | `kimi-darwin-arm64`    |
+| macOS x64   | `kimi-darwin-x64`      |
 | Windows x64 | `kimi-windows-x64.exe` |
 
 ### Install Binary
@@ -346,10 +349,10 @@ bun file-test.ts   # ~8ms (1.9x faster)
 
 ### Bundle Size
 
-| Approach | Size |
-|----------|------|
-| Node.js + dependencies | ~5MB |
-| Bun (native APIs) | **~50KB** |
+| Approach               | Size      |
+| ---------------------- | --------- |
+| Node.js + dependencies | ~5MB      |
+| Bun (native APIs)      | **~50KB** |
 
 ## 9. Future Roadmap
 
@@ -369,4 +372,5 @@ bun file-test.ts   # ~8ms (1.9x faster)
 
 ---
 
-**Questions?** Run `bun run kimi:help` or check `docs/reference/BUN_NATIVE_APIS.md`
+**Questions?** Run `bun run kimi:help` or check
+`docs/reference/BUN_NATIVE_APIS.md`

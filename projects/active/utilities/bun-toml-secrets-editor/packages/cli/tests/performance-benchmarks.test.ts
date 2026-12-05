@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 /**
- * Performance Benchmarks for Bun v1.3.7 Features
+ * Performance Benchmarks for Bun Features
  * 
  * Tests actual performance improvements and validates speed claims
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'bun:test';
 
-describe('Bun v1.3.7 Performance Benchmarks', () => {
+describe('Bun Performance Benchmarks', () => {
     const BENCHMARK_ITERATIONS = {
         buffer: 1e5,
         string: 1e6,
@@ -47,7 +47,7 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
     }
 
     beforeAll(() => {
-        console.info('\n🏁 Starting Bun v1.3.7 Performance Benchmarks...');
+        console.info('\n🏁 Starting Bun Performance Benchmarks...');
         console.info(`Bun version: ${Bun.version}`);
         console.info(`Platform: ${process.platform} ${process.arch}`);
     });
@@ -154,12 +154,12 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
             const validString = 'Hello, 世界! 🌍';
             const invalidString = 'Hello, \uD800World!';
             
-            if ('isWellFormed' in validString) {
+            if (typeof validString.isWellFormed === 'function') {
                 const result = benchmark(
                     'String.isWellFormed',
                     () => {
-                        (validString as any).isWellFormed();
-                        (invalidString as any).isWellFormed();
+                        validString.isWellFormed();
+                        invalidString.isWellFormed();
                     },
                     BENCHMARK_ITERATIONS.string
                 );
@@ -209,7 +209,7 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
         });
     });
 
-    describe('Bun v1.3.7 API Performance', () => {
+    describe('Bun API Performance', () => {
         it('should benchmark JSON5 parsing', () => {
             if ('JSON5' in Bun) {
                 const json5Str = '{name:"app",version:"1.0.0",enabled:true,features:["auth","api"],}';
@@ -252,7 +252,7 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
 
         it('should benchmark wrapAnsi', () => {
             if ('wrapAnsi' in Bun) {
-                const coloredText = '\x1b[32m🚀 Bun v1.3.7 Performance Test\x1b[0m with \x1b[31mred highlights\x1b[0m';
+                const coloredText = '\x1b[32m🚀 Bun Performance Test\x1b[0m with \x1b[31mred highlights\x1b[0m';
                 
                 const result = benchmark(
                     'Bun.wrapAnsi',
@@ -282,9 +282,11 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
             let count = 0;
             
             if ('JSONL' in Bun) {
-                for await(const line of (Bun as any).JSONL.parse(jsonlGenerator())) {
+                const lines: string[] = [];
+                for await (const line of jsonlGenerator()) lines.push(line);
+                for (const obj of Bun.JSONL.parse(lines.join('\n'))) {
                     count++;
-                    line.id; // access to prevent optimization
+                    if (obj !== null && typeof obj === 'object') Reflect.get(obj, 'id'); // access to prevent optimization
                 }
             } else {
                 // Fallback test
@@ -364,7 +366,7 @@ describe('Bun v1.3.7 Performance Benchmarks', () => {
             }, 1000));
             
             results.push(benchmark('Array.from(arguments)', () => {
-                (function() { return Array.from(arguments); })(1, 2, 3);
+                (function(..._args: unknown[]) { return Array.from(arguments); })(1, 2, 3);
             }, 10000));
             
             // Check thresholds

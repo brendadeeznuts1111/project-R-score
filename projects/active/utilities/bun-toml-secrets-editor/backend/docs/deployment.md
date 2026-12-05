@@ -2,7 +2,9 @@
 
 ## Overview
 
-This guide covers deploying the Bun Payment Linker backend to various environments, from development setups to production-grade deployments with high availability and scalability.
+This guide covers deploying the Bun Payment Linker backend to various
+environments, from development setups to production-grade deployments with high
+availability and scalability.
 
 ## Deployment Architecture
 
@@ -44,6 +46,7 @@ This guide covers deploying the Bun Payment Linker backend to various environmen
 ### Development Environment
 
 #### Local Setup
+
 ```bash
 # Clone repository
 git clone <repository-url>
@@ -65,6 +68,7 @@ npm run dev
 ```
 
 #### Docker Development
+
 ```bash
 # Build development image
 docker build -f Dockerfile.dev -t bun-payment-linker:dev .
@@ -76,6 +80,7 @@ docker-compose -f docker-compose.dev.yml up
 ### Staging Environment
 
 #### Configuration
+
 ```bash
 # Environment variables
 NODE_ENV=staging
@@ -89,6 +94,7 @@ EQUIFAX_ENV=test
 ```
 
 #### Deployment Script
+
 ```bash
 #!/bin/bash
 # deploy-staging.sh
@@ -172,25 +178,25 @@ resource "aws_db_instance" "postgres" {
   engine         = "postgres"
   engine_version = "14.9"
   instance_class = "db.r5.large"
-  
+
   allocated_storage     = 500
   max_allocated_storage = 1000
   storage_encrypted     = true
-  
+
   db_name  = "bun_payment_linker"
   username = var.db_username
   password = var.db_password
-  
+
   vpc_security_group_ids = [aws_security_group.rds.id]
   db_subnet_group_name   = aws_db_subnet_group.main.name
-  
+
   backup_retention_period = 30
   backup_window          = "03:00-04:00"
   maintenance_window     = "sun:04:00-sun:05:00"
-  
+
   skip_final_snapshot = false
   final_snapshot_identifier = "bun-payment-linker-final-snapshot"
-  
+
   tags = {
     Name = "bun-payment-linker-db"
   }
@@ -211,11 +217,11 @@ resource "aws_elasticache_cluster" "redis" {
   port                 = 6379
   subnet_group_name    = aws_elasticache_subnet_group.main.name
   security_group_ids   = [aws_security_group.redis.id]
-  
+
   at_rest_encryption_enabled = true
   transit_encryption_enabled = true
   auth_token                 = var.redis_auth_token
-  
+
   tags = {
     Name = "bun-payment-linker-redis"
   }
@@ -224,12 +230,12 @@ resource "aws_elasticache_cluster" "redis" {
 # ECS Cluster
 resource "aws_ecs_cluster" "main" {
   name = "bun-payment-linker"
-  
+
   setting {
     name  = "containerInsights"
     value = "enabled"
   }
-  
+
   tags = {
     Name = "bun-payment-linker"
   }
@@ -242,12 +248,12 @@ resource "aws_ecs_task_definition" "app" {
   requires_compatibilities = ["FARGATE"]
   cpu                      = "1024"
   memory                   = "2048"
-  
+
   container_definitions = jsonencode([
     {
       name  = "bun-payment-linker"
       image = "${aws_ecr_repository.app.repository_url}:latest"
-      
+
       essential = true
       portMappings = [
         {
@@ -255,7 +261,7 @@ resource "aws_ecs_task_definition" "app" {
           protocol      = "tcp"
         }
       ]
-      
+
       environment = [
         {
           name  = "NODE_ENV"
@@ -266,7 +272,7 @@ resource "aws_ecs_task_definition" "app" {
           value = "3000"
         }
       ]
-      
+
       secrets = [
         {
           name      = "DATABASE_URL"
@@ -281,7 +287,7 @@ resource "aws_ecs_task_definition" "app" {
           valueFrom = aws_ssm_parameter.jwt_secret.arn
         }
       ]
-      
+
       logConfiguration = {
         logDriver = "awslogs"
         options = {
@@ -290,7 +296,7 @@ resource "aws_ecs_task_definition" "app" {
           "awslogs-stream-prefix" = "ecs"
         }
       }
-      
+
       healthCheck = {
         command     = ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]
         interval    = 30
@@ -300,7 +306,7 @@ resource "aws_ecs_task_definition" "app" {
       }
     }
   ])
-  
+
   tags = {
     Name = "bun-payment-linker"
   }
@@ -313,21 +319,21 @@ resource "aws_ecs_service" "app" {
   task_definition = aws_ecs_task_definition.app.arn
   desired_count   = 3
   launch_type     = "FARGATE"
-  
+
   network_configuration {
     subnets         = aws_subnet.private[*].id
     security_groups = [aws_security_group.app.id]
     assign_public_ip = false
   }
-  
+
   load_balancer {
     target_group_arn = aws_lb_target_group.app.arn
     container_name   = "bun-payment-linker"
     container_port   = 3000
   }
-  
+
   depends_on = [aws_lb_listener.app]
-  
+
   tags = {
     Name = "bun-payment-linker"
   }
@@ -335,6 +341,7 @@ resource "aws_ecs_service" "app" {
 ```
 
 #### Application Load Balancer
+
 ```hcl
 resource "aws_lb" "app" {
   name               = "bun-payment-linker-alb"
@@ -342,9 +349,9 @@ resource "aws_lb" "app" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
-  
+
   enable_deletion_protection = false
-  
+
   tags = {
     Name = "bun-payment-linker-alb"
   }
@@ -355,7 +362,7 @@ resource "aws_lb_target_group" "app" {
   port     = 3000
   protocol = "HTTP"
   vpc_id   = aws_vpc.main.id
-  
+
   health_check {
     enabled             = true
     healthy_threshold   = 2
@@ -367,7 +374,7 @@ resource "aws_lb_target_group" "app" {
     timeout             = 5
     unhealthy_threshold = 2
   }
-  
+
   tags = {
     Name = "bun-payment-linker-tg"
   }
@@ -379,7 +386,7 @@ resource "aws_lb_listener" "app" {
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-TLS-1-2-2017-01"
   certificate_arn   = aws_acm_certificate.main.arn
-  
+
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.app.arn
@@ -390,6 +397,7 @@ resource "aws_lb_listener" "app" {
 ### Docker Deployment
 
 #### Dockerfile
+
 ```dockerfile
 # Multi-stage build
 FROM node:18-alpine AS builder
@@ -442,6 +450,7 @@ CMD ["node", "src/index.js"]
 ```
 
 #### Docker Compose (Production)
+
 ```yaml
 version: '3.8'
 
@@ -451,7 +460,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - '3000:3000'
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
@@ -463,7 +472,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000/health']
       interval: 30s
       timeout: 10s
       retries: 3
@@ -480,7 +489,7 @@ services:
       - ./backups:/backups
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER}']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -492,7 +501,7 @@ services:
       - redis_data:/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      test: ['CMD', 'redis-cli', '--raw', 'incr', 'ping']
       interval: 10s
       timeout: 3s
       retries: 5
@@ -500,8 +509,8 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
       - ./ssl:/etc/ssl/certs
@@ -517,6 +526,7 @@ volumes:
 ### Kubernetes Deployment
 
 #### Namespace and Config
+
 ```yaml
 # namespace.yaml
 apiVersion: v1
@@ -534,9 +544,9 @@ metadata:
   name: app-config
   namespace: bun-payment-linker
 data:
-  NODE_ENV: "production"
-  PORT: "3000"
-  LOG_LEVEL: "info"
+  NODE_ENV: 'production'
+  PORT: '3000'
+  LOG_LEVEL: 'info'
 
 ---
 # secret.yaml
@@ -554,6 +564,7 @@ data:
 ```
 
 #### Deployment
+
 ```yaml
 # deployment.yaml
 apiVersion: apps/v1
@@ -577,72 +588,73 @@ spec:
         runAsNonRoot: true
         runAsUser: 1001
         fsGroup: 1001
-      
+
       containers:
-      - name: app
-        image: bun-payment-linker:latest
-        imagePullPolicy: Always
-        
-        ports:
-        - containerPort: 3000
-          name: http
-        
-        envFrom:
-        - configMapRef:
-            name: app-config
-        - secretRef:
-            name: app-secrets
-        
-        resources:
-          requests:
-            memory: "512Mi"
-            cpu: "250m"
-          limits:
-            memory: "1Gi"
-            cpu: "500m"
-        
-        securityContext:
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          capabilities:
-            drop:
-            - ALL
-        
-        volumeMounts:
-        - name: tmp
-          mountPath: /tmp
-        - name: logs
-          mountPath: /app/logs
-        
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: 3000
-          initialDelaySeconds: 60
-          periodSeconds: 30
-          timeoutSeconds: 10
-          failureThreshold: 3
-        
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 3000
-          initialDelaySeconds: 10
-          periodSeconds: 10
-          timeoutSeconds: 5
-          failureThreshold: 3
-      
+        - name: app
+          image: bun-payment-linker:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 3000
+              name: http
+
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secrets
+
+          resources:
+            requests:
+              memory: '512Mi'
+              cpu: '250m'
+            limits:
+              memory: '1Gi'
+              cpu: '500m'
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            - name: logs
+              mountPath: /app/logs
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
       volumes:
-      - name: tmp
-        emptyDir: {}
-      - name: logs
-        emptyDir: {}
-      
+        - name: tmp
+          emptyDir: {}
+        - name: logs
+          emptyDir: {}
+
       imagePullSecrets:
-      - name: registry-secret
+        - name: registry-secret
 ```
 
 #### Service and Ingress
+
 ```yaml
 # service.yaml
 apiVersion: v1
@@ -656,10 +668,10 @@ spec:
   selector:
     app: bun-payment-linker
   ports:
-  - name: http
-    port: 80
-    targetPort: 3000
-    protocol: TCP
+    - name: http
+      port: 80
+      targetPort: 3000
+      protocol: TCP
   type: ClusterIP
 
 ---
@@ -672,25 +684,25 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: nginx
     cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/ssl-redirect: "true"
-    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/use-regex: 'true'
     nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   tls:
-  - hosts:
-    - api.bun-payment-linker.com
-    secretName: bun-payment-linker-tls
+    - hosts:
+        - api.bun-payment-linker.com
+      secretName: bun-payment-linker-tls
   rules:
-  - host: api.bun-payment-linker.com
-    http:
-      paths:
-      - path: /api/v1(/|$)(.*)
-        pathType: Prefix
-        backend:
-          service:
-            name: bun-payment-linker-service
-            port:
-              number: 80
+    - host: api.bun-payment-linker.com
+      http:
+        paths:
+          - path: /api/v1(/|$)(.*)
+            pathType: Prefix
+            backend:
+              service:
+                name: bun-payment-linker-service
+                port:
+                  number: 80
 ```
 
 ## CI/CD Pipeline
@@ -710,7 +722,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:14
@@ -718,94 +730,91 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: test_db
         options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
+          --health-cmd pg_isready --health-interval 10s --health-timeout 5s
           --health-retries 5
         ports:
           - 5432:5432
-      
+
       redis:
         image: redis:7
         options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-cmd "redis-cli ping" --health-interval 10s --health-timeout
+          5s --health-retries 5
         ports:
           - 6379:6379
-    
+
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        node-version: '18'
-        cache: 'npm'
-    
-    - name: Install dependencies
-      run: npm ci
-    
-    - name: Run linting
-      run: npm run lint
-    
-    - name: Run tests
-      run: npm test
-      env:
-        DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
-        REDIS_URL: redis://localhost:6379
-    
-    - name: Run security audit
-      run: npm audit --audit-level high
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linting
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+          REDIS_URL: redis://localhost:6379
+
+      - name: Run security audit
+        run: npm audit --audit-level high
 
   build-and-deploy:
     needs: test
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
-    
+
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v2
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: us-east-1
-    
-    - name: Login to Amazon ECR
-      id: login-ecr
-      uses: aws-actions/amazon-ecr-login@v1
-    
-    - name: Build, tag, and push image to Amazon ECR
-      id: build-image
-      env:
-        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-        ECR_REPOSITORY: bun-payment-linker
-        IMAGE_TAG: ${{ github.sha }}
-      run: |
-        docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
-        docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
-        echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
-    
-    - name: Deploy to ECS
-      run: |
-        aws ecs update-service --cluster bun-payment-linker --service bun-payment-linker --force-new-deployment
-        aws ecs wait services-stable --cluster bun-payment-linker --services bun-payment-linker
-    
-    - name: Run database migrations
-      run: |
-        aws ecs run-task \
-          --cluster bun-payment-linker \
-          --task-definition bun-payment-linker-migration \
-          --launch-type FARGATE \
-          --network-configuration "awsvpcConfiguration={subnets=[subnet-xxx],securityGroups=[sg-xxx],assignPublicIp=ENABLED}"
+      - uses: actions/checkout@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build, tag, and push image to Amazon ECR
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: bun-payment-linker
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          echo "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+      - name: Deploy to ECS
+        run: |
+          aws ecs update-service --cluster bun-payment-linker --service bun-payment-linker --force-new-deployment
+          aws ecs wait services-stable --cluster bun-payment-linker --services bun-payment-linker
+
+      - name: Run database migrations
+        run: |
+          aws ecs run-task \
+            --cluster bun-payment-linker \
+            --task-definition bun-payment-linker-migration \
+            --launch-type FARGATE \
+            --network-configuration "awsvpcConfiguration={subnets=[subnet-xxx],securityGroups=[sg-xxx],assignPublicIp=ENABLED}"
 ```
 
 ### Deployment Scripts
 
 #### Blue-Green Deployment
+
 ```bash
 #!/bin/bash
 # blue-green-deploy.sh
@@ -882,7 +891,7 @@ global:
   evaluation_interval: 15s
 
 rule_files:
-  - "alert_rules.yml"
+  - 'alert_rules.yml'
 
 scrape_configs:
   - job_name: 'bun-payment-linker'
@@ -895,7 +904,7 @@ alerting:
   alertmanagers:
     - static_configs:
         - targets:
-          - alertmanager:9093
+            - alertmanager:9093
 ```
 
 ### Grafana Dashboard
@@ -1121,10 +1130,10 @@ ALTER SYSTEM SET wal_buffers = '16MB';
 ALTER SYSTEM SET default_statistics_target = 100;
 
 -- Create indexes for performance
-CREATE INDEX CONCURRENTLY idx_applications_tenant_status 
+CREATE INDEX CONCURRENTLY idx_applications_tenant_status
 ON applications(tenant_id, status);
 
-CREATE INDEX CONCURRENTLY idx_audit_logs_event_timestamp 
+CREATE INDEX CONCURRENTLY idx_audit_logs_event_timestamp
 ON audit_logs(event_timestamp DESC);
 
 -- Partition large tables
@@ -1139,29 +1148,29 @@ FOR VALUES FROM ('2024-01-01') TO ('2025-01-01');
 const performanceMonitor = {
   trackRequest: (req, res, next) => {
     const start = Date.now();
-    
+
     res.on('finish', () => {
       const duration = Date.now() - start;
-      
+
       // Log performance metrics
       logger.info('Request completed', {
         method: req.method,
         url: req.url,
         statusCode: res.statusCode,
         duration: `${duration}ms`,
-        userAgent: req.get('User-Agent')
+        userAgent: req.get('User-Agent'),
       });
-      
+
       // Send to monitoring system
       metrics.timing('http.request.duration', duration, {
         method: req.method,
         route: req.route?.path,
-        status: res.statusCode
+        status: res.statusCode,
       });
     });
-    
+
     next();
-  }
+  },
 };
 ```
 
@@ -1170,19 +1179,21 @@ const performanceMonitor = {
 ### Common Issues
 
 1. **Database Connection Issues**
+
    ```bash
    # Check connection
    psql -h $DB_HOST -U $DB_USER -d $DB_NAME -c "SELECT 1;"
-   
+
    # Check connection pool
    SELECT * FROM pg_stat_activity WHERE state = 'active';
    ```
 
 2. **Redis Connection Issues**
+
    ```bash
    # Check Redis status
    redis-cli ping
-   
+
    # Check memory usage
    redis-cli info memory
    ```
@@ -1191,7 +1202,7 @@ const performanceMonitor = {
    ```bash
    # Check logs
    pm2 logs bun-payment-linker
-   
+
    # Check configuration
    node -e "console.log(require('./src/config/database'))"
    ```
@@ -1216,6 +1227,8 @@ tcpdump -i any port 3000
 
 ## Conclusion
 
-This deployment guide provides comprehensive instructions for deploying the Bun Payment Linker backend across various environments. Follow the specific deployment method that best suits your infrastructure and requirements.
+This deployment guide provides comprehensive instructions for deploying the Bun
+Payment Linker backend across various environments. Follow the specific
+deployment method that best suits your infrastructure and requirements.
 
 For deployment support, contact: **devops@bun-payment-linker.com**
